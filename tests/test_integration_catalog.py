@@ -1,0 +1,65 @@
+"""Validate illustrative mappings independently of the domain contract."""
+from copy import deepcopy
+
+import pytest
+from fastapi.testclient import TestClient
+from pydantic import ValidationError
+
+from ai_value_loop.api import app
+from ai_value_loop.integration_catalog import CapabilityCatalog, load_catalog
+
+
+client = TestClient(app)
+
+
+def test_catalog_endpoint_and_evidence_references():
+    before = client.get('/api/bootstrap').json()
+    response = client.get('/api/microsoft-capabilities')
+    assert response.status_code == 200
+    catalog = CapabilityCatalog.model_validate(response.json())
+    assert catalog == load_catalog()
+    assert client.post('/api/microsoft-capabilities').status_code == 405
+    assert client.get('/api/bootstrap').json() == before
+
+    reviews = {review['review_id']: review for review in before['reviews']}
+    nodes = {node['id']: node for node in before['nodes']}
+    assert {mapping.workload_id for mapping in catalog.workloads} == {
+        review['workload_id'] for review in reviews.values()
+    }
+    mapped_proposals = set()
+    for workload in catalog.workloads:
+        review_ids = {key for key, review in reviews.items() if review['workload_id'] == workload.workload_id}
+        stages = {node['stage'] for node in nodes.values() if node['review_id'] in review_ids}
+        for mapping in workload.evidence_mappings:
+            assert set(mapping.evidence_types) <= stages
+        for intervention in workload.interventions:
+            assert intervention.review_id in review_ids
+            assert intervention.proposal_id == reviews[intervention.review_id]['opportunity']['id']
+            assert nodes[intervention.proposal_id]['stage'] == 'Proposal'
+            mapped_proposals.add(intervention.proposal_id)
+    assert mapped_proposals == {review['opportunity']['id'] for review in reviews.values()}
+
+
+@pytest.mark.parametrize('mutation', [
+    'duplicate_capability', 'duplicate_workload', 'unknown_capability',
+    'unknown_stage', 'unsupported_stage', 'duplicate_proposal', 'non_microsoft_docs',
+])
+def test_catalog_rejects_invalid_structure_and_references(mutation):
+    data = deepcopy(load_catalog().model_dump())
+    workload = data['workloads'][0]
+    if mutation == 'duplicate_capability':
+        data['capabilities'].append(deepcopy(data['capabilities'][0]))
+    elif mutation == 'duplicate_workload':
+        data['workloads'].append(deepcopy(workload))
+    elif mutation == 'unknown_capability':
+        workload['deployment']['capability_id'] = 'missing'
+    elif mutation == 'unknown_stage':
+        workload['evidence_mappings'][0]['evidence_types'] = ['Not a stage']
+    elif mutation == 'unsupported_stage':
+        workload['evidence_mappings'][0]['evidence_types'] = ['Value']
+    elif mutation == 'duplicate_proposal':
+        workload['interventions'].append(deepcopy(workload['interventions'][0]))
+    elif mutation == 'non_microsoft_docs':
+        data['capabilities'][0]['documentation'] = ['https://example.com/']
+    with pytest.raises(ValidationError):
+        CapabilityCatalog.model_validate(data)

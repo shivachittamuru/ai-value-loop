@@ -68,6 +68,24 @@ contracts / repository / economics / decisions / lineage (unchanged)
 
 `GET /api/bootstrap` validates source files and returns policy, review summaries, original graph nodes and edges, input metadata, snapshot IDs and initial funding totals. `POST /api/scenario` accepts scenario multipliers and review/benefit/input-scoped overrides; the existing engine calculates projections and assessments for all reviews. It validates unknown and invalid inputs, leaves source records unchanged, and rejects overrides of excluded claims. The UI never calculates economic value or investment recommendations independently. It does perform formatting, simple display aggregates, and SVG layout arithmetic. Reloading evidence resets hypotheses and refreshes the complete graph; do that after editing fixtures. There is no writeback or approval endpoint.
 
+`GET /api/microsoft-capabilities` exposes the separate
+[illustrative catalog](../data/integrations/microsoft-capabilities.json). Its
+native, configurable and custom classifications describe potential capabilities
+and mapping effort, not live integrations. Governance depends on supported agent
+types, configuration and licensing. Technical evaluations are not accepted work;
+cloud charges do not cover all workload costs. Business outcomes do not establish
+causality or realized financial value on their own. The catalog is not part of the
+bootstrap, scenario response, evidence graph or financial engine.
+
+The portfolio recurring cost sums the displayed reviews. When those reviews span
+periods, the metric identifies the latest-workload-review basis and the table shows
+each review period.
+
+For a future UI integration, show the proposed platform and governance pathway in
+an optional workload detail, with capability-to-evidence links and limitations
+available on demand. Keep catalog context separate from recorded evidence and
+never present a proposed integration as a deployment, registration or approval.
+
 ## UI design constraints
 
 - Data/visuals first. One compact synthetic-data indicator; keep necessary scenario and cost-basis distinctions near the relevant data.

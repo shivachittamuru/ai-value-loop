@@ -8,10 +8,15 @@ from .repository import load_portfolio, snapshot, resolve_input
 from .economics import calculate, project, Scenario, RANK
 from .decisions import assess
 from .lineage import Spine
+from .integration_catalog import CapabilityCatalog, load_catalog
 
 DATA = Path(__file__).resolve().parents[2] / 'data' / 'synthetic'
 app = FastAPI(title='AI Value Loop', version='0.2.0')
 app.add_middleware(CORSMiddleware, allow_origins=['http://localhost:5173','http://127.0.0.1:5173'], allow_methods=['GET','POST'], allow_headers=['Content-Type'])
+
+@app.get('/api/microsoft-capabilities', response_model=CapabilityCatalog)
+def microsoft_capabilities():
+    return load_catalog()
 
 class ScenarioRequest(BaseModel):
     model_config = ConfigDict(extra='forbid', allow_inf_nan=False)

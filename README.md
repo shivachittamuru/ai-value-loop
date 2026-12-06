@@ -41,6 +41,12 @@ After `uv sync`, start `uv run uvicorn ai_value_loop.api:app --host 127.0.0.1 --
 in one terminal. In another, run `cd frontend`, `npm install`, `npm run build` and
 `npm run dev`. Open <http://127.0.0.1:5173> while the API is running.
 
+The separate [Microsoft capability catalog](data/integrations/microsoft-capabilities.json)
+and `GET /api/microsoft-capabilities` describe illustrative platform and workload
+mappings, with Microsoft Learn references and implementation limitations. They do
+not assert deployment, registration or integration, and do not change evidence or
+economic calculations.
+
 ## 2. Explore the demo before reading the code
 
 1. **Portfolio decision:** compare five workloads in the four-quadrant matrix; click/select a bubble and open its evidence, or use the workload picker.
@@ -76,10 +82,12 @@ ai-evidence-spine/
 │   ├── economics.py              # single source of truth for value calculations
 │   ├── decisions.py              # quadrant + gates + candidate recommendation
 │   ├── lineage.py                # typed forward and reverse evidence links
+│   ├── integration_catalog.py    # independent illustrative capability catalog
 │   ├── simulation.py             # separate annual commercial hypothesis
 │   ├── visuals.py                # Plotly portfolio matrix
 │   └── __main__.py               # validate / export commands
 ├── frontend/                     # React interface; Python supplies domain outputs
+├── data/integrations/            # illustrative Microsoft capability mappings
 ├── data/synthetic/
 │   ├── portfolio.json            # policy and file manifest
 │   └── <workload>/               # stable spec + immutable review snapshots

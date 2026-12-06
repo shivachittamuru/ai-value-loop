@@ -1,0 +1,341 @@
+{
+  "version": "1.0",
+  "disclaimer": "Illustrative possibilities only. No workload is deployed, connected, registered, monitored or approved by these mappings. Availability, licenses, permissions, agent type and configuration must be verified.",
+  "capabilities": [
+    {
+      "id": "copilot-studio",
+      "product": "Microsoft Copilot Studio",
+      "category": "Agent development",
+      "contribution": "Build and manage low-code agents, workflows and connections to business systems.",
+      "evidence_types": ["Workload", "Execution", "Proposal"],
+      "capability_kind": "native",
+      "limitations": "Publishing, connectors, environments and licenses require configuration; a design choice is not a deployment.",
+      "partner_opportunity": "Design a workload-specific agent, channels, tools and human handoffs.",
+      "documentation": ["https://learn.microsoft.com/en-us/microsoft-copilot-studio/fundamentals-what-is-copilot-studio"]
+    },
+    {
+      "id": "foundry-agents",
+      "product": "Microsoft Foundry Agent Service",
+      "category": "Agent development",
+      "contribution": "Build and run managed prompt or hosted agents with models and tools.",
+      "evidence_types": ["Workload", "Execution", "Proposal"],
+      "capability_kind": "native",
+      "limitations": "Agent types, models, regions and features have different availability and prerequisites.",
+      "partner_opportunity": "Design the agent, tool access and deployment lifecycle for the workload.",
+      "documentation": ["https://learn.microsoft.com/en-us/azure/foundry/agents/overview"]
+    },
+    {
+      "id": "azure-container-apps",
+      "product": "Azure Container Apps",
+      "category": "Agent development",
+      "contribution": "Host a custom containerized application or agent service on Azure.",
+      "evidence_types": ["Workload", "Execution", "Proposal"],
+      "capability_kind": "custom",
+      "limitations": "Agent logic, instrumentation, identity and any governance integration must be designed separately.",
+      "partner_opportunity": "Build and operate a custom engineering agent with appropriate safeguards.",
+      "documentation": ["https://learn.microsoft.com/en-us/azure/container-apps/overview"]
+    },
+    {
+      "id": "github-copilot",
+      "product": "GitHub Copilot",
+      "category": "Agent development",
+      "contribution": "Assist developers with code suggestions and development tasks.",
+      "evidence_types": ["Proposal"],
+      "capability_kind": "native",
+      "limitations": "An adjacent engineering capability, not the fictional custom agent or a source of its telemetry or accepted-work counts.",
+      "partner_opportunity": "Use supported developer assistance while building the engineering solution.",
+      "documentation": ["https://learn.microsoft.com/en-us/visualstudio/ide/visual-studio-github-copilot-extension"]
+    },
+    {
+      "id": "agent-365",
+      "product": "Microsoft Agent 365",
+      "category": "Agent governance",
+      "contribution": "Provide a potential centralized agent registry and governance, security and observability pathway.",
+      "evidence_types": ["Workload", "Control", "Source evidence"],
+      "capability_kind": "configurable",
+      "limitations": "Requires supported platform and agent type, licensing and tenant enablement. Hosted Foundry telemetry requires SDK configuration and permissions; support for a custom agent must be verified.",
+      "partner_opportunity": "Assess supported registration, ownership and telemetry paths with tenant administrators.",
+      "documentation": ["https://learn.microsoft.com/en-us/microsoft-agent-365/overview", "https://learn.microsoft.com/en-us/azure/foundry/agents/concepts/agent-365-integration", "https://learn.microsoft.com/en-us/microsoft-agent-365/admin/connected-platforms"]
+    },
+    {
+      "id": "entra-agent-id",
+      "product": "Microsoft Entra Agent ID",
+      "category": "Agent governance",
+      "contribution": "Provide identities for supported agents to authenticate and access resources.",
+      "evidence_types": ["Control", "Source evidence"],
+      "capability_kind": "configurable",
+      "limitations": "Identity creation, permissions and lifecycle controls depend on the agent platform and tenant configuration.",
+      "partner_opportunity": "Design least-privilege identity, ownership and access review.",
+      "documentation": ["https://learn.microsoft.com/en-us/entra/agent-id/what-are-agent-identities"]
+    },
+    {
+      "id": "defender",
+      "product": "Microsoft Defender",
+      "category": "Agent governance",
+      "contribution": "Help discover, assess and respond to threats affecting supported AI agents.",
+      "evidence_types": ["Control", "Source evidence"],
+      "capability_kind": "configurable",
+      "limitations": "Coverage depends on onboarding, required data sources, platform support, roles and licensing.",
+      "partner_opportunity": "Configure security data sources and define escalation and review procedures.",
+      "documentation": ["https://learn.microsoft.com/en-us/defender-xdr/security-for-ai/get-started-defender-security-for-ai"]
+    },
+    {
+      "id": "purview",
+      "product": "Microsoft Purview",
+      "category": "Agent governance",
+      "contribution": "Provide supported audit, data protection and compliance controls for agent interactions.",
+      "evidence_types": ["Control", "Source evidence"],
+      "capability_kind": "configurable",
+      "limitations": "Supported interactions and controls depend on agent integration, policy configuration and licensing.",
+      "partner_opportunity": "Design sensitivity, audit and data-loss-prevention policies for the relevant agents.",
+      "documentation": ["https://learn.microsoft.com/en-us/purview/ai-agent-365"]
+    },
+    {
+      "id": "application-insights",
+      "product": "Azure Monitor Application Insights",
+      "category": "Tokenomics and observability",
+      "contribution": "Collect and analyze configured application traces and other telemetry.",
+      "evidence_types": ["Execution", "Source evidence", "Dependency"],
+      "capability_kind": "configurable",
+      "limitations": "Requires an Application Insights resource and supported instrumentation; available fields depend on the source.",
+      "partner_opportunity": "Instrument and correlate agent, tool and application operations while managing sensitive telemetry.",
+      "documentation": ["https://learn.microsoft.com/en-us/azure/azure-monitor/app/app-insights-overview"]
+    },
+    {
+      "id": "azure-monitor",
+      "product": "Azure Monitor",
+      "category": "Quality and operations",
+      "contribution": "Collect telemetry and use monitoring and alerts to investigate operational health.",
+      "evidence_types": ["Execution", "Source evidence", "Control", "Dependency", "Reassessment"],
+      "capability_kind": "configurable",
+      "limitations": "Signals require configured resources and do not by themselves establish business acceptance or causality.",
+      "partner_opportunity": "Define service health signals, alert thresholds and review triggers.",
+      "documentation": ["https://learn.microsoft.com/en-us/azure/azure-monitor/fundamentals/overview"]
+    },
+    {
+      "id": "foundry-tracing",
+      "product": "Microsoft Foundry tracing",
+      "category": "Tokenomics and observability",
+      "contribution": "Trace supported agent operations through a connected Application Insights resource.",
+      "evidence_types": ["Execution", "Source evidence"],
+      "capability_kind": "configurable",
+      "limitations": "Requires a Foundry project, connected Application Insights and suitable access; client-side code requires its own instrumentation.",
+      "partner_opportunity": "Configure trace collection and map available runtime signals to execution evidence.",
+      "documentation": ["https://learn.microsoft.com/en-us/azure/foundry/observability/how-to/trace-agent-setup"]
+    },
+    {
+      "id": "copilot-studio-analytics",
+      "product": "Microsoft Copilot Studio analytics",
+      "category": "Tokenomics and observability",
+      "contribution": "Show agent usage and performance analytics; telemetry can be sent to Application Insights.",
+      "evidence_types": ["Execution", "Source evidence"],
+      "capability_kind": "configurable",
+      "limitations": "Analytics and telemetry vary by harness and scope; environment-level telemetry is preview. Usage metrics are not accepted business work.",
+      "partner_opportunity": "Configure appropriate analytics and telemetry, then reconcile them with business work records.",
+      "documentation": ["https://learn.microsoft.com/en-us/microsoft-copilot-studio/analytics-overview", "https://learn.microsoft.com/en-us/microsoft-copilot-studio/telemetry-overview"]
+    },
+    {
+      "id": "foundry-evaluations",
+      "product": "Microsoft Foundry Evaluations",
+      "category": "Quality and operations",
+      "contribution": "Evaluate agent outputs or traces using quality and safety evaluators.",
+      "evidence_types": ["Source evidence", "Control"],
+      "capability_kind": "configurable",
+      "limitations": "Evaluations depend on representative data and configured evaluators; technical scores are not automatically accepted work.",
+      "partner_opportunity": "Design evaluation datasets, thresholds and human review against the workload's quality floor.",
+      "documentation": ["https://learn.microsoft.com/en-us/azure/foundry/concepts/evaluation-overview", "https://learn.microsoft.com/en-us/azure/foundry/observability/how-to/evaluate-agent"]
+    },
+    {
+      "id": "cost-management",
+      "product": "Microsoft Cost Management",
+      "category": "FinOps",
+      "contribution": "Analyze and export available Microsoft Cloud cost and usage data.",
+      "evidence_types": ["Cost", "Source evidence"],
+      "capability_kind": "configurable",
+      "limitations": "Billing scope, access and allocation affect coverage; cloud charges are not the total workload cost.",
+      "partner_opportunity": "Allocate and reconcile cloud charges with labor, controls and other customer costs.",
+      "documentation": ["https://learn.microsoft.com/en-us/azure/cost-management-billing/costs/overview-cost-management"]
+    },
+    {
+      "id": "finops-toolkit",
+      "product": "Microsoft FinOps Toolkit and FinOps hubs",
+      "category": "FinOps",
+      "contribution": "Provide extensible cost tooling and a FOCUS-aligned normalized cost data model.",
+      "evidence_types": ["Cost", "Source evidence"],
+      "capability_kind": "configurable",
+      "limitations": "FinOps hubs require deployment, configured scopes, data ingestion and access; FOCUS data does not include every business cost.",
+      "partner_opportunity": "Configure cost ingestion and map FOCUS-aligned fields to workload cost allocations.",
+      "documentation": ["https://learn.microsoft.com/en-us/cloud-computing/finops/toolkit/finops-toolkit-overview", "https://learn.microsoft.com/en-us/cloud-computing/finops/toolkit/hubs/data-model"]
+    },
+    {
+      "id": "dynamics-365",
+      "product": "Dynamics 365",
+      "category": "Business evidence",
+      "contribution": "Manage business records such as sales opportunities and customer service data.",
+      "evidence_types": ["Accepted work", "Outcome", "Source evidence"],
+      "capability_kind": "configurable",
+      "limitations": "Available records and permissions depend on the deployed application and configuration; observations do not prove causal impact.",
+      "partner_opportunity": "Define accepted business work and reconcile operational records with controlled outcome measurements.",
+      "documentation": ["https://learn.microsoft.com/en-us/dynamics365/sales/user-guide", "https://learn.microsoft.com/en-us/power-apps/maker/data-platform/data-platform-intro"]
+    },
+    {
+      "id": "dataverse",
+      "product": "Microsoft Dataverse",
+      "category": "Business evidence",
+      "contribution": "Store and secure standard and custom business data in tables.",
+      "evidence_types": ["Accepted work", "Outcome", "Source evidence", "Authorized decision"],
+      "capability_kind": "configurable",
+      "limitations": "Tables, permissions and source-specific semantics must be defined; storage alone does not validate attribution or value.",
+      "partner_opportunity": "Model and govern business evidence and approval records without conflating them with telemetry.",
+      "documentation": ["https://learn.microsoft.com/en-us/power-apps/maker/data-platform/data-platform-intro"]
+    },
+    {
+      "id": "enterprise-systems",
+      "product": "Enterprise ERP, CRM, workforce and finance systems",
+      "category": "Business evidence",
+      "contribution": "Provide business transactions, staffing, operational and financial records where available.",
+      "evidence_types": ["Accepted work", "Cost", "Outcome", "Value", "Source evidence"],
+      "capability_kind": "custom",
+      "limitations": "These systems may be non-Microsoft; connectors and record coverage vary. Financial realization and causality require independent validation.",
+      "partner_opportunity": "Connect and reconcile source-specific business, labor and finance data using supported or custom pipelines.",
+      "documentation": ["https://learn.microsoft.com/en-us/fabric/data-factory/connector-overview"]
+    },
+    {
+      "id": "fabric-data-factory",
+      "product": "Microsoft Fabric Data Factory",
+      "category": "Data integration",
+      "contribution": "Use supported connectors, pipelines and dataflows to move or transform data.",
+      "evidence_types": ["Source evidence", "Cost", "Outcome"],
+      "capability_kind": "configurable",
+      "limitations": "Connector features, source permissions, capacity and workspace configuration vary; data integration does not establish evidence quality.",
+      "partner_opportunity": "Create governed ingestion and reconciliation pipelines for the required sources.",
+      "documentation": ["https://learn.microsoft.com/en-us/fabric/data-factory/connector-overview"]
+    },
+    {
+      "id": "power-bi",
+      "product": "Power BI",
+      "category": "Analytics",
+      "contribution": "Connect, model and visualize data for business analysis.",
+      "evidence_types": ["Decision", "Reassessment"],
+      "capability_kind": "configurable",
+      "limitations": "Requires an appropriate data model, access and licensing; a report is not an approval or proof of financial realization.",
+      "partner_opportunity": "Build decision-ready views of reviewed evidence and separate recorded from projected values.",
+      "documentation": ["https://learn.microsoft.com/en-us/power-bi/fundamentals/power-bi-overview"]
+    },
+    {
+      "id": "power-automate",
+      "product": "Power Automate",
+      "category": "Action and reassessment",
+      "contribution": "Coordinate human approval requests and workflow actions.",
+      "evidence_types": ["Proposal", "Authorized decision", "Action", "Reassessment"],
+      "capability_kind": "configurable",
+      "limitations": "Approvals require a Dataverse database and appropriate license and permissions; workflows do not create authorization without a human decision.",
+      "partner_opportunity": "Design approval routing and review reminders with explicit decision authority.",
+      "documentation": ["https://learn.microsoft.com/en-us/power-automate/get-started-approvals"]
+    },
+    {
+      "id": "azure-boards",
+      "product": "Azure Boards",
+      "category": "Action and reassessment",
+      "contribution": "Track engineering work items, ownership and delivery status.",
+      "evidence_types": ["Proposal", "Action", "Source evidence", "Accepted work"],
+      "capability_kind": "configurable",
+      "limitations": "Work-item status is not automatically accepted business work or proof of realized savings.",
+      "partner_opportunity": "Link intervention work items and review outcomes to accountable owners.",
+      "documentation": ["https://learn.microsoft.com/en-us/azure/devops/boards/get-started/what-is-azure-boards"]
+    }
+  ],
+  "workloads": [
+    {
+      "workload_id": "support",
+      "deployment": {"capability_id": "copilot-studio", "rationale": "Illustrative support agent design with customer-service workflows and handoffs."},
+      "governance": {"capability_ids": ["agent-365", "entra-agent-id", "defender", "purview"], "note": "Potential centralized governance, subject to supported integration, licensing, tenant configuration and agent identity."},
+      "evidence_mappings": [
+        {"capability_id": "copilot-studio-analytics", "evidence_types": ["Execution"], "integration_kind": "configurable", "note": "Agent activity may inform execution evidence; it does not establish accepted cases."},
+        {"capability_id": "application-insights", "evidence_types": ["Execution"], "integration_kind": "configurable", "note": "Configured telemetry can support runtime diagnostics."},
+        {"capability_id": "dynamics-365", "evidence_types": ["Accepted work", "Outcome"], "integration_kind": "custom", "note": "Reconcile case and sales records to the workload's definitions and comparison."},
+        {"capability_id": "enterprise-systems", "evidence_types": ["Cost", "Value", "Source evidence"], "integration_kind": "custom", "note": "Finance and staffing systems substantiate expense and contribution, not cloud telemetry alone."},
+        {"capability_id": "agent-365", "evidence_types": ["Control"], "integration_kind": "custom", "note": "Supported governance signals could inform control review; owners still determine gate results."},
+        {"capability_id": "fabric-data-factory", "evidence_types": ["Source evidence"], "integration_kind": "configurable", "note": "A governed pipeline could join separately authorized operational and financial records."},
+        {"capability_id": "power-automate", "evidence_types": ["Proposal", "Authorized decision", "Reassessment"], "integration_kind": "custom", "note": "An approval and review workflow would need explicit authority and evidence links."},
+        {"capability_id": "cost-management", "evidence_types": ["Cost"], "integration_kind": "custom", "note": "Allocate eligible cloud charges alongside non-cloud workload costs."},
+        {"capability_id": "power-bi", "evidence_types": ["Decision", "Reassessment"], "integration_kind": "custom", "note": "Present reviewed decisions and subsequent evidence without making approvals."}
+      ],
+      "interventions": [
+        {"review_id": "support:2026-09", "proposal_id": "support:2026-09:proposal", "capability_ids": ["copilot-studio", "dynamics-365", "power-automate"], "note": "Illustrative routing optimization, case evidence and human approval workflow."},
+        {"review_id": "support:2026-12", "proposal_id": "support:2026-12:proposal", "capability_ids": ["dynamics-365", "enterprise-systems", "power-automate"], "note": "Illustrative marginal demand and finance review before any expansion decision."}
+      ]
+    },
+    {
+      "workload_id": "coding",
+      "deployment": {"capability_id": "azure-container-apps", "rationale": "Illustrative custom engineering agent hosted on Azure; GitHub Copilot is a separate development aid."},
+      "governance": {"capability_ids": ["agent-365", "entra-agent-id", "defender", "purview"], "note": "Agent 365 is a potential pathway only; verify the custom agent's supported registration and SDK integration, permissions and licensing."},
+      "evidence_mappings": [
+        {"capability_id": "application-insights", "evidence_types": ["Execution"], "integration_kind": "custom", "note": "Custom instrumentation could capture agent calls and runtime errors."},
+        {"capability_id": "azure-boards", "evidence_types": ["Accepted work", "Source evidence"], "integration_kind": "custom", "note": "Reconcile work items to accepted engineering tasks; completion alone is not sufficient."},
+        {"capability_id": "enterprise-systems", "evidence_types": ["Outcome", "Value"], "integration_kind": "custom", "note": "Measure active time and productive redeployment; released capacity is not payroll savings."},
+        {"capability_id": "github-copilot", "evidence_types": ["Proposal"], "integration_kind": "native", "note": "An adjacent development aid, not a telemetry source for the custom agent."},
+        {"capability_id": "agent-365", "evidence_types": ["Control"], "integration_kind": "custom", "note": "Only supported custom-agent integrations could inform governance review."},
+        {"capability_id": "cost-management", "evidence_types": ["Cost"], "integration_kind": "custom", "note": "Allocate cloud costs and reconcile engineering and other expenses separately."},
+        {"capability_id": "foundry-evaluations", "evidence_types": ["Source evidence"], "integration_kind": "custom", "note": "Evaluate representative outputs if the integration is configured; scores are not accepted tasks."},
+        {"capability_id": "power-bi", "evidence_types": ["Decision"], "integration_kind": "custom", "note": "Present the review using a separately governed model."}
+      ],
+      "interventions": [
+        {"review_id": "coding:2026-09", "proposal_id": "coding:2026-09:proposal", "capability_ids": ["azure-boards", "enterprise-systems", "github-copilot"], "note": "Illustrative pilot tracking and engineering assistance; measure redeployment separately."}
+      ]
+    },
+    {
+      "workload_id": "sales",
+      "deployment": {"capability_id": "copilot-studio", "rationale": "Illustrative sales qualification agent connected to business workflows."},
+      "governance": {"capability_ids": ["agent-365", "entra-agent-id", "defender", "purview"], "note": "Potential centralized governance, subject to supported integration, licensing, tenant configuration and agent identity."},
+      "evidence_mappings": [
+        {"capability_id": "copilot-studio-analytics", "evidence_types": ["Execution"], "integration_kind": "configurable", "note": "Configured usage data supports operational analysis, not attributable sales uplift."},
+        {"capability_id": "dynamics-365", "evidence_types": ["Accepted work", "Outcome"], "integration_kind": "custom", "note": "Define eligible opportunities and compare conversion using a controlled cohort."},
+        {"capability_id": "dataverse", "evidence_types": ["Source evidence"], "integration_kind": "configurable", "note": "Business tables can hold source records when appropriately configured."},
+        {"capability_id": "enterprise-systems", "evidence_types": ["Value", "Source evidence"], "integration_kind": "custom", "note": "Finance must validate recognition and contribution; revenue is not contribution."},
+        {"capability_id": "agent-365", "evidence_types": ["Control"], "integration_kind": "custom", "note": "Governance signals do not determine the business control outcome."},
+        {"capability_id": "fabric-data-factory", "evidence_types": ["Outcome"], "integration_kind": "custom", "note": "Integrate eligible cohorts and outcomes without inferring causality."},
+        {"capability_id": "finops-toolkit", "evidence_types": ["Cost"], "integration_kind": "custom", "note": "Reconcile configured cloud cost data to the full workload cost boundary."},
+        {"capability_id": "power-bi", "evidence_types": ["Decision"], "integration_kind": "custom", "note": "Display the separately established pilot evidence and decision."}
+      ],
+      "interventions": [
+        {"review_id": "sales:2026-09", "proposal_id": "sales:2026-09:proposal", "capability_ids": ["copilot-studio", "dynamics-365", "enterprise-systems"], "note": "Illustrative controlled qualification pilot with finance-supported contribution."}
+      ]
+    },
+    {
+      "workload_id": "operations",
+      "deployment": {"capability_id": "foundry-agents", "rationale": "Illustrative Foundry agent for incident assistance and operational workflows."},
+      "governance": {"capability_ids": ["agent-365", "entra-agent-id", "defender", "purview"], "note": "Potential Foundry-to-Agent 365 governance subject to agent type, tenant enablement, permissions and licensing."},
+      "evidence_mappings": [
+        {"capability_id": "foundry-tracing", "evidence_types": ["Execution"], "integration_kind": "configurable", "note": "Configured traces can show supported agent operations."},
+        {"capability_id": "azure-monitor", "evidence_types": ["Control", "Dependency"], "integration_kind": "custom", "note": "Operational signals can inform continuity checks; a fallback drill must still be performed."},
+        {"capability_id": "foundry-evaluations", "evidence_types": ["Source evidence"], "integration_kind": "configurable", "note": "Evaluation outputs can support technical quality review."},
+        {"capability_id": "enterprise-systems", "evidence_types": ["Accepted work", "Outcome", "Cost", "Value"], "integration_kind": "custom", "note": "Incident, staffing and finance systems define accepted incidents and substantiated avoided expense."},
+        {"capability_id": "agent-365", "evidence_types": ["Control"], "integration_kind": "custom", "note": "Supported governance signals inform but do not replace the continuity gate."},
+        {"capability_id": "finops-toolkit", "evidence_types": ["Cost"], "integration_kind": "custom", "note": "Combine allocated cloud costs with other delivery costs."},
+        {"capability_id": "power-automate", "evidence_types": ["Proposal"], "integration_kind": "custom", "note": "Route a human review of the proposed intervention."}
+      ],
+      "interventions": [
+        {"review_id": "operations:2026-09", "proposal_id": "operations:2026-09:proposal", "capability_ids": ["azure-monitor", "foundry-evaluations", "enterprise-systems"], "note": "Illustrative incident optimization and continuity drill, not authorization to expand."}
+      ]
+    },
+    {
+      "workload_id": "knowledge",
+      "deployment": {"capability_id": "foundry-agents", "rationale": "Illustrative Foundry agent for grounded knowledge access."},
+      "governance": {"capability_ids": ["agent-365", "entra-agent-id", "defender", "purview"], "note": "Potential Foundry-to-Agent 365 governance subject to agent type, tenant enablement, permissions and licensing."},
+      "evidence_mappings": [
+        {"capability_id": "foundry-tracing", "evidence_types": ["Execution"], "integration_kind": "configurable", "note": "Configured traces can support investigation of retrieval and agent operations."},
+        {"capability_id": "foundry-evaluations", "evidence_types": ["Source evidence", "Control"], "integration_kind": "custom", "note": "Assess groundedness against a representative knowledge set and business quality floor."},
+        {"capability_id": "azure-monitor", "evidence_types": ["Dependency"], "integration_kind": "custom", "note": "Availability signals can support review of knowledge-service continuity."},
+        {"capability_id": "enterprise-systems", "evidence_types": ["Accepted work", "Outcome", "Value"], "integration_kind": "custom", "note": "Measure support demand and usable capacity; verify redeployment before claiming savings."},
+        {"capability_id": "agent-365", "evidence_types": ["Control"], "integration_kind": "custom", "note": "Supported governance signals inform but do not replace access and continuity decisions."},
+        {"capability_id": "cost-management", "evidence_types": ["Cost"], "integration_kind": "custom", "note": "Reconcile cloud charges with the broader workload cost boundary."},
+        {"capability_id": "fabric-data-factory", "evidence_types": ["Source evidence"], "integration_kind": "custom", "note": "Integrate authorized knowledge and operations records for review."},
+        {"capability_id": "power-bi", "evidence_types": ["Decision"], "integration_kind": "custom", "note": "Present service obligations alongside economics and evidence."}
+      ],
+      "interventions": [
+        {"review_id": "knowledge:2026-09", "proposal_id": "knowledge:2026-09:proposal", "capability_ids": ["foundry-evaluations", "azure-monitor", "enterprise-systems"], "note": "Illustrative validation of grounded access, support demand and capacity redeployment."}
+      ]
+    }
+  ]
+}
