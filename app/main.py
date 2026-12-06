@@ -37,6 +37,25 @@ if st.session_state.node_id not in spine.nodes:
 def money(n): return "—" if n is None else f"${n:,.0f}"
 def ratio(n): return "—" if n is None else f"{n:.2f}×"
 def percent(n): return "—" if n is None else f"{n:.1%}"
+def display_text(text):
+    replacements = {
+        "Current benefit/cost:": "Current value / cost:",
+        "Projected benefit/cost:": "Projected value / cost:",
+        "included economic benefit": "included economic value",
+        "reviewed, excluded benefit": "reviewed, excluded value",
+        "new benefit evidence": "new value evidence",
+        "Unknown benefit override": "Unknown value claim override",
+        "Potential or observed benefit is not realized financial value": "Potential or observed value is not realized financial value",
+        "shared benefits without allocation": "shared value without allocation",
+        "a separately additive benefit": "separately additive value",
+        "commercial benefit pathway": "commercial value pathway",
+        "avoided-cost benefits": "avoided-cost value claims",
+        "proof of realized benefit": "proof of realized value",
+    }
+    for old, new in replacements.items():
+        text = text.replace(old, new)
+    return text
+
 def fmt_input(v, unit):
     if unit=="fraction": return f"{v:.1%}"
     if unit.startswith("USD"): return f"${v:,.2f}"
@@ -74,12 +93,12 @@ def portfolio_rows(selected_reviews):
 
 def current_metrics(r):
     e=calculate(r); p=project(r,scenario_for(r)); a=assess(specs[r.workload_id],r,portfolio.policy); cols=st.columns(4)
-    cols[0].metric("Recurring monthly cost",money(e.recurring_cost)); cols[1].metric("Accepted work",f"{e.accepted:,}",percent(e.acceptance_rate)); cols[2].metric("Included benefit (estimate)",money(e.estimated_benefit)); cols[3].metric("Current benefit / cost",ratio(e.benefit_to_cost))
+    cols[0].metric("Recurring monthly cost",money(e.recurring_cost)); cols[1].metric("Accepted work",f"{e.accepted:,}",percent(e.acceptance_rate)); cols[2].metric("Included economic value (estimate)",money(e.estimated_benefit)); cols[3].metric("Recorded value / cost",ratio(e.benefit_to_cost))
     backed=money(e.evidence_backed_benefit) if e.evidence_backed_benefit is not None else "Not established"
-    st.caption(f"Evidence-backed benefit: {backed} · Decision evidence: {e.evidence_rating.value} · Current assessment: {a.quadrant} / {a.recommended_action}")
+    st.caption(f"Evidence-backed value: {backed} · Decision evidence: {e.evidence_rating.value} · Current assessment: {a.quadrant} / {a.recommended_action}")
     if p.active:
         pa=assess(specs[r.workload_id],r,portfolio.policy,p)
-        st.info(f"Hypothesis active — projected monthly cost {money(p.cost)}, benefit {money(p.benefit)}, ratio {ratio(p.ratio)}, quadrant {pa.quadrant}. Recorded evidence is unchanged.")
+        st.info(f"Hypothesis active — projected monthly cost {money(p.cost)}, projected value {money(p.benefit)}, value / cost {ratio(p.ratio)}, quadrant {pa.quadrant}. Recorded evidence is unchanged.")
 
 with st.sidebar:
     st.title("AI Value Loop")
@@ -89,7 +108,7 @@ with st.sidebar:
     st.divider()
     st.subheader("Shared portfolio sensitivity")
     st.slider("Cost multiplier (%)",50,150,key="cost_pct",step=5,help="Uniform adjustment to recurring cost, not a forecast of investment impact.")
-    st.slider("Benefit multiplier (%)",50,200,key="benefit_pct",step=5,help="Applied to the included benefit after any workload-specific assumption overrides.")
+    st.slider("Value multiplier (%)",50,200,key="benefit_pct",step=5,help="Applied to the included economic value after any workload-specific assumption overrides.")
     st.button("Reset all hypotheses",on_click=reset_scenario,use_container_width=True)
     st.caption("Scenario state is shared across all four views. Source evidence, authorizations and historic reviews are not modified.")
     st.divider()
@@ -110,7 +129,7 @@ if st.session_state.view=="Portfolio decision":
     a,b,c,d=st.columns(4)
     a.metric("Illustrative investment budget",money(portfolio.policy.investment_budget)); b.metric("AI workloads",len(rows)); c.metric("Recorded monthly cost",money(sum(r["baseline_cost"] for r in rows)) if same_period else "Mixed periods"); d.metric("Scale quadrant",sum(r["quadrant"]=="Scale" for r in rows))
     if not same_period: st.warning("Latest-available review view: only Support has new December evidence; all other workloads remain at September. Do not interpret these mixed-period records as a single monthly total.")
-    if any(r["hypothetical"] for r in rows): st.info("Displayed positions are scenario projections. Strong evidence ratings refer to recorded benefits, not proof of the projected values. No scenario can authorize expansion.")
+    if any(r["hypothetical"] for r in rows): st.info("Displayed positions are scenario projections. Strong evidence ratings refer to recorded value claims, not proof of the projected values. No scenario can authorize expansion.")
     left,right=st.columns([3,1])
     with left:
         event=st.plotly_chart(quadrant_chart(rows,portfolio.policy),use_container_width=True,key=f"matrix-{follow}",on_select="rerun",selection_mode="points")
@@ -145,7 +164,7 @@ elif st.session_state.view=="Evidence spine":
     st.caption(f"Evidence spine · {r.period} · {s.portfolio} · {s.work_unit}")
     current_metrics(r)
     with st.expander("Workload contract and ownership"):
-        st.write(s.purpose); st.write(f"**Accepted work:** {s.acceptance_definition}"); st.write(f"**Quality floor:** {s.quality_floor}"); st.write(f"**System boundary:** {s.system_boundary}"); st.write(s.decision_context); st.json(s.owners.model_dump())
+        st.write(s.purpose); st.write(f"**Accepted work:** {s.acceptance_definition}"); st.write(f"**Quality floor:** {s.quality_floor}"); st.write(f"**System boundary:** {s.system_boundary}"); st.write(display_text(s.decision_context)); st.json(s.owners.model_dump())
     with st.expander("Four inputs — execution, FinOps, operations and business outcomes"):
         econ=calculate(r)
         c1,c2,c3,c4=st.columns(4)
@@ -174,18 +193,18 @@ elif st.session_state.view=="Evidence spine":
     if isinstance(obj,Benefit):
         result=evaluate_benefit(r,obj)
         projection=evaluate_benefit(r,obj,scenario_for(r).overrides.get(obj.id))
-        c1,c2,c3=st.columns(3); c1.metric("Gross claim",money(result.gross)); c2.metric("Adjusted benefit",money(result.adjusted)); c3.metric("Decision evidence",result.decision_rating.value)
+        c1,c2,c3=st.columns(3); c1.metric("Gross claim",money(result.gross)); c2.metric("Adjusted value",money(result.adjusted)); c3.metric("Decision evidence",result.decision_rating.value)
         st.write(f"**Claim:** {obj.nature.value} · **Attribution:** {obj.attribution.value} · **Included:** {'Yes' if obj.included else 'No'}")
-        st.write(f"**Formula:** {result.formula}"); st.write(f"**Inclusion rationale:** {obj.inclusion_rationale}"); st.write(f"**Limitation:** {obj.limitations}")
+        st.write(f"**Value calculation:** {result.formula}"); st.write(f"**Inclusion rationale:** {display_text(obj.inclusion_rationale)}"); st.write(f"**Limitation:** {obj.limitations}")
         st.dataframe(pd.DataFrame([{"Input":ref.label,"Recorded":fmt_input(result.inputs[k],ref.unit),"Hypothesis":fmt_input(projection.inputs[k],ref.unit),"Source":spine.nodes[ref.source_id].label,"Field":ref.field} for k,ref in obj.inputs.items()]),hide_index=True,use_container_width=True)
-        st.write("**Why this rating?** " + " ".join(result.rating_reasons))
-        if scenario_for(r).overrides.get(obj.id): st.caption(f"Adjusted benefit with input overrides (before global multiplier): {money(projection.adjusted)}. Not new evidence.")
+        st.write("**Why this rating?** " + " ".join(display_text(reason) for reason in result.rating_reasons))
+        if scenario_for(r).overrides.get(obj.id): st.caption(f"Projected adjusted value with input overrides (before global multiplier): {money(projection.adjusted)}. Not new evidence.")
         if st.button("Adjust economic inputs in investment lab"): goto("Investment lab",r.review_id)
     elif isinstance(obj,Outcome):
         c1,c2,c3=st.columns(3); c1.metric("Baseline",fmt_input(obj.baseline,obj.unit)); c2.metric("Observed in synthetic review",fmt_input(obj.current,obj.unit)); c3.metric("Attribution",obj.attribution.value)
         st.write(f"**Unit:** {obj.unit} · **Comparison:** {obj.method}")
     elif isinstance(obj,EvidenceRecord):
-        st.write(f"**Source system:** {obj.source_system} · **Rating:** {obj.rating.value}"); st.write(f"**Rating rationale:** {obj.rating_rationale}"); st.write(f"**Owner:** {obj.owner_role}"); st.write(obj.notes)
+        st.write(f"**Source system:** {obj.source_system} · **Rating:** {obj.rating.value}"); st.write(f"**Rating rationale:** {obj.rating_rationale}"); st.write(f"**Owner:** {obj.owner_role}"); st.write(display_text(obj.notes))
         if obj.facts: st.dataframe(pd.DataFrame([{"Fact":k,"Recorded value":v} for k,v in obj.facts.items()]),hide_index=True,use_container_width=True)
     elif isinstance(obj,Execution):
         cols=st.columns(4); cols[0].metric("Attempts",f"{obj.attempts:,}");cols[1].metric("Model calls",f"{obj.model_calls:,}");cols[2].metric("Tokens",f"{obj.tokens:,}");cols[3].metric("Retries",f"{obj.retries:,}")
@@ -195,7 +214,7 @@ elif st.session_state.view=="Evidence spine":
     elif isinstance(obj,CostItem):
         st.metric(f"{obj.cadence.replace('_',' ').title()} cost",money(obj.amount));st.write(obj.allocation)
     elif node.stage=="Decision":
-        for reason in node.detail["reasons"]: st.write("• "+reason)
+        for reason in node.detail["reasons"]: st.write("• "+display_text(reason))
         st.write(f"**Recommended action:** {node.detail['recommendation']}")
         st.caption("Recorded assessment only. The separate projection banner above does not revise evidence or approve funding.")
     else:
@@ -209,13 +228,13 @@ elif st.session_state.view=="Evidence spine":
             if not edges: st.caption("No direct links in this direction.")
             for i,edge in enumerate(edges):
                 linked=spine.nodes[edge.source if reverse else edge.target]
-                st.caption(f"{edge.relation} · {linked.stage} · {linked.review_id}")
+                st.caption(f"{display_text(edge.relation)} · {linked.stage} · {linked.review_id}")
                 if st.button(linked.label,key=f"edge-{node.id}-{reverse}-{i}",use_container_width=True): goto("Evidence spine",node_id=linked.id)
     st.divider()
-    st.subheader("Economic benefit reconciliation")
+    st.subheader("Value composition")
     e=calculate(r)
-    st.dataframe(pd.DataFrame([{"Claim":b.label,"Gross":money(x.gross),"Adjusted":money(x.adjusted),"Nature":b.nature.value,"Attribution":b.attribution.value,"Decision rating":x.decision_rating.value,"Included":b.included,"Reason":b.inclusion_rationale} for b,x in zip(r.benefits,e.benefits)]),hide_index=True,use_container_width=True)
-    st.caption("Only included non-overlapping adjusted benefits contribute to the matrix. Costs include model, runtime, review, maintenance and controls; one-time implementation is separate.")
+    st.dataframe(pd.DataFrame([{"Economic value claim":b.label,"Gross":money(x.gross),"Adjusted":money(x.adjusted),"Nature":b.nature.value,"Attribution":b.attribution.value,"Decision rating":x.decision_rating.value,"Included":b.included,"Reason":display_text(b.inclusion_rationale)} for b,x in zip(r.benefits,e.benefits)]),hide_index=True,use_container_width=True)
+    st.caption("Only included non-overlapping adjusted value claims contribute to the matrix. Costs include model, runtime, review, maintenance and controls; one-time implementation is separate.")
     if st.button("Open full investment proposal",type="primary"): goto("Investment lab",r.review_id)
 
 elif st.session_state.view=="Investment lab":
@@ -227,11 +246,11 @@ elif st.session_state.view=="Investment lab":
     st.subheader(o.title);st.write(o.expected_outcome)
     l,rr=st.columns(2)
     with l: st.write(f"**Owner:** {o.owner_role}");st.write(f"**Success criteria:** {o.success_criteria}");st.write(f"**Decision gate:** {o.decision_gate}")
-    with rr: st.write(f"**Reassessment trigger:** {o.reassessment_trigger}");st.write(f"**Dependency:** {o.dependency_note}")
+    with rr: st.write(f"**Reassessment trigger:** {o.reassessment_trigger}");st.write(f"**Dependency:** {display_text(o.dependency_note)}")
     for claim in o.target_claim_ids:
         if st.button("Inspect: "+spine.nodes[claim].label,key="proposal-target-"+claim): goto("Evidence spine",node_id=claim)
     st.divider();st.subheader("Adjust workload-specific assumptions")
-    st.write("Change the inputs behind the same included benefit formulas used by the portfolio. These values are session-only hypotheses; even overriding a measured input does not change the recorded claim, rating or approval.")
+    st.write("Change the inputs behind the same included value formulas used by the portfolio. These values are session-only hypotheses; even overriding a measured input does not change the recorded claim, rating or approval.")
     if st.button("Clear this workload's hypotheses"):
         st.session_state.overrides={k:v for k,v in st.session_state.overrides.items() if k!=r.review_id};st.session_state.revision+=1;st.rerun()
     base_overrides=st.session_state.overrides.get(r.review_id,{})
@@ -251,7 +270,7 @@ elif st.session_state.view=="Investment lab":
         if st.form_submit_button("Apply hypotheses to workload and portfolio",type="primary"):
             try:
                 project(r,Scenario(st.session_state.cost_pct/100,st.session_state.benefit_pct/100,changes))
-            except ValueError as exc: st.error(str(exc))
+            except ValueError as exc: st.error(display_text(str(exc)))
             else:
                 st.session_state.overrides={**st.session_state.overrides,r.review_id:changes}; st.rerun()
     if st.button("Return to portfolio with hypotheses",use_container_width=True): goto("Portfolio decision")
@@ -264,8 +283,8 @@ elif st.session_state.view=="Investment lab":
         with rr:
             recog=st.slider("First-year revenue recognition (%)",0,100,50); inv=st.number_input("Additional implementation investment (USD)",min_value=0,value=int(o.proposed_funding),step=25000); cost=st.number_input("Additional annual operating cost (USD)",min_value=0,value=100000,step=10000)
         h=SalesHypothesis(opp,uplift/100,acv,margin/100,recog/100,inv,cost).evaluate()
-        a,b,c,d=st.columns(4);a.metric("Potential additional ARR",money(h["potential_arr"]));b.metric("First-year contribution",money(h["first_year_contribution"]));c.metric("Additional first-year cost",money(h["additional_cost"]));d.metric("Projected net benefit",money(h["net_benefit"]))
-        st.write(f"First-year benefit/cost: **{ratio(h['benefit_to_cost'])}** · Break-even uplift: **{percent(h['break_even_uplift'])}**. A controlled pilot must establish whether the uplift is achievable.")
+        a,b,c,d=st.columns(4);a.metric("Potential additional ARR",money(h["potential_arr"]));b.metric("Projected first-year contribution",money(h["first_year_contribution"]));c.metric("Additional first-year cost",money(h["additional_cost"]));d.metric("Projected net value",money(h["net_benefit"]))
+        st.write(f"Projected first-year value / cost: **{ratio(h['benefit_to_cost'])}** · Break-even uplift: **{percent(h['break_even_uplift'])}**. A controlled pilot must establish whether the uplift is achievable.")
 
 else:
     st.title("Decision, action and reassessment")
@@ -282,7 +301,7 @@ else:
     for col,r,e,a in [(cols[0],old,e0,a0),(cols[1],new,e1,a1)]:
         with col:
             st.markdown(f"### {r.period} — {a.quadrant}")
-            st.metric("Recurring benefit / cost",ratio(e.benefit_to_cost)); st.write(f"Cost **{money(e.recurring_cost)}** · Benefit **{money(e.estimated_benefit)}** · Acceptance **{percent(e.acceptance_rate)}** · Cost / accepted case **${e.cost_per_accepted:.2f}**")
+            st.metric("Recurring value / cost",ratio(e.benefit_to_cost)); st.write(f"Cost **{money(e.recurring_cost)}** · Recorded value **{money(e.estimated_benefit)}** · Acceptance **{percent(e.acceptance_rate)}** · Cost / accepted case **${e.cost_per_accepted:.2f}**")
             st.write(f"Evidence: **{e.evidence_rating.value}** · Recommendation: **{a.recommended_action}**")
             if st.button("Inspect review evidence",key=f"review-evidence-{r.review_id}"): goto("Evidence spine",r.review_id)
     st.write(f"**Original authorization:** {money(old.decision.authorized_funding)} for optimization only. **Fictional implementation expense:** {money(new.reassessment.actual_one_time_cost)}. **Review:** {new.reassessment.criteria_result}")

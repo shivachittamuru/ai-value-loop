@@ -23,12 +23,12 @@ This is an independently implemented, demo-oriented interpretation, not Patrick'
 
 1. **Standardize the evidence structure and questions, not business metrics.** A resolved case is not an engineering task; accepted-work unit costs are meaningful within the relevant workload, not directly comparable across arbitrary units.
 2. **Separate definitions from observations and derived decisions.** Each workload has a stable specification and period-specific review records. Source evidence is linked using identifiers, not page labels.
-3. **Use explicit economic inputs.** A benefit formula resolves numeric values from a source record or outcome; no primary-value haircut detached from the evidence. Revenue is translated into economic contribution. Capacity remains a potential benefit unless financial realization is independently established.
+3. **Use explicit economic inputs.** A value formula resolves numeric values from a source record or outcome; no primary-value haircut detached from the evidence. Revenue is translated into economic contribution. Capacity remains potential value unless financial realization is independently established.
 4. **Separate claim nature, causal attribution and evidence rating.** Strong evidence of observation is not automatically strong evidence of causality. Ratings are ordinal categories, not probabilities or a weighted score.
-5. **Do not double-count.** Included benefits must have distinct overlap groups; explicit rationale is still required. Shared costs and benefits across different workloads require business reconciliation, not a label alone.
+5. **Do not double-count.** Included value claims must have distinct overlap groups; explicit rationale is still required. Shared costs and value across different workloads require business reconciliation, not a label alone.
 6. **A quadrant is a starting point.** Controls, dependency and mandatory purpose can override candidate expansion. The calculation does not authorize action or spend.
 7. **Keep actual records distinct from hypotheses.** UI assumptions affect projections only; review snapshots are separate from session state. No slider can upgrade recorded evidence.
-8. **Use consistent boundaries and horizons.** Monthly benefits compared to monthly recurring customer cost; implementation cost and annual investment hypotheses shown separately. Latest-available mixed-period views do not claim a current monthly portfolio total.
+8. **Use consistent boundaries and horizons.** Monthly value compared to monthly recurring customer cost; implementation cost and annual investment hypotheses shown separately. Latest-available mixed-period views do not claim a current monthly portfolio total.
 9. **Build the flagship end to end, then generalize.** Support has the complete decision/action/reassessment path. Other workloads intentionally expose different investment problems; the absence of a recorded decision is visible, not synthesized.
 
 ## Architecture
@@ -58,7 +58,7 @@ The app is a thin local presentation layer. The `ai_value_loop` domain engine ca
 | Tokenomics | aggregate execution, model calls, retries, tokens and model charges | Foundry or application traces, provider metering, Agent 365 where supported |
 | FinOps | provider, execution and total recurring cost; separately one-time expenditure | Cost Management / FOCUS, FinOps Toolkit, finance allocation |
 | Operations | work attempts, accepted work, human interventions, quality and fallback evidence | Business workflows, evaluation, workforce systems |
-| Business outcomes | measured comparisons, attribution, rates, margin, actual/potential benefit | CRM, ERP, finance, experiments, accountable business owners |
+| Business outcomes | measured comparisons, attribution, rates, margin, realized/potential value | CRM, ERP, finance, experiments, accountable business owners |
 
 The platform mappings are conceptual. Verify exact native capability, availability, identity and export surfaces before claiming real integration.
 
@@ -72,9 +72,9 @@ The platform mappings are conceptual. Verify exact native capability, availabili
 
 ## Economic and decision rules
 
-`economics.calculate(review)` returns provider charge, AI execution cost, recurring customer cost, one-time cost, accepted work, acceptance rate, cost per accepted unit, included adjusted benefit, evidence-backed benefit and decision-relevant rating. The workload and portfolio views call this same function. `economics.project(review, scenario)` recalculates included benefit formulas with session overrides then applies global multipliers; it never changes recorded evidence or authorization.
+`economics.calculate(review)` returns provider charge, AI execution cost, recurring customer cost, one-time cost, accepted work, acceptance rate, cost per accepted unit, included adjusted value, evidence-backed value and decision-relevant rating. The workload and portfolio views call this same function. `economics.project(review, scenario)` recalculates included value formulas with session overrides then applies global multipliers; it never changes recorded evidence or authorization.
 
-`decisions.assess` compares estimated included adjusted benefit / recurring cost to an illustrative 1.5x hurdle and the Strong decision-relevant rating hurdle. Candidate quadrants are Scale, Optimize, Investigate, Reconsider (or Insufficient data). Gate and dependency checks, mandatory service and hypothetical status then determine the recommendation. This is a conservative demo policy, not a universal scoring model. It is not the seven-action framework in full. See `evidence-contract.md`.
+`decisions.assess` compares estimated included adjusted value / recurring cost to an illustrative 1.5x hurdle and the Strong decision-relevant rating hurdle. Candidate quadrants are Scale, Optimize, Investigate, Reconsider (or Insufficient data). Gate and dependency checks, mandatory service and hypothetical status then determine the recommendation. This is a conservative demo policy, not a universal scoring model. It is not the seven-action framework in full. See `evidence-contract.md`.
 
 ## Release milestones and scope
 
@@ -87,7 +87,7 @@ The platform mappings are conceptual. Verify exact native capability, availabili
 | M5.3.3: Python engine | Domain tests pass | Review formulas and edge cases; keep logic outside UI |
 | M5.3.4: evidence navigation | App code and UI smoke test supplied | Run local UI test and manually verify both directions |
 | M5.3.5: other workloads | Basic coverage of all five | Expand only where needed for the live narrative |
-| M5.4: hypothesis | Uniform and per-benefit sensitivity + one annual sales model | Validate usability, labels and assumptions |
+| M5.4: hypothesis | Uniform and per-claim sensitivity + one annual sales model | Validate usability, labels and assumptions |
 | M5.5: reassessment | One complete fictional Support follow-up | Walk previous action → new evidence → decision |
 | M6: funding | $2M budget, $1.7M proposals, explicit authorization | Human-led alternative funding scenarios, not optimization |
 | M7: readiness | Demo script included | Polish UI, rehearse, verify event disclosure and fallback |

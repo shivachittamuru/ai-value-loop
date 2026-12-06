@@ -37,7 +37,7 @@ No Azure/Agent 365/Foundry/Power BI integration or live source data was tested. 
 
 - [x] `uv sync` completes and `uv run pytest -q` includes the Streamlit UI smoke test.
 - [ ] Portfolio opens with five workloads and expected ratio table; both quadrant thresholds align. Selecting a point or the fallback picker opens the correct workload.
-- [ ] Navigate from Support assessment to a benefit, input source, and back downstream; correct IDs and period preserved. Inspect outcome → accepted work → execution.
+- [ ] Navigate from Support assessment to a value claim, input source, and back downstream; correct IDs and period preserved. Inspect outcome → accepted work → execution.
 - [ ] Change Support margin only from .60 to .80 in Investment lab; portfolio projected ratio changes to 1.65x; recorded ratio stays 1.425x; approval/evidence unchanged. Reset.
 - [ ] Inspect Operations continuity gate; expansion remains blocked despite Scale quadrant.
 - [ ] Inspect Knowledge service requirement; Sustain is not an automatic approval to expand AI.

@@ -177,6 +177,7 @@ def test_chart_coordinates_use_domain(p):
     f=quadrant_chart(rows,p.policy)
     assert len(f.data)==5
     assert list(f.data[0].x)==[3] and list(f.data[0].y)==[pytest.approx(1.425)]
+    assert f.layout.yaxis.title.text == "Monthly economic value / recurring cost"
     assert len(f.to_json())>100
 
 

@@ -12,6 +12,9 @@ def test_portfolio_and_navigation():
     app.button(key="nav-Evidence spine").click().run()
     assert not app.exception
     assert any("Customer Support Agent" in t.value for t in app.title)
+    assert any(m.label == "Included economic value (estimate)" and m.value == "$114,000" for m in app.metric)
+    assert any(m.label == "Recorded value / cost" and m.value == "1.43×" for m in app.metric)
+    assert any("Current value / cost: 1.43×" in text.value for text in app.markdown)
     app.button(key="nav-Investment lab").click().run()
     assert not app.exception
     app.button(key="nav-Decision & reassessment").click().run()

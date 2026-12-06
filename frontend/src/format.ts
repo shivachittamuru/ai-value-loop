@@ -6,3 +6,13 @@ export const pct=(n:number|null|undefined)=>n==null?'—':`${(n*100).toFixed(1).
 export const val=(n:unknown,unit:unknown)=>typeof n!=='number'?String(n??'—'):unit==='fraction'?pct(n):String(unit).startsWith('USD')?money(n):`${num(n)}${unit&&unit!=='count'?' '+unit:''}`;
 export const short=(id:string)=>(({support:'Support',coding:'Developer',sales:'Sales',operations:'Operations',knowledge:'Knowledge'} as Record<string,string>)[id]??id);
 export const human=(s:string)=>s.replaceAll('_',' ').replace(/^./,v=>v.toUpperCase());
+export const displayText=(s:string)=>s
+  .replace(/^(Current|Projected) benefit\/cost:/,'$1 value / cost:')
+  .replace('included economic benefit','included economic value')
+  .replace('reviewed, excluded benefit','reviewed, excluded value')
+  .replace('new benefit evidence','new value evidence')
+  .replace('Override must target an included benefit','Override must target an included value claim')
+  .replace('Unknown benefit override','Unknown value claim override')
+  .replace('shared benefits without allocation','shared value without allocation')
+  .replace('a separately additive benefit','separately additive value')
+  .replace('commercial benefit pathway','commercial value pathway');

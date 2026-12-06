@@ -5,7 +5,7 @@ description: Synthetic AI investment evidence-to-decision reference application.
 
 **From AI consumption to evidence-driven investment decisions.**
 
-A local Python reference application with React/FastAPI and Streamlit interfaces for a fictional five-workload Contoso portfolio. It connects execution, accepted work, business outcomes, economic benefits, decisions, proposed interventions, recorded authorization and reassessment. It is a learning and partner-event demonstration, not an investment optimizer or a production product.
+A local Python reference application with React/FastAPI and Streamlit interfaces for a fictional five-workload Contoso portfolio. It connects execution, accepted work, business outcomes, economic value, decisions, proposed interventions, recorded authorization and reassessment. It is a learning and partner-event demonstration, not an investment optimizer or a production product.
 
 AI Value Loop uses the Evidence Spine methodology for evidence relationships and bidirectional navigation. The application and Python package have been renamed; the evidence contract, synthetic data, calculations and decision rules are unchanged. The GitHub repository and local root directory remain `ai-evidence-spine` for now.
 
@@ -52,7 +52,7 @@ Read [the guided demo script](docs/demo-storyline.md) for the precise sequence a
 
 ## 3. What the initial portfolio teaches
 
-| Workload | Monthly cost | Included benefit | Ratio | Evidence | Quadrant | Decision implication |
+| Workload | Monthly cost | Included economic value | Value / cost | Evidence | Quadrant | Decision implication |
 |---|---:|---:|---:|---|---|---|
 | Support | $80K | $114K | 1.425x | Strong | Optimize | Improve economics; review after intervention |
 | Developer | $45K | $90K | 2.00x | Partial | Investigate | Prove usable engineering capacity, not payroll savings |
@@ -60,7 +60,7 @@ Read [the guided demo script](docs/demo-storyline.md) for the precise sequence a
 | Operations | $30K | $48K | 1.60x | Strong | Scale | Continuity gate blocks expansion pending review |
 | Knowledge | $60K | $40K | 0.667x | Partial | Reconsider | Sustain required knowledge service, compare alternatives |
 
-Support follow-up: $70K recurring cost, $138K included benefit, 1.971x, Strong; Scale candidate, **not authorized expansion**. $240K in fictional one-time optimization expense is separately disclosed. See `docs/legacy-migration.md` for changes from the Power BI prototype.
+Support follow-up: $70K recurring cost, $138K included economic value, 1.971x, Strong; Scale candidate, **not authorized expansion**. $240K in fictional one-time optimization expense is separately disclosed. See `docs/legacy-migration.md` for changes from the Power BI prototype.
 
 ## 4. How the repository is organized
 
@@ -73,7 +73,7 @@ ai-evidence-spine/
 │   ├── api.py                    # FastAPI adapter for the React interface
 │   ├── contracts.py              # Pydantic types and local field rules
 │   ├── repository.py             # loading, referential and reconciliation checks
-│   ├── economics.py              # single source of truth for benefit calculations
+│   ├── economics.py              # single source of truth for value calculations
 │   ├── decisions.py              # quadrant + gates + candidate recommendation
 │   ├── lineage.py                # typed forward and reverse evidence links
 │   ├── simulation.py             # separate annual commercial hypothesis

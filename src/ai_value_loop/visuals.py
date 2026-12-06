@@ -34,6 +34,6 @@ def quadrant_chart(rows: list[dict], policy: Policy) -> go.Figure:
             hovertemplate="<b>%{text}</b><br>Review: %{customdata[1]}<br>Current ratio: %{customdata[2]:.2f}×<br>Displayed ratio: %{y:.2f}×<br>Displayed cost: $%{customdata[3]:,.0f}<br>Recorded evidence: %{customdata[4]}<br>Quadrant: %{customdata[5]}<br>Action: %{customdata[6]}<extra></extra>"))
     fig.update_layout(height=480, margin=dict(l=45,r=25,t=20,b=55), dragmode="select", clickmode="event+select",
         xaxis=dict(title="Decision-relevant evidence rating (ordinal, not probability)",tickmode="array",tickvals=[0,1,2,3],ticktext=["Unknown","Weak","Partial","Strong"],range=[-.35,3.4],fixedrange=True,showgrid=False),
-        yaxis=dict(title="Monthly economic benefit / recurring cost",range=[lo,hi],ticksuffix="×",gridcolor="rgba(130,146,163,.16)"),
+        yaxis=dict(title="Monthly economic value / recurring cost",range=[lo,hi],ticksuffix="×",gridcolor="rgba(130,146,163,.16)"),
         plot_bgcolor="rgba(0,0,0,0)",paper_bgcolor="rgba(0,0,0,0)")
     return fig

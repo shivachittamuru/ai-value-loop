@@ -26,7 +26,7 @@ def main():
             benefits.append(dict(ReviewId=r.review_id,BenefitId=b.id,Claim=b.label,Nature=b.nature.value,Attribution=b.attribution.value,Rating=x.decision_rating.value,Gross=x.gross,Adjusted=x.adjusted,Included=b.included,InclusionRationale=b.inclusion_rationale,Formula=x.formula,Inputs=json.dumps(x.inputs),Synthetic=True))
     if args.command=="validate":
         print(f"PASS: {len(p.specs)} workloads, {len(p.reviews)} reviews, {len(g.nodes)} evidence/claim nodes, {len(g.edges)} typed links.")
-        for row in rows: print(f"{row['ReviewId']:20} ${row['RecurringCost']:9,.0f} cost  ${row['EstimatedBenefit']:9,.0f} benefit  {row['ValueToCost']:.3f}x  {row['EvidenceRating']:7}  {row['Quadrant']:11} / {row['RecommendedAction']}")
+        for row in rows: print(f"{row['ReviewId']:20} ${row['RecurringCost']:9,.0f} cost  ${row['EstimatedBenefit']:9,.0f} value  {row['ValueToCost']:.3f}x  {row['EvidenceRating']:7}  {row['Quadrant']:11} / {row['RecommendedAction']}")
     else:
         args.out.mkdir(parents=True,exist_ok=True)
         def write_csv(name,data):

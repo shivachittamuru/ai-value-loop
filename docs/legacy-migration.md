@@ -1,4 +1,7 @@
-# From the Power BI discovery prototype to the evidence spine
+---
+title: From the Power BI Discovery Prototype to the Evidence Spine
+description: Migration context for the synthetic portfolio and economic claims.
+---
 
 ## What was retained
 
@@ -16,7 +19,7 @@ The starter reinterprets these synthetic cost totals as recurring customer deliv
 
 ## Deliberate changes in economic claims
 
-| Workload | Prior Power BI decision basis | New included benefit | Why |
+| Workload | Prior Power BI decision basis | New included value | Why |
 |---|---|---|---|
 | Support | $90K revenue × 60% = $54K | $60K fictional contractor expense reduction + $54K contribution = $114K | Multiple justified independent pathways; capacity excluded as overlap |
 | Developer | $180K capacity × 50% = $90K | $90K, reproduced from active labor sample | Explicit 450 comparable tasks, 4 active hours saved, $100 loaded rate and 50% usable fraction; not elapsed cycle time |
@@ -24,7 +27,7 @@ The starter reinterprets these synthetic cost totals as recurring customer deliv
 | Operations | $30K avoided vendor cost | $48K: vendor $30K + separately evidenced fictional overtime $18K | Separate business-as-usual expense pools, not capacity proxy; attractive economics with continuity gap |
 | Knowledge | $200K productivity × 30% = $60K | $40K usable capacity hypothesis | Rebuilt from accepted work population, active time reduction, rate and usable fraction; fictional required service and fallback |
 
-The original total gross value claims are **not** imported as unexplained facts. Some alternative legacy claims were omitted or replaced because their formulas or independent benefit boundaries were unavailable. New inputs and invoice/experiment/control records are intentionally fictional designs, not a retrospective audit or evidence that these improvements actually occurred. The synthetic assumptions are documented in the source record and the generator. The operations continuity condition, mandatory knowledge-service obligation and follow-up Support decision/authorization are new scenario choices to diversify learning. The old Power BI report should be preserved unchanged as a fallback, not expected to numerically match the revised contract without importing new exports.
+The original total gross value claims are **not** imported as unexplained facts. Some alternative legacy claims were omitted or replaced because their formulas or independent value boundaries were unavailable. New inputs and invoice/experiment/control records are intentionally fictional designs, not a retrospective audit or evidence that these improvements actually occurred. The synthetic assumptions are documented in the source record and the generator. The operations continuity condition, mandatory knowledge-service obligation and follow-up Support decision/authorization are new scenario choices to diversify learning. The old Power BI report should be preserved unchanged as a fallback, not expected to numerically match the revised contract without importing new exports.
 
 ## Migration guidance
 

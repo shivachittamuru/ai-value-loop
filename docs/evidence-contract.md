@@ -1,4 +1,7 @@
-# Evidence Contract v2 — Starter specification
+---
+title: Evidence Contract v2
+description: Starter specification for economic claims, evidence and decisions.
+---
 
 ## What is standardized
 
@@ -15,7 +18,7 @@ The contract connects identity, source records, normalized observations, economi
 | Work | Aggregate business-work batch | Attempted and accepted work, human intervention, execution IDs and acceptance evidence |
 | CostItem | Allocated cost component | Category, amount, recurring vs one-time, allocation explanation, evidence and relevant execution links |
 | Outcome | Comparable business metric | Baseline/current, unit, direction, comparison method, attribution, related work, separate measurement and attribution evidence IDs |
-| Benefit | Economic claim | Formula, typed input references, linked outcomes and evidence, claim nature, attribution, inclusion policy, overlap group, rationale, limitations |
+| Benefit | Economic value claim | Formula, typed input references, linked outcomes and evidence, claim nature, attribution, inclusion policy, overlap group, rationale, limitations |
 | Gate | Required decision condition | Pass / Conditional / Fail / Unknown, evidence and condition |
 | Dependency | Exposure | Tolerance, fallback, last exercise date, related workloads, evidence |
 | Opportunity | Proposed intervention | Purpose, targeted claims, funding, owner, horizon, criteria, gate, hypothesis, reassessment trigger, dependencies |
@@ -41,13 +44,13 @@ These are not interchangeable. A robust observed association may have Strong mea
 
 ### Demo decision-rating rule
 
-For a benefit, take the weakest required source/input evidence, outcome measurement and relevant attribution evidence. Do not average ordinal positions. Potential or observed benefits are capped at Partial for this demonstration's **funding-readiness** rating; unknown attribution is capped at Weak, associated attribution at Partial. Strong evidence of a calculation is distinct from funding readiness. This explicit conservative cap is our design choice, not Patrick's required method. `input_rating` retains the evidence rating before those claim/attribution caps; detailed reasons show the relevant evidence.
+For an economic value claim, take the weakest required source/input evidence, outcome measurement and relevant attribution evidence. Do not average ordinal positions. Potential or observed claims are capped at Partial for this demonstration's **funding-readiness** rating; unknown attribution is capped at Weak, associated attribution at Partial. Strong evidence of a calculation is distinct from funding readiness. This explicit conservative cap is our design choice, not Patrick's required method. `input_rating` retains the evidence rating before those claim/attribution caps; detailed reasons show the relevant evidence.
 
-For the plotted workload rating, take the weakest among included benefits, recurring cost evidence and accepted-work evidence. No materiality threshold or weighted composite score is used in this starter. Controls and dependency checks remain independent. This can be conservative when small uncertain claims are included; review inclusion with business owners rather than silently elevating the whole workload.
+For the plotted workload rating, take the weakest among included value claims, recurring cost evidence and accepted-work evidence. No materiality threshold or weighted composite score is used in this starter. Controls and dependency checks remain independent. This can be conservative when small uncertain claims are included; review inclusion with business owners rather than silently elevating the whole workload.
 
-Evidence-backed benefit is the sum of included, realized, attributed/incremental, Strong-rated claims. If none qualify, it is **not established** (null / dash), not an estimate of zero actual business value. Missing required source inputs fail validation rather than becoming zero. A zero cost denominator produces an unavailable ratio, not infinity. No result is presented as actual customer ROI.
+Evidence-backed value is the sum of included, realized, attributed/incremental, Strong-rated claims. If none qualify, it is **not established** (null / dash), not an estimate of zero actual business value. Missing required source inputs fail validation rather than becoming zero. A zero cost denominator produces an unavailable ratio, not infinity. No result is presented as actual customer ROI.
 
-## Benefit calculation methods
+## Value calculation methods
 
 Every input is an `InputRef` with label, unit, `source_id`, and field. It resolves to a numeric fact from an evidence record, a normalized outcome, or a work aggregate. The source-to-claim edge is built automatically.
 
@@ -58,17 +61,17 @@ Every input is an `InputRef` with label, unit, `source_id`, and field. It resolv
 | conversion_contribution | eligible opportunities × conversion uplift (fraction) × contract revenue basis × recognition fraction × margin | Sales: 1,000 × 0.02 × $4,500 × 1 × 0.6 = $54K potential contribution |
 | avoided_cost | comparable baseline spend − current spend | Operations: $60K − $30K = $30K vendor expense avoided |
 
-The `realization` variable is explicitly a usable-capacity assumption, not a cash-savings conversion. No general-purpose unexplained discount applies to all claims. The margin input has a source and rationale. Active labor time is not interchangeable with elapsed cycle time. Negative improvements can produce negative benefits; no silent floor to zero. The monthly sales calculation and the separate annual SalesHypothesis have different units and horizons and are never added together.
+The `realization` variable is explicitly a usable-capacity assumption, not a cash-savings conversion. No general-purpose unexplained discount applies to all claims. The margin input has a source and rationale. Active labor time is not interchangeable with elapsed cycle time. Negative improvements can produce negative value; no silent floor to zero. The monthly sales calculation and the separate annual SalesHypothesis have different units and horizons and are never added together.
 
 ### Inclusion, overlap and cost boundaries
 
-Each included benefit has an overlap group and rationale. At most one included claim per group; alternative claims remain navigable. This enforces the declared grouping, not the truth of financial independence. Cross-workload substitution is recorded qualitatively and needs separate financial reconciliation before aggregation. Gross value claims are never blindly summed. No portfolio total estimated benefit is presented in the primary UI.
+Each included value claim has an overlap group and rationale. At most one included claim per group; alternative claims remain navigable. This enforces the declared grouping, not the truth of financial independence. Cross-workload substitution is recorded qualitatively and needs separate financial reconciliation before aggregation. Gross value claims are never blindly summed. No portfolio total estimated value is presented in the primary UI.
 
-Provider charges are a subset of AI execution cost (model + runtime), which is a subset of total recurring customer delivery cost (including AI-specific review, maintenance and controls). They must not be added together. The synthetic avoided expense pools represent business-as-usual non-AI operating expense; they exclude AI-specific delivery cost to avoid overlap. One-time implementation expense is separate; the monthly benefit-to-cost ratio excludes it and is not full lifecycle ROI. The hypothetical next-$2M budget is an additional funding decision, not monthly operating cost.
+Provider charges are a subset of AI execution cost (model + runtime), which is a subset of total recurring customer delivery cost (including AI-specific review, maintenance and controls). They must not be added together. The synthetic avoided expense pools represent business-as-usual non-AI operating expense; they exclude AI-specific delivery cost to avoid overlap. One-time implementation expense is separate; the monthly value / cost ratio excludes it and is not full lifecycle ROI. The hypothetical next-$2M budget is an additional funding decision, not monthly operating cost.
 
 ## Decision lifecycle
 
-1. A baseline assessment compares the included adjusted monthly benefit / recurring cost with the 1.5x hurdle and requires Strong decision-relevant evidence for the right side. Numeric X positions 0–3 are chart coordinates only. Unknown or missing economics are displayed in a table instead of a misleading quadrant.
+1. A baseline assessment compares the included adjusted monthly value / recurring cost with the 1.5x hurdle and requires Strong decision-relevant evidence for the right side. Numeric X positions 0–3 are chart coordinates only. Unknown or missing economics are displayed in a table instead of a misleading quadrant.
 2. Independent required control results and untested dependency fallbacks can block expansion. A mandatory service may warrant Sustain, with alternatives evaluated; it does not guarantee AI funding. A Scale candidate still requires marginal economics, capacity, and approval.
 3. Proposal purpose may differ from quadrant. No proposal counts as authorization. Only a recorded decision by the specified authority permits an action; the code validates the referenced opportunity and funding ceiling.
 4. The subsequent Support review links to the prior authorization and action, records actual fictional one-time spend, and recalculates the decision from its own evidence. Historic evidence is not overwritten by what-if state. Only Support has a subsequent review in the starter.
