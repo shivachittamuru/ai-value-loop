@@ -1,0 +1,12 @@
+export type Rating = 'Unknown'|'Weak'|'Partial'|'Strong';
+export type Assessment = {quadrant:string;recommended_action:string;reasons:string[];expansion_eligible:boolean;hypothetical:boolean};
+export type Economics = {recurring_cost:number;estimated_benefit:number;evidence_backed_benefit:number|null;benefit_to_cost:number|null;accepted:number;attempted:number;acceptance_rate:number|null;cost_per_accepted:number|null;one_time_cost:number;evidence_rating:Rating;provider_cost:number;ai_execution_cost:number;benefits:{benefit_id:string;gross:number;adjusted:number;included:boolean;decision_rating:Rating;evidence_backed:boolean}[]};
+export type Input = {key:string;label:string;unit:string;source_id:string;value:number};
+export type InputGroup = {benefit_id:string;label:string;formula:string;fields:Input[]};
+export type Proposal = {id:string;title:string;purpose:string;proposed_funding:number;owner_role:string;validation_days:number;success_criteria:string;decision_gate:string;expected_outcome:string;reassessment_trigger:string;dependency_note:string;target_claim_ids:string[]};
+export type Review = {review_id:string;workload_id:string;name:string;period:string;economics:Economics;assessment:Assessment;projection:{cost:number;benefit:number;ratio:number|null;active:boolean};projected_assessment:Assessment;rating_position:number;opportunity:Proposal;decision:{id:string;status:string;authorized_funding:number;authority:string;action:string}|null;reassessment:{id:string;previous_review_id:string;action_id:string;actual_one_time_cost:number;criteria_result:string;result:string}|null;inputs:InputGroup[]};
+export type Node = {id:string;review_id:string;stage:string;label:string;detail:Record<string,unknown>};
+export type Edge = {source:string;target:string;relation:string};
+export type Data = {policy:{economic_hurdle:number;evidence_hurdle:string;investment_budget:number};initial_ids:string[];latest_ids:string[];reviews:Review[];nodes:Node[];edges:Edge[];funding:{proposed:number;authorized:number}};
+export type Scenario = {cost_multiplier:number;benefit_multiplier:number;overrides:Record<string,Record<string,Record<string,number>>>};
+export type View = 'portfolio'|'evidence'|'lab'|'review';
