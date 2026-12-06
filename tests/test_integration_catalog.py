@@ -32,6 +32,10 @@ def test_catalog_endpoint_and_evidence_references():
         stages = {node['stage'] for node in nodes.values() if node['review_id'] in review_ids}
         for mapping in workload.evidence_mappings:
             assert set(mapping.evidence_types) <= stages
+            sources = [node for node in nodes.values() if node['review_id'] in review_ids and node['stage'] == 'Source evidence']
+            costs = [node for node in nodes.values() if node['review_id'] in review_ids and node['stage'] == 'Cost']
+            assert set(mapping.source_kinds) <= {node['detail']['kind'] for node in sources}
+            assert set(mapping.cost_categories) <= {node['detail']['category'] for node in costs}
         for intervention in workload.interventions:
             assert intervention.review_id in review_ids
             assert intervention.proposal_id == reviews[intervention.review_id]['opportunity']['id']
@@ -43,6 +47,7 @@ def test_catalog_endpoint_and_evidence_references():
 @pytest.mark.parametrize('mutation', [
     'duplicate_capability', 'duplicate_workload', 'unknown_capability',
     'unknown_stage', 'unsupported_stage', 'duplicate_proposal', 'non_microsoft_docs',
+    'source_without_stage', 'cost_without_stage', 'duplicate_source_kind',
 ])
 def test_catalog_rejects_invalid_structure_and_references(mutation):
     data = deepcopy(load_catalog().model_dump())
@@ -61,5 +66,11 @@ def test_catalog_rejects_invalid_structure_and_references(mutation):
         workload['interventions'].append(deepcopy(workload['interventions'][0]))
     elif mutation == 'non_microsoft_docs':
         data['capabilities'][0]['documentation'] = ['https://example.com/']
+    elif mutation == 'source_without_stage':
+        workload['evidence_mappings'][0]['evidence_types'] = ['Execution']
+    elif mutation == 'cost_without_stage':
+        workload['evidence_mappings'][0]['cost_categories'] = ['model']
+    elif mutation == 'duplicate_source_kind':
+        workload['evidence_mappings'][0]['source_kinds'] = ['Execution', 'Execution']
     with pytest.raises(ValidationError):
         CapabilityCatalog.model_validate(data)

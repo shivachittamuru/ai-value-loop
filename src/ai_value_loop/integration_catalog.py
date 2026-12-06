@@ -52,6 +52,19 @@ class EvidenceMapping(CatalogModel):
     evidence_types: list[EvidenceType] = Field(min_length=1)
     integration_kind: IntegrationKind
     note: str = Field(min_length=1)
+    source_kinds: list[str] = Field(default_factory=list)
+    cost_categories: list[str] = Field(default_factory=list)
+
+    @model_validator(mode="after")
+    def check_context_filters(self):
+        if self.source_kinds and "Source evidence" not in self.evidence_types:
+            raise ValueError("Source kinds require a Source evidence mapping")
+        if self.cost_categories and "Cost" not in self.evidence_types:
+            raise ValueError("Cost categories require a Cost mapping")
+        for values in (self.source_kinds, self.cost_categories):
+            if any(not value for value in values) or len(values) != len(set(values)):
+                raise ValueError("Context filters must contain unique nonempty values")
+        return self
 
 
 class InterventionMapping(CatalogModel):

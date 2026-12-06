@@ -51,6 +51,7 @@ Open <http://127.0.0.1:5173>. Keep the API terminal running. The React package i
 ```text
 frontend/src/main.tsx          Shared UI state; four views
 frontend/src/Evidence.tsx      Record-level graph navigation
+frontend/src/Technology.tsx    Optional contextual capability pathways
 frontend/src/components.tsx    SVG quadrant + reusable metrics
 frontend/src/api.ts            Typed HTTP client
 frontend/src/types.ts          UI-facing API shapes
@@ -81,10 +82,13 @@ The portfolio recurring cost sums the displayed reviews. When those reviews span
 periods, the metric identifies the latest-workload-review basis and the table shows
 each review period.
 
-For a future UI integration, show the proposed platform and governance pathway in
-an optional workload detail, with capability-to-evidence links and limitations
-available on demand. Keep catalog context separate from recorded evidence and
-never present a proposed integration as a deployment, registration or approval.
+The React interface loads the catalog separately. Portfolio, Evidence Spine,
+Investment Lab and reassessment show compact illustrative pathways with details
+on demand. Evidence matching uses the workload, stage, source kind and, for cloud
+cost pathways, cost category. A source kind without an explicit catalog mapping
+has no pathway shown. Catalog context is not recorded provenance, deployment,
+registration or approval. If the optional catalog request fails, the core UI
+remains available and the browser console reports the failure.
 
 ## UI design constraints
 

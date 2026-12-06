@@ -251,14 +251,15 @@
       "deployment": {"capability_id": "copilot-studio", "rationale": "Illustrative support agent design with customer-service workflows and handoffs."},
       "governance": {"capability_ids": ["agent-365", "entra-agent-id", "defender", "purview"], "note": "Potential centralized governance, subject to supported integration, licensing, tenant configuration and agent identity."},
       "evidence_mappings": [
-        {"capability_id": "copilot-studio-analytics", "evidence_types": ["Execution"], "integration_kind": "configurable", "note": "Agent activity may inform execution evidence; it does not establish accepted cases."},
-        {"capability_id": "application-insights", "evidence_types": ["Execution"], "integration_kind": "configurable", "note": "Configured telemetry can support runtime diagnostics."},
+        {"capability_id": "copilot-studio-analytics", "evidence_types": ["Execution", "Source evidence"], "source_kinds": ["Execution"], "integration_kind": "configurable", "note": "Agent activity may inform execution evidence; it does not establish accepted cases."},
+        {"capability_id": "application-insights", "evidence_types": ["Execution", "Source evidence"], "source_kinds": ["Execution"], "integration_kind": "configurable", "note": "Configured telemetry can support runtime diagnostics."},
         {"capability_id": "dynamics-365", "evidence_types": ["Accepted work", "Outcome"], "integration_kind": "custom", "note": "Reconcile case and sales records to the workload's definitions and comparison."},
-        {"capability_id": "enterprise-systems", "evidence_types": ["Cost", "Value", "Source evidence"], "integration_kind": "custom", "note": "Finance and staffing systems substantiate expense and contribution, not cloud telemetry alone."},
+        {"capability_id": "enterprise-systems", "evidence_types": ["Cost", "Value", "Source evidence"], "source_kinds": ["Cost", "Economic input", "Monetization"], "integration_kind": "custom", "note": "Finance and staffing systems substantiate expense and contribution, not cloud telemetry alone."},
         {"capability_id": "agent-365", "evidence_types": ["Control"], "integration_kind": "custom", "note": "Supported governance signals could inform control review; owners still determine gate results."},
-        {"capability_id": "fabric-data-factory", "evidence_types": ["Source evidence"], "integration_kind": "configurable", "note": "A governed pipeline could join separately authorized operational and financial records."},
-        {"capability_id": "power-automate", "evidence_types": ["Proposal", "Authorized decision", "Reassessment"], "integration_kind": "custom", "note": "An approval and review workflow would need explicit authority and evidence links."},
-        {"capability_id": "cost-management", "evidence_types": ["Cost"], "integration_kind": "custom", "note": "Allocate eligible cloud charges alongside non-cloud workload costs."},
+        {"capability_id": "fabric-data-factory", "evidence_types": ["Source evidence"], "source_kinds": ["Cost", "Economic input", "Monetization", "Outcome measurement"], "integration_kind": "configurable", "note": "A governed pipeline could join separately authorized operational and financial records."},
+        {"capability_id": "power-automate", "evidence_types": ["Proposal", "Authorized decision", "Action", "Reassessment"], "integration_kind": "custom", "note": "An approval and review workflow would need explicit authority and evidence links."},
+        {"capability_id": "azure-monitor", "evidence_types": ["Reassessment"], "integration_kind": "custom", "note": "Configured operational alerts could prompt a future review; business results still require separate evidence."},
+        {"capability_id": "cost-management", "evidence_types": ["Cost"], "cost_categories": ["model", "infrastructure"], "integration_kind": "custom", "note": "Allocate eligible cloud charges alongside non-cloud workload costs."},
         {"capability_id": "power-bi", "evidence_types": ["Decision", "Reassessment"], "integration_kind": "custom", "note": "Present reviewed decisions and subsequent evidence without making approvals."}
       ],
       "interventions": [
@@ -271,13 +272,13 @@
       "deployment": {"capability_id": "azure-container-apps", "rationale": "Illustrative custom engineering agent hosted on Azure; GitHub Copilot is a separate development aid."},
       "governance": {"capability_ids": ["agent-365", "entra-agent-id", "defender", "purview"], "note": "Agent 365 is a potential pathway only; verify the custom agent's supported registration and SDK integration, permissions and licensing."},
       "evidence_mappings": [
-        {"capability_id": "application-insights", "evidence_types": ["Execution"], "integration_kind": "custom", "note": "Custom instrumentation could capture agent calls and runtime errors."},
-        {"capability_id": "azure-boards", "evidence_types": ["Accepted work", "Source evidence"], "integration_kind": "custom", "note": "Reconcile work items to accepted engineering tasks; completion alone is not sufficient."},
+        {"capability_id": "application-insights", "evidence_types": ["Execution", "Source evidence"], "source_kinds": ["Execution"], "integration_kind": "custom", "note": "Custom instrumentation could capture agent calls and runtime errors."},
+        {"capability_id": "azure-boards", "evidence_types": ["Accepted work", "Source evidence"], "source_kinds": ["Accepted work", "Outcome measurement"], "integration_kind": "custom", "note": "Reconcile work items to accepted engineering tasks; completion alone is not sufficient."},
         {"capability_id": "enterprise-systems", "evidence_types": ["Outcome", "Value"], "integration_kind": "custom", "note": "Measure active time and productive redeployment; released capacity is not payroll savings."},
         {"capability_id": "github-copilot", "evidence_types": ["Proposal"], "integration_kind": "native", "note": "An adjacent development aid, not a telemetry source for the custom agent."},
         {"capability_id": "agent-365", "evidence_types": ["Control"], "integration_kind": "custom", "note": "Only supported custom-agent integrations could inform governance review."},
-        {"capability_id": "cost-management", "evidence_types": ["Cost"], "integration_kind": "custom", "note": "Allocate cloud costs and reconcile engineering and other expenses separately."},
-        {"capability_id": "foundry-evaluations", "evidence_types": ["Source evidence"], "integration_kind": "custom", "note": "Evaluate representative outputs if the integration is configured; scores are not accepted tasks."},
+        {"capability_id": "cost-management", "evidence_types": ["Cost"], "cost_categories": ["model", "infrastructure"], "integration_kind": "custom", "note": "Allocate cloud costs and reconcile engineering and other expenses separately."},
+        {"capability_id": "foundry-evaluations", "evidence_types": ["Source evidence"], "source_kinds": ["Control"], "integration_kind": "custom", "note": "Evaluate representative outputs if the integration is configured; scores are not accepted tasks."},
         {"capability_id": "power-bi", "evidence_types": ["Decision"], "integration_kind": "custom", "note": "Present the review using a separately governed model."}
       ],
       "interventions": [
@@ -289,13 +290,13 @@
       "deployment": {"capability_id": "copilot-studio", "rationale": "Illustrative sales qualification agent connected to business workflows."},
       "governance": {"capability_ids": ["agent-365", "entra-agent-id", "defender", "purview"], "note": "Potential centralized governance, subject to supported integration, licensing, tenant configuration and agent identity."},
       "evidence_mappings": [
-        {"capability_id": "copilot-studio-analytics", "evidence_types": ["Execution"], "integration_kind": "configurable", "note": "Configured usage data supports operational analysis, not attributable sales uplift."},
+        {"capability_id": "copilot-studio-analytics", "evidence_types": ["Execution", "Source evidence"], "source_kinds": ["Execution"], "integration_kind": "configurable", "note": "Configured usage data supports operational analysis, not attributable sales uplift."},
         {"capability_id": "dynamics-365", "evidence_types": ["Accepted work", "Outcome"], "integration_kind": "custom", "note": "Define eligible opportunities and compare conversion using a controlled cohort."},
-        {"capability_id": "dataverse", "evidence_types": ["Source evidence"], "integration_kind": "configurable", "note": "Business tables can hold source records when appropriately configured."},
-        {"capability_id": "enterprise-systems", "evidence_types": ["Value", "Source evidence"], "integration_kind": "custom", "note": "Finance must validate recognition and contribution; revenue is not contribution."},
+        {"capability_id": "dataverse", "evidence_types": ["Source evidence"], "source_kinds": ["Accepted work", "Outcome measurement", "Economic input"], "integration_kind": "configurable", "note": "Business tables can hold source records when appropriately configured."},
+        {"capability_id": "enterprise-systems", "evidence_types": ["Value", "Source evidence"], "source_kinds": ["Economic input"], "integration_kind": "custom", "note": "Finance must validate recognition and contribution; revenue is not contribution."},
         {"capability_id": "agent-365", "evidence_types": ["Control"], "integration_kind": "custom", "note": "Governance signals do not determine the business control outcome."},
         {"capability_id": "fabric-data-factory", "evidence_types": ["Outcome"], "integration_kind": "custom", "note": "Integrate eligible cohorts and outcomes without inferring causality."},
-        {"capability_id": "finops-toolkit", "evidence_types": ["Cost"], "integration_kind": "custom", "note": "Reconcile configured cloud cost data to the full workload cost boundary."},
+        {"capability_id": "finops-toolkit", "evidence_types": ["Cost"], "cost_categories": ["model", "infrastructure"], "integration_kind": "custom", "note": "Reconcile configured cloud cost data to the full workload cost boundary."},
         {"capability_id": "power-bi", "evidence_types": ["Decision"], "integration_kind": "custom", "note": "Display the separately established pilot evidence and decision."}
       ],
       "interventions": [
@@ -307,12 +308,12 @@
       "deployment": {"capability_id": "foundry-agents", "rationale": "Illustrative Foundry agent for incident assistance and operational workflows."},
       "governance": {"capability_ids": ["agent-365", "entra-agent-id", "defender", "purview"], "note": "Potential Foundry-to-Agent 365 governance subject to agent type, tenant enablement, permissions and licensing."},
       "evidence_mappings": [
-        {"capability_id": "foundry-tracing", "evidence_types": ["Execution"], "integration_kind": "configurable", "note": "Configured traces can show supported agent operations."},
+        {"capability_id": "foundry-tracing", "evidence_types": ["Execution", "Source evidence"], "source_kinds": ["Execution"], "integration_kind": "configurable", "note": "Configured traces can show supported agent operations."},
         {"capability_id": "azure-monitor", "evidence_types": ["Control", "Dependency"], "integration_kind": "custom", "note": "Operational signals can inform continuity checks; a fallback drill must still be performed."},
-        {"capability_id": "foundry-evaluations", "evidence_types": ["Source evidence"], "integration_kind": "configurable", "note": "Evaluation outputs can support technical quality review."},
+        {"capability_id": "foundry-evaluations", "evidence_types": ["Source evidence"], "source_kinds": ["Control"], "integration_kind": "configurable", "note": "Evaluation outputs can support technical quality review."},
         {"capability_id": "enterprise-systems", "evidence_types": ["Accepted work", "Outcome", "Cost", "Value"], "integration_kind": "custom", "note": "Incident, staffing and finance systems define accepted incidents and substantiated avoided expense."},
         {"capability_id": "agent-365", "evidence_types": ["Control"], "integration_kind": "custom", "note": "Supported governance signals inform but do not replace the continuity gate."},
-        {"capability_id": "finops-toolkit", "evidence_types": ["Cost"], "integration_kind": "custom", "note": "Combine allocated cloud costs with other delivery costs."},
+        {"capability_id": "finops-toolkit", "evidence_types": ["Cost"], "cost_categories": ["model", "infrastructure"], "integration_kind": "custom", "note": "Combine allocated cloud costs with other delivery costs."},
         {"capability_id": "power-automate", "evidence_types": ["Proposal"], "integration_kind": "custom", "note": "Route a human review of the proposed intervention."}
       ],
       "interventions": [
@@ -324,13 +325,13 @@
       "deployment": {"capability_id": "foundry-agents", "rationale": "Illustrative Foundry agent for grounded knowledge access."},
       "governance": {"capability_ids": ["agent-365", "entra-agent-id", "defender", "purview"], "note": "Potential Foundry-to-Agent 365 governance subject to agent type, tenant enablement, permissions and licensing."},
       "evidence_mappings": [
-        {"capability_id": "foundry-tracing", "evidence_types": ["Execution"], "integration_kind": "configurable", "note": "Configured traces can support investigation of retrieval and agent operations."},
-        {"capability_id": "foundry-evaluations", "evidence_types": ["Source evidence", "Control"], "integration_kind": "custom", "note": "Assess groundedness against a representative knowledge set and business quality floor."},
+        {"capability_id": "foundry-tracing", "evidence_types": ["Execution", "Source evidence"], "source_kinds": ["Execution"], "integration_kind": "configurable", "note": "Configured traces can support investigation of retrieval and agent operations."},
+        {"capability_id": "foundry-evaluations", "evidence_types": ["Source evidence", "Control"], "source_kinds": ["Control"], "integration_kind": "custom", "note": "Assess groundedness against a representative knowledge set and business quality floor."},
         {"capability_id": "azure-monitor", "evidence_types": ["Dependency"], "integration_kind": "custom", "note": "Availability signals can support review of knowledge-service continuity."},
         {"capability_id": "enterprise-systems", "evidence_types": ["Accepted work", "Outcome", "Value"], "integration_kind": "custom", "note": "Measure support demand and usable capacity; verify redeployment before claiming savings."},
         {"capability_id": "agent-365", "evidence_types": ["Control"], "integration_kind": "custom", "note": "Supported governance signals inform but do not replace access and continuity decisions."},
-        {"capability_id": "cost-management", "evidence_types": ["Cost"], "integration_kind": "custom", "note": "Reconcile cloud charges with the broader workload cost boundary."},
-        {"capability_id": "fabric-data-factory", "evidence_types": ["Source evidence"], "integration_kind": "custom", "note": "Integrate authorized knowledge and operations records for review."},
+        {"capability_id": "cost-management", "evidence_types": ["Cost"], "cost_categories": ["model", "infrastructure"], "integration_kind": "custom", "note": "Reconcile cloud charges with the broader workload cost boundary."},
+        {"capability_id": "fabric-data-factory", "evidence_types": ["Source evidence"], "source_kinds": ["Economic input", "Outcome measurement"], "integration_kind": "custom", "note": "Integrate authorized knowledge and operations records for review."},
         {"capability_id": "power-bi", "evidence_types": ["Decision"], "integration_kind": "custom", "note": "Present service obligations alongside economics and evidence."}
       ],
       "interventions": [
