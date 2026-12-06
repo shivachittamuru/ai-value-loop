@@ -1,0 +1,634 @@
+{
+  "review_id": "coding:2026-09",
+  "workload_id": "coding",
+  "period": "2026-09",
+  "currency": "USD",
+  "synthetic": true,
+  "evidence": [
+    {
+      "id": "coding:2026-09:ev-trace",
+      "kind": "Execution",
+      "source_system": "Foundry/application tracing (simulated)",
+      "source_record": "Monthly execution batch",
+      "owner_role": "Evidence Steward / source owner",
+      "rating": "Strong",
+      "rating_rationale": "Complete synthetic attempt-level aggregate, reconciled to work count.",
+      "facts": {
+        "attempts": 1200,
+        "model_calls": 7200,
+        "tokens": 36000000,
+        "retries": 800
+      },
+      "notes": "Includes unsuccessful attempts and retries; no individual trace records.",
+      "synthetic": true
+    },
+    {
+      "id": "coding:2026-09:ev-work",
+      "kind": "Accepted work",
+      "source_system": "Business workflow / evaluation (simulated)",
+      "source_record": "Acceptance audit",
+      "owner_role": "Evidence Steward / source owner",
+      "rating": "Strong",
+      "rating_rationale": "Synthetic business acceptance audit reconciles attempted and accepted populations.",
+      "facts": {
+        "attempted": 1200,
+        "accepted": 900,
+        "human_intervention": 300
+      },
+      "notes": "Human interventions may overlap rejected work; not a distinct partition.",
+      "synthetic": true
+    },
+    {
+      "id": "coding:2026-09:ev-cost-model",
+      "kind": "Cost",
+      "source_system": "FinOps / finance (simulated)",
+      "source_record": "Model provider charges reconciliation",
+      "owner_role": "Evidence Steward / source owner",
+      "rating": "Strong",
+      "rating_rationale": "Synthetic reconciled expense and allocation record.",
+      "facts": {
+        "amount": 16000
+      },
+      "notes": "Monthly attributable recurring AI workload delivery cost; categories are mutually exclusive. Human review is AI-specific review effort, separate from the business-as-usual expense pools used for avoided-cost benefits.",
+      "synthetic": true
+    },
+    {
+      "id": "coding:2026-09:ev-cost-infrastructure",
+      "kind": "Cost",
+      "source_system": "FinOps / finance (simulated)",
+      "source_record": "Allocated runtime and data reconciliation",
+      "owner_role": "Evidence Steward / source owner",
+      "rating": "Strong",
+      "rating_rationale": "Synthetic reconciled expense and allocation record.",
+      "facts": {
+        "amount": 9000
+      },
+      "notes": "Monthly attributable recurring AI workload delivery cost; categories are mutually exclusive. Human review is AI-specific review effort, separate from the business-as-usual expense pools used for avoided-cost benefits.",
+      "synthetic": true
+    },
+    {
+      "id": "coding:2026-09:ev-cost-human_review",
+      "kind": "Cost",
+      "source_system": "FinOps / finance (simulated)",
+      "source_record": "Human review and recovery reconciliation",
+      "owner_role": "Evidence Steward / source owner",
+      "rating": "Strong",
+      "rating_rationale": "Synthetic reconciled expense and allocation record.",
+      "facts": {
+        "amount": 11000
+      },
+      "notes": "Monthly attributable recurring AI workload delivery cost; categories are mutually exclusive. Human review is AI-specific review effort, separate from the business-as-usual expense pools used for avoided-cost benefits.",
+      "synthetic": true
+    },
+    {
+      "id": "coding:2026-09:ev-cost-engineering",
+      "kind": "Cost",
+      "source_system": "FinOps / finance (simulated)",
+      "source_record": "Engineering and maintenance reconciliation",
+      "owner_role": "Evidence Steward / source owner",
+      "rating": "Strong",
+      "rating_rationale": "Synthetic reconciled expense and allocation record.",
+      "facts": {
+        "amount": 7000
+      },
+      "notes": "Monthly attributable recurring AI workload delivery cost; categories are mutually exclusive. Human review is AI-specific review effort, separate from the business-as-usual expense pools used for avoided-cost benefits.",
+      "synthetic": true
+    },
+    {
+      "id": "coding:2026-09:ev-cost-controls",
+      "kind": "Cost",
+      "source_system": "FinOps / finance (simulated)",
+      "source_record": "Operational controls reconciliation",
+      "owner_role": "Evidence Steward / source owner",
+      "rating": "Strong",
+      "rating_rationale": "Synthetic reconciled expense and allocation record.",
+      "facts": {
+        "amount": 2000
+      },
+      "notes": "Monthly attributable recurring AI workload delivery cost; categories are mutually exclusive. Human review is AI-specific review effort, separate from the business-as-usual expense pools used for avoided-cost benefits.",
+      "synthetic": true
+    },
+    {
+      "id": "coding:2026-09:ev-quality",
+      "kind": "Control",
+      "source_system": "Evaluation and controls (simulated)",
+      "source_record": "Quality and safety review",
+      "owner_role": "Evidence Steward / source owner",
+      "rating": "Strong",
+      "rating_rationale": "Synthetic documented quality review; required quality floor met.",
+      "facts": {},
+      "notes": "No actual evaluation run or security approval.",
+      "synthetic": true
+    },
+    {
+      "id": "coding:2026-09:ev-fallback",
+      "kind": "Dependency",
+      "source_system": "Continuity register (simulated)",
+      "source_record": "Fallback exercise record",
+      "owner_role": "Evidence Steward / source owner",
+      "rating": "Strong",
+      "rating_rationale": "Fallback exercise documented in this fictional scenario.",
+      "facts": {},
+      "notes": "Test scope: service restoration and human handoff.",
+      "synthetic": true
+    },
+    {
+      "id": "coding:2026-09:ev-cycle-measure",
+      "kind": "Outcome measurement",
+      "source_system": "Business system (simulated)",
+      "source_record": "Elapsed engineering cycle time comparison",
+      "owner_role": "Evidence Steward / source owner",
+      "rating": "Strong",
+      "rating_rationale": "Documented synthetic measurement and denominator.",
+      "facts": {
+        "baseline": 16,
+        "current": 12
+      },
+      "notes": "Elapsed time is not saved labor; separate active-effort sample below.",
+      "synthetic": true
+    },
+    {
+      "id": "coding:2026-09:ev-cycle-attribute",
+      "kind": "Attribution",
+      "source_system": "Business evaluation (simulated)",
+      "source_record": "Matched task comparison",
+      "owner_role": "Evidence Steward / source owner",
+      "rating": "Partial",
+      "rating_rationale": "Comparison is incomplete or susceptible to confounding.",
+      "facts": {},
+      "notes": "No real experiment was run. This record describes the fictional evidence condition.",
+      "synthetic": true
+    },
+    {
+      "id": "coding:2026-09:ev-active-measure",
+      "kind": "Outcome measurement",
+      "source_system": "Business system (simulated)",
+      "source_record": "Active engineering effort on matched tasks comparison",
+      "owner_role": "Evidence Steward / source owner",
+      "rating": "Partial",
+      "rating_rationale": "Limited synthetic comparison coverage.",
+      "facts": {
+        "baseline": 10,
+        "current": 6
+      },
+      "notes": "450 comparable accepted tasks; sample is incomplete and not proof of redeployment.",
+      "synthetic": true
+    },
+    {
+      "id": "coding:2026-09:ev-active-attribute",
+      "kind": "Attribution",
+      "source_system": "Business evaluation (simulated)",
+      "source_record": "Matched time study",
+      "owner_role": "Evidence Steward / source owner",
+      "rating": "Partial",
+      "rating_rationale": "Comparison is incomplete or susceptible to confounding.",
+      "facts": {},
+      "notes": "No real experiment was run. This record describes the fictional evidence condition.",
+      "synthetic": true
+    },
+    {
+      "id": "coding:2026-09:ev-rework-measure",
+      "kind": "Outcome measurement",
+      "source_system": "Business system (simulated)",
+      "source_record": "Rework rate comparison",
+      "owner_role": "Evidence Steward / source owner",
+      "rating": "Strong",
+      "rating_rationale": "Documented synthetic measurement and denominator.",
+      "facts": {
+        "baseline": 0.2,
+        "current": 0.15
+      },
+      "notes": "Comparable workload population; synthetic measurements.",
+      "synthetic": true
+    },
+    {
+      "id": "coding:2026-09:ev-rework-attribute",
+      "kind": "Attribution",
+      "source_system": "Business evaluation (simulated)",
+      "source_record": "Before/after comparison",
+      "owner_role": "Evidence Steward / source owner",
+      "rating": "Weak",
+      "rating_rationale": "Comparison is incomplete or susceptible to confounding.",
+      "facts": {},
+      "notes": "No real experiment was run. This record describes the fictional evidence condition.",
+      "synthetic": true
+    },
+    {
+      "id": "coding:2026-09:ev-throughput-measure",
+      "kind": "Outcome measurement",
+      "source_system": "Business system (simulated)",
+      "source_record": "Deployments per month comparison",
+      "owner_role": "Evidence Steward / source owner",
+      "rating": "Strong",
+      "rating_rationale": "Documented synthetic measurement and denominator.",
+      "facts": {
+        "baseline": 80,
+        "current": 96
+      },
+      "notes": "Comparable workload population; synthetic measurements.",
+      "synthetic": true
+    },
+    {
+      "id": "coding:2026-09:ev-throughput-attribute",
+      "kind": "Attribution",
+      "source_system": "Business evaluation (simulated)",
+      "source_record": "Before/after comparison",
+      "owner_role": "Evidence Steward / source owner",
+      "rating": "Weak",
+      "rating_rationale": "Comparison is incomplete or susceptible to confounding.",
+      "facts": {},
+      "notes": "No real experiment was run. This record describes the fictional evidence condition.",
+      "synthetic": true
+    },
+    {
+      "id": "coding:2026-09:ev-capacity-inputs",
+      "kind": "Economic input",
+      "source_system": "Finance / operations (simulated)",
+      "source_record": "Capacity Inputs",
+      "owner_role": "Evidence Steward / source owner",
+      "rating": "Partial",
+      "rating_rationale": "Fictional eligible population and finance rate; usable capacity fraction is a scenario assumption.",
+      "facts": {
+        "eligible_volume": 450,
+        "hourly_rate": 100,
+        "realization": 0.5
+      },
+      "notes": "Explicit synthetic business input; not a real customer measurement.",
+      "synthetic": true
+    },
+    {
+      "id": "coding:2026-09:ev-active-rework-measure",
+      "kind": "Outcome measurement",
+      "source_system": "Business system (simulated)",
+      "source_record": "Active rework effort in matched tasks comparison",
+      "owner_role": "Evidence Steward / source owner",
+      "rating": "Partial",
+      "rating_rationale": "Limited synthetic comparison coverage.",
+      "facts": {
+        "baseline": 3,
+        "current": 2
+      },
+      "notes": "Comparable workload population; synthetic measurements.",
+      "synthetic": true
+    },
+    {
+      "id": "coding:2026-09:ev-active-rework-attribute",
+      "kind": "Attribution",
+      "source_system": "Business evaluation (simulated)",
+      "source_record": "Limited active-effort sample",
+      "owner_role": "Evidence Steward / source owner",
+      "rating": "Weak",
+      "rating_rationale": "Comparison is incomplete or susceptible to confounding.",
+      "facts": {},
+      "notes": "No real experiment was run. This record describes the fictional evidence condition.",
+      "synthetic": true
+    },
+    {
+      "id": "coding:2026-09:ev-rework-inputs",
+      "kind": "Economic input",
+      "source_system": "Finance / operations (simulated)",
+      "source_record": "Rework Inputs",
+      "owner_role": "Evidence Steward / source owner",
+      "rating": "Partial",
+      "rating_rationale": "Fictional eligible population and finance rate; usable capacity fraction is a scenario assumption.",
+      "facts": {
+        "eligible_volume": 200,
+        "hourly_rate": 100,
+        "realization": 0.5
+      },
+      "notes": "Explicit synthetic business input; not a real customer measurement.",
+      "synthetic": true
+    }
+  ],
+  "executions": [
+    {
+      "id": "coding:2026-09:execution",
+      "label": "Monthly execution batch",
+      "attempts": 1200,
+      "model_calls": 7200,
+      "tokens": 36000000,
+      "retries": 800,
+      "evidence_ids": [
+        "coding:2026-09:ev-trace"
+      ]
+    }
+  ],
+  "work": [
+    {
+      "id": "coding:2026-09:work-batch",
+      "attempted": 1200,
+      "accepted": 900,
+      "human_intervention": 300,
+      "execution_ids": [
+        "coding:2026-09:execution"
+      ],
+      "evidence_ids": [
+        "coding:2026-09:ev-work"
+      ]
+    }
+  ],
+  "costs": [
+    {
+      "id": "coding:2026-09:cost-item-model",
+      "label": "Model provider charges",
+      "category": "model",
+      "amount": 16000,
+      "cadence": "recurring",
+      "allocation": "Direct model charges",
+      "evidence_ids": [
+        "coding:2026-09:ev-cost-model"
+      ],
+      "execution_ids": [
+        "coding:2026-09:execution"
+      ]
+    },
+    {
+      "id": "coding:2026-09:cost-item-infrastructure",
+      "label": "Allocated runtime and data",
+      "category": "infrastructure",
+      "amount": 9000,
+      "cadence": "recurring",
+      "allocation": "Documented fictional workload allocation; no overlap with other cost items",
+      "evidence_ids": [
+        "coding:2026-09:ev-cost-infrastructure"
+      ],
+      "execution_ids": [
+        "coding:2026-09:execution"
+      ]
+    },
+    {
+      "id": "coding:2026-09:cost-item-human_review",
+      "label": "Human review and recovery",
+      "category": "human_review",
+      "amount": 11000,
+      "cadence": "recurring",
+      "allocation": "Documented fictional workload allocation; no overlap with other cost items",
+      "evidence_ids": [
+        "coding:2026-09:ev-cost-human_review"
+      ],
+      "execution_ids": []
+    },
+    {
+      "id": "coding:2026-09:cost-item-engineering",
+      "label": "Engineering and maintenance",
+      "category": "engineering",
+      "amount": 7000,
+      "cadence": "recurring",
+      "allocation": "Documented fictional workload allocation; no overlap with other cost items",
+      "evidence_ids": [
+        "coding:2026-09:ev-cost-engineering"
+      ],
+      "execution_ids": []
+    },
+    {
+      "id": "coding:2026-09:cost-item-controls",
+      "label": "Operational controls",
+      "category": "controls",
+      "amount": 2000,
+      "cadence": "recurring",
+      "allocation": "Documented fictional workload allocation; no overlap with other cost items",
+      "evidence_ids": [
+        "coding:2026-09:ev-cost-controls"
+      ],
+      "execution_ids": []
+    }
+  ],
+  "outcomes": [
+    {
+      "id": "coding:2026-09:out-cycle",
+      "label": "Elapsed engineering cycle time",
+      "baseline": 16,
+      "current": 12,
+      "unit": "hours",
+      "direction": "decrease",
+      "method": "Matched task comparison",
+      "attribution": "Attributed",
+      "work_ids": [
+        "coding:2026-09:work-batch"
+      ],
+      "measurement_evidence_ids": [
+        "coding:2026-09:ev-cycle-measure"
+      ],
+      "attribution_evidence_ids": [
+        "coding:2026-09:ev-cycle-attribute"
+      ]
+    },
+    {
+      "id": "coding:2026-09:out-active",
+      "label": "Active engineering effort on matched tasks",
+      "baseline": 10,
+      "current": 6,
+      "unit": "hours",
+      "direction": "decrease",
+      "method": "Matched time study",
+      "attribution": "Attributed",
+      "work_ids": [
+        "coding:2026-09:work-batch"
+      ],
+      "measurement_evidence_ids": [
+        "coding:2026-09:ev-active-measure"
+      ],
+      "attribution_evidence_ids": [
+        "coding:2026-09:ev-active-attribute"
+      ]
+    },
+    {
+      "id": "coding:2026-09:out-rework",
+      "label": "Rework rate",
+      "baseline": 0.2,
+      "current": 0.15,
+      "unit": "fraction",
+      "direction": "decrease",
+      "method": "Before/after comparison",
+      "attribution": "Associated",
+      "work_ids": [
+        "coding:2026-09:work-batch"
+      ],
+      "measurement_evidence_ids": [
+        "coding:2026-09:ev-rework-measure"
+      ],
+      "attribution_evidence_ids": [
+        "coding:2026-09:ev-rework-attribute"
+      ]
+    },
+    {
+      "id": "coding:2026-09:out-throughput",
+      "label": "Deployments per month",
+      "baseline": 80,
+      "current": 96,
+      "unit": "count",
+      "direction": "increase",
+      "method": "Before/after comparison",
+      "attribution": "Associated",
+      "work_ids": [
+        "coding:2026-09:work-batch"
+      ],
+      "measurement_evidence_ids": [
+        "coding:2026-09:ev-throughput-measure"
+      ],
+      "attribution_evidence_ids": [
+        "coding:2026-09:ev-throughput-attribute"
+      ]
+    },
+    {
+      "id": "coding:2026-09:out-active-rework",
+      "label": "Active rework effort in matched tasks",
+      "baseline": 3,
+      "current": 2,
+      "unit": "hours",
+      "direction": "decrease",
+      "method": "Limited active-effort sample",
+      "attribution": "Associated",
+      "work_ids": [
+        "coding:2026-09:work-batch"
+      ],
+      "measurement_evidence_ids": [
+        "coding:2026-09:ev-active-rework-measure"
+      ],
+      "attribution_evidence_ids": [
+        "coding:2026-09:ev-active-rework-attribute"
+      ]
+    }
+  ],
+  "benefits": [
+    {
+      "id": "coding:2026-09:benefit-capacity",
+      "label": "Usable engineering capacity hypothesis",
+      "kind": "capacity",
+      "nature": "Potential",
+      "attribution": "Attributed",
+      "formula": "time_capacity",
+      "inputs": {
+        "volume": {
+          "source_id": "coding:2026-09:ev-capacity-inputs",
+          "field": "eligible_volume",
+          "label": "Eligible work population",
+          "unit": "work units"
+        },
+        "time_saved": {
+          "source_id": "coding:2026-09:out-active",
+          "field": "improvement",
+          "label": "Time reduction per eligible unit",
+          "unit": "hours"
+        },
+        "hourly_rate": {
+          "source_id": "coding:2026-09:ev-capacity-inputs",
+          "field": "hourly_rate",
+          "label": "Loaded labor rate",
+          "unit": "USD/hour"
+        },
+        "realization": {
+          "source_id": "coding:2026-09:ev-capacity-inputs",
+          "field": "realization",
+          "label": "Usable capacity fraction",
+          "unit": "fraction"
+        }
+      },
+      "outcome_ids": [
+        "coding:2026-09:out-active"
+      ],
+      "evidence_ids": [
+        "coding:2026-09:ev-capacity-inputs"
+      ],
+      "included": true,
+      "overlap_group": "developer-capacity",
+      "inclusion_rationale": "Primary economic pathway; gross $180K, explicit 50% usable-capacity assumption; exclude other capacity proxies.",
+      "limitations": "Recovered capacity is not realized cash savings; elapsed cycle time is not labor time."
+    },
+    {
+      "id": "coding:2026-09:benefit-rework",
+      "label": "Alternative avoided rework capacity",
+      "kind": "capacity",
+      "nature": "Potential",
+      "attribution": "Associated",
+      "formula": "time_capacity",
+      "inputs": {
+        "volume": {
+          "source_id": "coding:2026-09:ev-rework-inputs",
+          "field": "eligible_volume",
+          "label": "Eligible work population",
+          "unit": "work units"
+        },
+        "time_saved": {
+          "source_id": "coding:2026-09:out-active-rework",
+          "field": "improvement",
+          "label": "Time reduction per eligible unit",
+          "unit": "hours"
+        },
+        "hourly_rate": {
+          "source_id": "coding:2026-09:ev-rework-inputs",
+          "field": "hourly_rate",
+          "label": "Loaded labor rate",
+          "unit": "USD/hour"
+        },
+        "realization": {
+          "source_id": "coding:2026-09:ev-rework-inputs",
+          "field": "realization",
+          "label": "Usable capacity fraction",
+          "unit": "fraction"
+        }
+      },
+      "outcome_ids": [
+        "coding:2026-09:out-active-rework"
+      ],
+      "evidence_ids": [
+        "coding:2026-09:ev-rework-inputs"
+      ],
+      "included": false,
+      "overlap_group": "developer-capacity",
+      "inclusion_rationale": "Excluded: active engineering effort already includes rework; not a separately additive benefit.",
+      "limitations": "Recovered capacity is not realized cash savings; elapsed cycle time is not labor time."
+    }
+  ],
+  "gates": [
+    {
+      "id": "coding:2026-09:gate-quality",
+      "name": "Quality and safety",
+      "result": "Pass",
+      "evidence_ids": [
+        "coding:2026-09:ev-quality"
+      ],
+      "condition": "Maintain required acceptance and quality floors."
+    },
+    {
+      "id": "coding:2026-09:gate-continuity",
+      "name": "Continuity and fallback",
+      "result": "Pass",
+      "evidence_ids": [
+        "coding:2026-09:ev-fallback"
+      ],
+      "condition": "Fallback tested; repeat after material model or workflow change."
+    }
+  ],
+  "dependencies": [
+    {
+      "id": "coding:2026-09:dependency",
+      "description": "Model and business workflow availability",
+      "exposure": "Service interruption and human recovery capacity",
+      "tolerance": "Human handoff within agreed service SLA",
+      "fallback": "Route to staffed manual workflow",
+      "last_tested": "2026-09-15",
+      "evidence_ids": [
+        "coding:2026-09:ev-fallback"
+      ],
+      "related_workload_ids": []
+    }
+  ],
+  "opportunity": {
+    "id": "coding:2026-09:proposal",
+    "title": "Validate developer productivity",
+    "purpose": "Prove",
+    "proposed_funding": 400000,
+    "target_claim_ids": [
+      "coding:2026-09:out-active",
+      "coding:2026-09:benefit-capacity"
+    ],
+    "owner_role": "Developer Productivity Research Lead",
+    "validation_days": 120,
+    "success_criteria": "Controlled pilot demonstrates at least 10% improvement in accepted engineering output without rework or change-failure regression; track productive redeployment.",
+    "decision_gate": "Validate realization and incremental delivery economics before scale.",
+    "expected_outcome": "Evidence of productive use of released engineering time.",
+    "reassessment_trigger": "120-day evidence review or engineering quality regression.",
+    "dependency_note": "None identified in this synthetic review."
+  }
+}

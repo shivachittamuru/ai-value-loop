@@ -1,0 +1,22 @@
+{
+  "workload_id": "coding",
+  "name": "AI Coding Agent",
+  "portfolio": "Product development",
+  "purpose": "Deliver accepted engineering work and usable developer capacity.",
+  "work_unit": "engineering task",
+  "acceptance_definition": "Required tests pass, review accepts the change, and no critical regression is detected.",
+  "quality_floor": "Required tests and review pass; monitor rework and change failure rate.",
+  "system_boundary": "Coding models, CI runtime, repository integration, review effort, maintenance and controls.",
+  "decision_context": "Promising productivity economics but incomplete proof of realized benefit.",
+  "owners": {
+    "business": "AI Coding Agent Business Lead",
+    "evidence": "Evidence Steward",
+    "technical": "AI Engineering Lead",
+    "control": "Risk and Controls Lead",
+    "decision_authority": "Contoso Investment Council"
+  },
+  "required_gates": [
+    "Quality and safety",
+    "Continuity and fallback"
+  ]
+}

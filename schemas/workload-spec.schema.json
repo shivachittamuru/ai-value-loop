@@ -1,0 +1,108 @@
+{
+  "$defs": {
+    "Owners": {
+      "additionalProperties": false,
+      "properties": {
+        "business": {
+          "title": "Business",
+          "type": "string"
+        },
+        "evidence": {
+          "title": "Evidence",
+          "type": "string"
+        },
+        "technical": {
+          "title": "Technical",
+          "type": "string"
+        },
+        "control": {
+          "title": "Control",
+          "type": "string"
+        },
+        "decision_authority": {
+          "title": "Decision Authority",
+          "type": "string"
+        }
+      },
+      "required": [
+        "business",
+        "evidence",
+        "technical",
+        "control",
+        "decision_authority"
+      ],
+      "title": "Owners",
+      "type": "object"
+    }
+  },
+  "additionalProperties": false,
+  "properties": {
+    "workload_id": {
+      "title": "Workload Id",
+      "type": "string"
+    },
+    "name": {
+      "title": "Name",
+      "type": "string"
+    },
+    "portfolio": {
+      "title": "Portfolio",
+      "type": "string"
+    },
+    "purpose": {
+      "title": "Purpose",
+      "type": "string"
+    },
+    "mandatory": {
+      "default": false,
+      "title": "Mandatory",
+      "type": "boolean"
+    },
+    "owners": {
+      "$ref": "#/$defs/Owners"
+    },
+    "work_unit": {
+      "title": "Work Unit",
+      "type": "string"
+    },
+    "acceptance_definition": {
+      "title": "Acceptance Definition",
+      "type": "string"
+    },
+    "quality_floor": {
+      "title": "Quality Floor",
+      "type": "string"
+    },
+    "system_boundary": {
+      "title": "System Boundary",
+      "type": "string"
+    },
+    "required_gates": {
+      "items": {
+        "type": "string"
+      },
+      "minItems": 1,
+      "title": "Required Gates",
+      "type": "array"
+    },
+    "decision_context": {
+      "title": "Decision Context",
+      "type": "string"
+    }
+  },
+  "required": [
+    "workload_id",
+    "name",
+    "portfolio",
+    "purpose",
+    "owners",
+    "work_unit",
+    "acceptance_definition",
+    "quality_floor",
+    "system_boundary",
+    "required_gates",
+    "decision_context"
+  ],
+  "title": "WorkloadSpec",
+  "type": "object"
+}

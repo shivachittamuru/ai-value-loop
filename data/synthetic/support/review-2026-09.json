@@ -1,0 +1,658 @@
+{
+  "review_id": "support:2026-09",
+  "workload_id": "support",
+  "period": "2026-09",
+  "currency": "USD",
+  "synthetic": true,
+  "evidence": [
+    {
+      "id": "support:2026-09:ev-trace",
+      "kind": "Execution",
+      "source_system": "Foundry/application tracing (simulated)",
+      "source_record": "Monthly execution batch",
+      "owner_role": "Evidence Steward / source owner",
+      "rating": "Strong",
+      "rating_rationale": "Complete synthetic attempt-level aggregate, reconciled to work count.",
+      "facts": {
+        "attempts": 50000,
+        "model_calls": 80000,
+        "tokens": 145000000,
+        "retries": 10000
+      },
+      "notes": "Includes unsuccessful attempts and retries; no individual trace records.",
+      "synthetic": true
+    },
+    {
+      "id": "support:2026-09:ev-work",
+      "kind": "Accepted work",
+      "source_system": "Business workflow / evaluation (simulated)",
+      "source_record": "Acceptance audit",
+      "owner_role": "Evidence Steward / source owner",
+      "rating": "Strong",
+      "rating_rationale": "Synthetic business acceptance audit reconciles attempted and accepted populations.",
+      "facts": {
+        "attempted": 50000,
+        "accepted": 38000,
+        "human_intervention": 11000
+      },
+      "notes": "Human interventions may overlap rejected work; not a distinct partition.",
+      "synthetic": true
+    },
+    {
+      "id": "support:2026-09:ev-cost-model",
+      "kind": "Cost",
+      "source_system": "FinOps / finance (simulated)",
+      "source_record": "Model provider charges reconciliation",
+      "owner_role": "Evidence Steward / source owner",
+      "rating": "Strong",
+      "rating_rationale": "Synthetic reconciled expense and allocation record.",
+      "facts": {
+        "amount": 35000
+      },
+      "notes": "Monthly attributable recurring AI workload delivery cost; categories are mutually exclusive. Human review is AI-specific review effort, separate from the business-as-usual expense pools used for avoided-cost benefits.",
+      "synthetic": true
+    },
+    {
+      "id": "support:2026-09:ev-cost-infrastructure",
+      "kind": "Cost",
+      "source_system": "FinOps / finance (simulated)",
+      "source_record": "Allocated runtime and data reconciliation",
+      "owner_role": "Evidence Steward / source owner",
+      "rating": "Strong",
+      "rating_rationale": "Synthetic reconciled expense and allocation record.",
+      "facts": {
+        "amount": 15000
+      },
+      "notes": "Monthly attributable recurring AI workload delivery cost; categories are mutually exclusive. Human review is AI-specific review effort, separate from the business-as-usual expense pools used for avoided-cost benefits.",
+      "synthetic": true
+    },
+    {
+      "id": "support:2026-09:ev-cost-human_review",
+      "kind": "Cost",
+      "source_system": "FinOps / finance (simulated)",
+      "source_record": "Human review and recovery reconciliation",
+      "owner_role": "Evidence Steward / source owner",
+      "rating": "Strong",
+      "rating_rationale": "Synthetic reconciled expense and allocation record.",
+      "facts": {
+        "amount": 20000
+      },
+      "notes": "Monthly attributable recurring AI workload delivery cost; categories are mutually exclusive. Human review is AI-specific review effort, separate from the business-as-usual expense pools used for avoided-cost benefits.",
+      "synthetic": true
+    },
+    {
+      "id": "support:2026-09:ev-cost-engineering",
+      "kind": "Cost",
+      "source_system": "FinOps / finance (simulated)",
+      "source_record": "Engineering and maintenance reconciliation",
+      "owner_role": "Evidence Steward / source owner",
+      "rating": "Strong",
+      "rating_rationale": "Synthetic reconciled expense and allocation record.",
+      "facts": {
+        "amount": 8000
+      },
+      "notes": "Monthly attributable recurring AI workload delivery cost; categories are mutually exclusive. Human review is AI-specific review effort, separate from the business-as-usual expense pools used for avoided-cost benefits.",
+      "synthetic": true
+    },
+    {
+      "id": "support:2026-09:ev-cost-controls",
+      "kind": "Cost",
+      "source_system": "FinOps / finance (simulated)",
+      "source_record": "Operational controls reconciliation",
+      "owner_role": "Evidence Steward / source owner",
+      "rating": "Strong",
+      "rating_rationale": "Synthetic reconciled expense and allocation record.",
+      "facts": {
+        "amount": 2000
+      },
+      "notes": "Monthly attributable recurring AI workload delivery cost; categories are mutually exclusive. Human review is AI-specific review effort, separate from the business-as-usual expense pools used for avoided-cost benefits.",
+      "synthetic": true
+    },
+    {
+      "id": "support:2026-09:ev-quality",
+      "kind": "Control",
+      "source_system": "Evaluation and controls (simulated)",
+      "source_record": "Quality and safety review",
+      "owner_role": "Evidence Steward / source owner",
+      "rating": "Strong",
+      "rating_rationale": "Synthetic documented quality review; required quality floor met.",
+      "facts": {},
+      "notes": "No actual evaluation run or security approval.",
+      "synthetic": true
+    },
+    {
+      "id": "support:2026-09:ev-fallback",
+      "kind": "Dependency",
+      "source_system": "Continuity register (simulated)",
+      "source_record": "Fallback exercise record",
+      "owner_role": "Evidence Steward / source owner",
+      "rating": "Strong",
+      "rating_rationale": "Fallback exercise documented in this fictional scenario.",
+      "facts": {},
+      "notes": "Test scope: service restoration and human handoff.",
+      "synthetic": true
+    },
+    {
+      "id": "support:2026-09:ev-handling-time-measure",
+      "kind": "Outcome measurement",
+      "source_system": "Business system (simulated)",
+      "source_record": "Active human handling time comparison",
+      "owner_role": "Evidence Steward / source owner",
+      "rating": "Strong",
+      "rating_rationale": "Documented synthetic measurement and denominator.",
+      "facts": {
+        "baseline": 12,
+        "current": 9
+      },
+      "notes": "Comparable workload population; synthetic measurements.",
+      "synthetic": true
+    },
+    {
+      "id": "support:2026-09:ev-handling-time-attribute",
+      "kind": "Attribution",
+      "source_system": "Business evaluation (simulated)",
+      "source_record": "Matched comparison of routine case handling",
+      "owner_role": "Evidence Steward / source owner",
+      "rating": "Strong",
+      "rating_rationale": "Synthetic comparison supports causal attribution.",
+      "facts": {},
+      "notes": "No real experiment was run. This record describes the fictional evidence condition.",
+      "synthetic": true
+    },
+    {
+      "id": "support:2026-09:ev-escalation-measure",
+      "kind": "Outcome measurement",
+      "source_system": "Business system (simulated)",
+      "source_record": "Escalation rate comparison",
+      "owner_role": "Evidence Steward / source owner",
+      "rating": "Strong",
+      "rating_rationale": "Documented synthetic measurement and denominator.",
+      "facts": {
+        "baseline": 0.18,
+        "current": 0.14
+      },
+      "notes": "Comparable workload population; synthetic measurements.",
+      "synthetic": true
+    },
+    {
+      "id": "support:2026-09:ev-escalation-attribute",
+      "kind": "Attribution",
+      "source_system": "Business evaluation (simulated)",
+      "source_record": "Matched case cohorts",
+      "owner_role": "Evidence Steward / source owner",
+      "rating": "Strong",
+      "rating_rationale": "Synthetic comparison supports causal attribution.",
+      "facts": {},
+      "notes": "No real experiment was run. This record describes the fictional evidence condition.",
+      "synthetic": true
+    },
+    {
+      "id": "support:2026-09:ev-conversion-measure",
+      "kind": "Outcome measurement",
+      "source_system": "Business system (simulated)",
+      "source_record": "Eligible service-to-sales conversion comparison",
+      "owner_role": "Evidence Steward / source owner",
+      "rating": "Strong",
+      "rating_rationale": "Documented synthetic measurement and denominator.",
+      "facts": {
+        "baseline": 0.11,
+        "current": 0.13
+      },
+      "notes": "Comparable eligible service-to-sales cohort; margin tracked separately.",
+      "synthetic": true
+    },
+    {
+      "id": "support:2026-09:ev-conversion-attribute",
+      "kind": "Attribution",
+      "source_system": "Business evaluation (simulated)",
+      "source_record": "Synthetic controlled experiment",
+      "owner_role": "Evidence Steward / source owner",
+      "rating": "Strong",
+      "rating_rationale": "Synthetic comparison supports causal attribution.",
+      "facts": {},
+      "notes": "No real experiment was run. This record describes the fictional evidence condition.",
+      "synthetic": true
+    },
+    {
+      "id": "support:2026-09:ev-contractor-spend-measure",
+      "kind": "Outcome measurement",
+      "source_system": "Business system (simulated)",
+      "source_record": "Comparable monthly contractor expenditure comparison",
+      "owner_role": "Evidence Steward / source owner",
+      "rating": "Strong",
+      "rating_rationale": "Documented synthetic measurement and denominator.",
+      "facts": {
+        "baseline": 120000,
+        "current": 60000
+      },
+      "notes": "Synthetic baseline is equivalent-volume counterfactual, current is invoiced expense; finance excludes internal payroll and AI delivery expense (including AI-specific human review).",
+      "synthetic": true
+    },
+    {
+      "id": "support:2026-09:ev-contractor-spend-attribute",
+      "kind": "Attribution",
+      "source_system": "Business evaluation (simulated)",
+      "source_record": "Staggered rollout with matched demand and staffing counterfactual",
+      "owner_role": "Evidence Steward / source owner",
+      "rating": "Strong",
+      "rating_rationale": "Synthetic comparison supports causal attribution.",
+      "facts": {},
+      "notes": "No real experiment was run. This record describes the fictional evidence condition.",
+      "synthetic": true
+    },
+    {
+      "id": "support:2026-09:ev-capacity-inputs",
+      "kind": "Economic input",
+      "source_system": "Finance / operations (simulated)",
+      "source_record": "Capacity Inputs",
+      "owner_role": "Evidence Steward / source owner",
+      "rating": "Partial",
+      "rating_rationale": "Fictional eligible population and finance rate; usable capacity fraction is a scenario assumption.",
+      "facts": {
+        "eligible_volume": 38000,
+        "hourly_rate": 60,
+        "realization": 0.5
+      },
+      "notes": "Explicit synthetic business input; not a real customer measurement.",
+      "synthetic": true
+    },
+    {
+      "id": "support:2026-09:ev-contractor-finance",
+      "kind": "Monetization",
+      "source_system": "Finance ledger (simulated)",
+      "source_record": "Avoided contractor expenditure substantiation",
+      "owner_role": "Evidence Steward / source owner",
+      "rating": "Strong",
+      "rating_rationale": "Fictional comparable expense ledger and attribution review.",
+      "facts": {},
+      "notes": "The avoided expense is fictional; not an actual invoice or customer result.",
+      "synthetic": true
+    },
+    {
+      "id": "support:2026-09:ev-recognized-revenue",
+      "kind": "Economic input",
+      "source_system": "Finance / operations (simulated)",
+      "source_record": "Recognized Revenue",
+      "owner_role": "Evidence Steward / source owner",
+      "rating": "Strong",
+      "rating_rationale": "Synthetic finance reconciliation of experimentally attributed recognized revenue and contribution margin.",
+      "facts": {
+        "revenue": 90000,
+        "margin": 0.6
+      },
+      "notes": "Margin is a fictional approved finance input net of non-AI variable selling costs; not an arbitrary haircut. No actual invoices.",
+      "synthetic": true
+    },
+    {
+      "id": "support:2026-09:ev-decision-minutes",
+      "kind": "Decision authority",
+      "source_system": "Investment register (simulated)",
+      "source_record": "September investment council decision",
+      "owner_role": "Evidence Steward / source owner",
+      "rating": "Strong",
+      "rating_rationale": "Fictional recorded authorization by named decision authority.",
+      "facts": {},
+      "notes": "Authorizes optimization only, not scale; no real funds committed.",
+      "synthetic": true
+    }
+  ],
+  "executions": [
+    {
+      "id": "support:2026-09:execution",
+      "label": "Monthly execution batch",
+      "attempts": 50000,
+      "model_calls": 80000,
+      "tokens": 145000000,
+      "retries": 10000,
+      "evidence_ids": [
+        "support:2026-09:ev-trace"
+      ]
+    }
+  ],
+  "work": [
+    {
+      "id": "support:2026-09:work-batch",
+      "attempted": 50000,
+      "accepted": 38000,
+      "human_intervention": 11000,
+      "execution_ids": [
+        "support:2026-09:execution"
+      ],
+      "evidence_ids": [
+        "support:2026-09:ev-work"
+      ]
+    }
+  ],
+  "costs": [
+    {
+      "id": "support:2026-09:cost-item-model",
+      "label": "Model provider charges",
+      "category": "model",
+      "amount": 35000,
+      "cadence": "recurring",
+      "allocation": "Direct model charges",
+      "evidence_ids": [
+        "support:2026-09:ev-cost-model"
+      ],
+      "execution_ids": [
+        "support:2026-09:execution"
+      ]
+    },
+    {
+      "id": "support:2026-09:cost-item-infrastructure",
+      "label": "Allocated runtime and data",
+      "category": "infrastructure",
+      "amount": 15000,
+      "cadence": "recurring",
+      "allocation": "Documented fictional workload allocation; no overlap with other cost items",
+      "evidence_ids": [
+        "support:2026-09:ev-cost-infrastructure"
+      ],
+      "execution_ids": [
+        "support:2026-09:execution"
+      ]
+    },
+    {
+      "id": "support:2026-09:cost-item-human_review",
+      "label": "Human review and recovery",
+      "category": "human_review",
+      "amount": 20000,
+      "cadence": "recurring",
+      "allocation": "Documented fictional workload allocation; no overlap with other cost items",
+      "evidence_ids": [
+        "support:2026-09:ev-cost-human_review"
+      ],
+      "execution_ids": []
+    },
+    {
+      "id": "support:2026-09:cost-item-engineering",
+      "label": "Engineering and maintenance",
+      "category": "engineering",
+      "amount": 8000,
+      "cadence": "recurring",
+      "allocation": "Documented fictional workload allocation; no overlap with other cost items",
+      "evidence_ids": [
+        "support:2026-09:ev-cost-engineering"
+      ],
+      "execution_ids": []
+    },
+    {
+      "id": "support:2026-09:cost-item-controls",
+      "label": "Operational controls",
+      "category": "controls",
+      "amount": 2000,
+      "cadence": "recurring",
+      "allocation": "Documented fictional workload allocation; no overlap with other cost items",
+      "evidence_ids": [
+        "support:2026-09:ev-cost-controls"
+      ],
+      "execution_ids": []
+    }
+  ],
+  "outcomes": [
+    {
+      "id": "support:2026-09:out-handling-time",
+      "label": "Active human handling time",
+      "baseline": 12,
+      "current": 9,
+      "unit": "minutes",
+      "direction": "decrease",
+      "method": "Matched comparison of routine case handling",
+      "attribution": "Attributed",
+      "work_ids": [
+        "support:2026-09:work-batch"
+      ],
+      "measurement_evidence_ids": [
+        "support:2026-09:ev-handling-time-measure"
+      ],
+      "attribution_evidence_ids": [
+        "support:2026-09:ev-handling-time-attribute"
+      ]
+    },
+    {
+      "id": "support:2026-09:out-escalation",
+      "label": "Escalation rate",
+      "baseline": 0.18,
+      "current": 0.14,
+      "unit": "fraction",
+      "direction": "decrease",
+      "method": "Matched case cohorts",
+      "attribution": "Attributed",
+      "work_ids": [
+        "support:2026-09:work-batch"
+      ],
+      "measurement_evidence_ids": [
+        "support:2026-09:ev-escalation-measure"
+      ],
+      "attribution_evidence_ids": [
+        "support:2026-09:ev-escalation-attribute"
+      ]
+    },
+    {
+      "id": "support:2026-09:out-conversion",
+      "label": "Eligible service-to-sales conversion",
+      "baseline": 0.11,
+      "current": 0.13,
+      "unit": "fraction",
+      "direction": "increase",
+      "method": "Synthetic controlled experiment",
+      "attribution": "Incremental",
+      "work_ids": [
+        "support:2026-09:work-batch"
+      ],
+      "measurement_evidence_ids": [
+        "support:2026-09:ev-conversion-measure"
+      ],
+      "attribution_evidence_ids": [
+        "support:2026-09:ev-conversion-attribute"
+      ]
+    },
+    {
+      "id": "support:2026-09:out-contractor-spend",
+      "label": "Comparable monthly contractor expenditure",
+      "baseline": 120000,
+      "current": 60000,
+      "unit": "USD",
+      "direction": "decrease",
+      "method": "Staggered rollout with matched demand and staffing counterfactual",
+      "attribution": "Incremental",
+      "work_ids": [
+        "support:2026-09:work-batch"
+      ],
+      "measurement_evidence_ids": [
+        "support:2026-09:ev-contractor-spend-measure"
+      ],
+      "attribution_evidence_ids": [
+        "support:2026-09:ev-contractor-spend-attribute"
+      ]
+    }
+  ],
+  "benefits": [
+    {
+      "id": "support:2026-09:benefit-capacity",
+      "label": "Released support capacity",
+      "kind": "capacity",
+      "nature": "Potential",
+      "attribution": "Attributed",
+      "formula": "time_capacity",
+      "inputs": {
+        "volume": {
+          "source_id": "support:2026-09:ev-capacity-inputs",
+          "field": "eligible_volume",
+          "label": "Eligible work population",
+          "unit": "work units"
+        },
+        "time_saved": {
+          "source_id": "support:2026-09:out-handling-time",
+          "field": "improvement",
+          "label": "Time reduction per eligible unit",
+          "unit": "minutes"
+        },
+        "hourly_rate": {
+          "source_id": "support:2026-09:ev-capacity-inputs",
+          "field": "hourly_rate",
+          "label": "Loaded labor rate",
+          "unit": "USD/hour"
+        },
+        "realization": {
+          "source_id": "support:2026-09:ev-capacity-inputs",
+          "field": "realization",
+          "label": "Usable capacity fraction",
+          "unit": "fraction"
+        }
+      },
+      "outcome_ids": [
+        "support:2026-09:out-handling-time"
+      ],
+      "evidence_ids": [
+        "support:2026-09:ev-capacity-inputs"
+      ],
+      "included": false,
+      "overlap_group": "support-labor",
+      "inclusion_rationale": "Excluded: overlaps with contractor avoidance pathway; not separately realized.",
+      "limitations": "Recovered capacity is not realized cash savings; elapsed cycle time is not labor time."
+    },
+    {
+      "id": "support:2026-09:benefit-contractor",
+      "label": "Avoided contractor expenditure",
+      "kind": "avoided_cost",
+      "nature": "Realized",
+      "attribution": "Incremental",
+      "formula": "avoided_cost",
+      "inputs": {
+        "baseline_spend": {
+          "source_id": "support:2026-09:out-contractor-spend",
+          "field": "baseline",
+          "label": "Comparable baseline expense",
+          "unit": "USD"
+        },
+        "current_spend": {
+          "source_id": "support:2026-09:out-contractor-spend",
+          "field": "current",
+          "label": "Current expense",
+          "unit": "USD"
+        }
+      },
+      "outcome_ids": [
+        "support:2026-09:out-contractor-spend"
+      ],
+      "evidence_ids": [
+        "support:2026-09:ev-contractor-finance"
+      ],
+      "included": true,
+      "overlap_group": "support-labor",
+      "inclusion_rationale": "Independent external contractor expense; excludes sales contribution.",
+      "limitations": "Comparable period and scope required; do not count expense also represented by capacity estimates."
+    },
+    {
+      "id": "support:2026-09:benefit-contribution",
+      "label": "Incremental sales contribution",
+      "kind": "revenue_contribution",
+      "nature": "Realized",
+      "attribution": "Incremental",
+      "formula": "revenue_contribution",
+      "inputs": {
+        "revenue": {
+          "source_id": "support:2026-09:ev-recognized-revenue",
+          "field": "revenue",
+          "label": "Incremental recognized revenue",
+          "unit": "USD"
+        },
+        "margin": {
+          "source_id": "support:2026-09:ev-recognized-revenue",
+          "field": "margin",
+          "label": "Finance contribution margin",
+          "unit": "fraction"
+        }
+      },
+      "outcome_ids": [
+        "support:2026-09:out-conversion"
+      ],
+      "evidence_ids": [
+        "support:2026-09:ev-recognized-revenue"
+      ],
+      "included": true,
+      "overlap_group": "support-commercial",
+      "inclusion_rationale": "Separate commercial outcome; finance assumes no overlap with contractor expense or AI costs.",
+      "limitations": "Recognized revenue and margin are synthetic financial evidence; future marginal economics remain unproven."
+    }
+  ],
+  "gates": [
+    {
+      "id": "support:2026-09:gate-quality",
+      "name": "Quality and safety",
+      "result": "Pass",
+      "evidence_ids": [
+        "support:2026-09:ev-quality"
+      ],
+      "condition": "Maintain required acceptance and quality floors."
+    },
+    {
+      "id": "support:2026-09:gate-continuity",
+      "name": "Continuity and fallback",
+      "result": "Pass",
+      "evidence_ids": [
+        "support:2026-09:ev-fallback"
+      ],
+      "condition": "Fallback tested; repeat after material model or workflow change."
+    }
+  ],
+  "dependencies": [
+    {
+      "id": "support:2026-09:dependency",
+      "description": "Model and business workflow availability",
+      "exposure": "Service interruption and human recovery capacity",
+      "tolerance": "Human handoff within agreed service SLA",
+      "fallback": "Route to staffed manual workflow",
+      "last_tested": "2026-09-15",
+      "evidence_ids": [
+        "support:2026-09:ev-fallback"
+      ],
+      "related_workload_ids": [
+        "knowledge"
+      ]
+    }
+  ],
+  "opportunity": {
+    "id": "support:2026-09:proposal",
+    "title": "Optimize support resolution and routing",
+    "purpose": "Optimize",
+    "proposed_funding": 300000,
+    "target_claim_ids": [
+      "support:2026-09:out-escalation",
+      "support:2026-09:benefit-contractor",
+      "support:2026-09:benefit-contribution"
+    ],
+    "owner_role": "Support Operations Lead",
+    "validation_days": 90,
+    "success_criteria": "Reduce recurring cost per accepted case by at least 10% while maintaining quality floor; verify actual contractor and sales contribution evidence.",
+    "decision_gate": "Review updated recurring economics, controls and project payback before expansion.",
+    "expected_outcome": "Lower cost per accepted case and reduced external expense.",
+    "reassessment_trigger": "90-day review or material cost/quality drift.",
+    "dependency_note": "Knowledge self-service may reduce support demand; reassess volume before scaling."
+  },
+  "decision": {
+    "id": "support:2026-09:decision-record",
+    "action": "Optimize",
+    "status": "Authorized",
+    "authorized_funding": 300000,
+    "authority": "Contoso Investment Council",
+    "rationale": "Current recurring economics are below illustrative hurdle; authorize bounded optimization.",
+    "restrictions": "No scale authorization; $300K ceiling; maintain service quality.",
+    "evidence_ids": [
+      "support:2026-09:ev-decision-minutes"
+    ],
+    "opportunity_id": "support:2026-09:proposal"
+  },
+  "action": {
+    "id": "support:2026-09:action",
+    "decision_id": "support:2026-09:decision-record",
+    "owner_role": "Support Operations Lead",
+    "status": "Planned",
+    "intervention": "Route routine cases efficiently, reduce retries and improve handoff",
+    "incurred_one_time_cost": 0,
+    "evidence_ids": [
+      "support:2026-09:ev-decision-minutes"
+    ]
+  }
+}

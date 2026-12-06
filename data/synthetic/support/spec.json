@@ -1,0 +1,22 @@
+{
+  "workload_id": "support",
+  "name": "Customer Support Agent",
+  "portfolio": "Customer service",
+  "purpose": "Resolve routine cases and reduce avoidable service expenditure.",
+  "work_unit": "customer case",
+  "acceptance_definition": "Case correctly resolved within service standard, without human escalation or reopening during the observation window.",
+  "quality_floor": "At least 98% correctness in audited accepted cases; seven-day reopening check.",
+  "system_boundary": "Models, retrieval, runtime, case workflow, human review, engineering maintenance and controls; separately tracked implementation costs.",
+  "decision_context": "Established workload with questionable current economics; optimize before expansion.",
+  "owners": {
+    "business": "Customer Support Agent Business Lead",
+    "evidence": "Evidence Steward",
+    "technical": "AI Engineering Lead",
+    "control": "Risk and Controls Lead",
+    "decision_authority": "Contoso Investment Council"
+  },
+  "required_gates": [
+    "Quality and safety",
+    "Continuity and fallback"
+  ]
+}

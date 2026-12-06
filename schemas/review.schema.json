@@ -1,0 +1,988 @@
+{
+  "$defs": {
+    "ActionRecord": {
+      "additionalProperties": false,
+      "properties": {
+        "id": {
+          "title": "Id",
+          "type": "string"
+        },
+        "decision_id": {
+          "title": "Decision Id",
+          "type": "string"
+        },
+        "owner_role": {
+          "title": "Owner Role",
+          "type": "string"
+        },
+        "status": {
+          "enum": [
+            "Planned",
+            "In progress",
+            "Completed"
+          ],
+          "title": "Status",
+          "type": "string"
+        },
+        "intervention": {
+          "title": "Intervention",
+          "type": "string"
+        },
+        "incurred_one_time_cost": {
+          "minimum": 0,
+          "title": "Incurred One Time Cost",
+          "type": "number"
+        },
+        "evidence_ids": {
+          "items": {
+            "type": "string"
+          },
+          "minItems": 1,
+          "title": "Evidence Ids",
+          "type": "array"
+        }
+      },
+      "required": [
+        "id",
+        "decision_id",
+        "owner_role",
+        "status",
+        "intervention",
+        "incurred_one_time_cost",
+        "evidence_ids"
+      ],
+      "title": "ActionRecord",
+      "type": "object"
+    },
+    "Attribution": {
+      "enum": [
+        "Unknown",
+        "Associated",
+        "Attributed",
+        "Incremental"
+      ],
+      "title": "Attribution",
+      "type": "string"
+    },
+    "Benefit": {
+      "additionalProperties": false,
+      "properties": {
+        "id": {
+          "title": "Id",
+          "type": "string"
+        },
+        "label": {
+          "title": "Label",
+          "type": "string"
+        },
+        "kind": {
+          "enum": [
+            "capacity",
+            "revenue_contribution",
+            "avoided_cost"
+          ],
+          "title": "Kind",
+          "type": "string"
+        },
+        "nature": {
+          "$ref": "#/$defs/ClaimNature"
+        },
+        "attribution": {
+          "$ref": "#/$defs/Attribution"
+        },
+        "formula": {
+          "enum": [
+            "time_capacity",
+            "revenue_contribution",
+            "conversion_contribution",
+            "avoided_cost"
+          ],
+          "title": "Formula",
+          "type": "string"
+        },
+        "inputs": {
+          "additionalProperties": {
+            "$ref": "#/$defs/InputRef"
+          },
+          "title": "Inputs",
+          "type": "object"
+        },
+        "outcome_ids": {
+          "items": {
+            "type": "string"
+          },
+          "minItems": 1,
+          "title": "Outcome Ids",
+          "type": "array"
+        },
+        "evidence_ids": {
+          "items": {
+            "type": "string"
+          },
+          "minItems": 1,
+          "title": "Evidence Ids",
+          "type": "array"
+        },
+        "included": {
+          "title": "Included",
+          "type": "boolean"
+        },
+        "overlap_group": {
+          "title": "Overlap Group",
+          "type": "string"
+        },
+        "inclusion_rationale": {
+          "title": "Inclusion Rationale",
+          "type": "string"
+        },
+        "limitations": {
+          "title": "Limitations",
+          "type": "string"
+        }
+      },
+      "required": [
+        "id",
+        "label",
+        "kind",
+        "nature",
+        "attribution",
+        "formula",
+        "inputs",
+        "outcome_ids",
+        "evidence_ids",
+        "included",
+        "overlap_group",
+        "inclusion_rationale",
+        "limitations"
+      ],
+      "title": "Benefit",
+      "type": "object"
+    },
+    "ClaimNature": {
+      "enum": [
+        "Potential",
+        "Observed",
+        "Realized"
+      ],
+      "title": "ClaimNature",
+      "type": "string"
+    },
+    "CostItem": {
+      "additionalProperties": false,
+      "properties": {
+        "id": {
+          "title": "Id",
+          "type": "string"
+        },
+        "label": {
+          "title": "Label",
+          "type": "string"
+        },
+        "category": {
+          "enum": [
+            "model",
+            "infrastructure",
+            "human_review",
+            "engineering",
+            "controls",
+            "implementation"
+          ],
+          "title": "Category",
+          "type": "string"
+        },
+        "amount": {
+          "minimum": 0,
+          "title": "Amount",
+          "type": "number"
+        },
+        "cadence": {
+          "enum": [
+            "recurring",
+            "one_time"
+          ],
+          "title": "Cadence",
+          "type": "string"
+        },
+        "allocation": {
+          "title": "Allocation",
+          "type": "string"
+        },
+        "evidence_ids": {
+          "items": {
+            "type": "string"
+          },
+          "minItems": 1,
+          "title": "Evidence Ids",
+          "type": "array"
+        },
+        "execution_ids": {
+          "items": {
+            "type": "string"
+          },
+          "title": "Execution Ids",
+          "type": "array"
+        }
+      },
+      "required": [
+        "id",
+        "label",
+        "category",
+        "amount",
+        "cadence",
+        "allocation",
+        "evidence_ids"
+      ],
+      "title": "CostItem",
+      "type": "object"
+    },
+    "DecisionRecord": {
+      "additionalProperties": false,
+      "properties": {
+        "id": {
+          "title": "Id",
+          "type": "string"
+        },
+        "action": {
+          "title": "Action",
+          "type": "string"
+        },
+        "status": {
+          "enum": [
+            "Authorized",
+            "Deferred",
+            "Rejected"
+          ],
+          "title": "Status",
+          "type": "string"
+        },
+        "authorized_funding": {
+          "minimum": 0,
+          "title": "Authorized Funding",
+          "type": "number"
+        },
+        "authority": {
+          "title": "Authority",
+          "type": "string"
+        },
+        "rationale": {
+          "title": "Rationale",
+          "type": "string"
+        },
+        "restrictions": {
+          "title": "Restrictions",
+          "type": "string"
+        },
+        "evidence_ids": {
+          "items": {
+            "type": "string"
+          },
+          "minItems": 1,
+          "title": "Evidence Ids",
+          "type": "array"
+        },
+        "opportunity_id": {
+          "title": "Opportunity Id",
+          "type": "string"
+        }
+      },
+      "required": [
+        "id",
+        "action",
+        "status",
+        "authorized_funding",
+        "authority",
+        "rationale",
+        "restrictions",
+        "evidence_ids",
+        "opportunity_id"
+      ],
+      "title": "DecisionRecord",
+      "type": "object"
+    },
+    "Dependency": {
+      "additionalProperties": false,
+      "properties": {
+        "id": {
+          "title": "Id",
+          "type": "string"
+        },
+        "description": {
+          "title": "Description",
+          "type": "string"
+        },
+        "exposure": {
+          "title": "Exposure",
+          "type": "string"
+        },
+        "tolerance": {
+          "title": "Tolerance",
+          "type": "string"
+        },
+        "fallback": {
+          "title": "Fallback",
+          "type": "string"
+        },
+        "last_tested": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Last Tested"
+        },
+        "evidence_ids": {
+          "items": {
+            "type": "string"
+          },
+          "minItems": 1,
+          "title": "Evidence Ids",
+          "type": "array"
+        },
+        "related_workload_ids": {
+          "items": {
+            "type": "string"
+          },
+          "title": "Related Workload Ids",
+          "type": "array"
+        }
+      },
+      "required": [
+        "id",
+        "description",
+        "exposure",
+        "tolerance",
+        "fallback",
+        "evidence_ids"
+      ],
+      "title": "Dependency",
+      "type": "object"
+    },
+    "EvidenceRecord": {
+      "additionalProperties": false,
+      "properties": {
+        "id": {
+          "title": "Id",
+          "type": "string"
+        },
+        "kind": {
+          "title": "Kind",
+          "type": "string"
+        },
+        "source_system": {
+          "title": "Source System",
+          "type": "string"
+        },
+        "source_record": {
+          "title": "Source Record",
+          "type": "string"
+        },
+        "owner_role": {
+          "title": "Owner Role",
+          "type": "string"
+        },
+        "rating": {
+          "$ref": "#/$defs/Rating"
+        },
+        "rating_rationale": {
+          "title": "Rating Rationale",
+          "type": "string"
+        },
+        "facts": {
+          "additionalProperties": {
+            "type": "number"
+          },
+          "title": "Facts",
+          "type": "object"
+        },
+        "notes": {
+          "title": "Notes",
+          "type": "string"
+        },
+        "synthetic": {
+          "const": true,
+          "default": true,
+          "title": "Synthetic",
+          "type": "boolean"
+        }
+      },
+      "required": [
+        "id",
+        "kind",
+        "source_system",
+        "source_record",
+        "owner_role",
+        "rating",
+        "rating_rationale",
+        "notes"
+      ],
+      "title": "EvidenceRecord",
+      "type": "object"
+    },
+    "Execution": {
+      "additionalProperties": false,
+      "properties": {
+        "id": {
+          "title": "Id",
+          "type": "string"
+        },
+        "label": {
+          "title": "Label",
+          "type": "string"
+        },
+        "attempts": {
+          "minimum": 0,
+          "title": "Attempts",
+          "type": "integer"
+        },
+        "model_calls": {
+          "minimum": 0,
+          "title": "Model Calls",
+          "type": "integer"
+        },
+        "tokens": {
+          "minimum": 0,
+          "title": "Tokens",
+          "type": "integer"
+        },
+        "retries": {
+          "minimum": 0,
+          "title": "Retries",
+          "type": "integer"
+        },
+        "evidence_ids": {
+          "items": {
+            "type": "string"
+          },
+          "minItems": 1,
+          "title": "Evidence Ids",
+          "type": "array"
+        }
+      },
+      "required": [
+        "id",
+        "label",
+        "attempts",
+        "model_calls",
+        "tokens",
+        "retries",
+        "evidence_ids"
+      ],
+      "title": "Execution",
+      "type": "object"
+    },
+    "Gate": {
+      "additionalProperties": false,
+      "properties": {
+        "id": {
+          "title": "Id",
+          "type": "string"
+        },
+        "name": {
+          "title": "Name",
+          "type": "string"
+        },
+        "result": {
+          "$ref": "#/$defs/GateResult"
+        },
+        "evidence_ids": {
+          "items": {
+            "type": "string"
+          },
+          "minItems": 1,
+          "title": "Evidence Ids",
+          "type": "array"
+        },
+        "condition": {
+          "title": "Condition",
+          "type": "string"
+        }
+      },
+      "required": [
+        "id",
+        "name",
+        "result",
+        "evidence_ids",
+        "condition"
+      ],
+      "title": "Gate",
+      "type": "object"
+    },
+    "GateResult": {
+      "enum": [
+        "Pass",
+        "Conditional",
+        "Fail",
+        "Unknown"
+      ],
+      "title": "GateResult",
+      "type": "string"
+    },
+    "InputRef": {
+      "additionalProperties": false,
+      "properties": {
+        "label": {
+          "title": "Label",
+          "type": "string"
+        },
+        "unit": {
+          "title": "Unit",
+          "type": "string"
+        },
+        "source_id": {
+          "title": "Source Id",
+          "type": "string"
+        },
+        "field": {
+          "title": "Field",
+          "type": "string"
+        }
+      },
+      "required": [
+        "label",
+        "unit",
+        "source_id",
+        "field"
+      ],
+      "title": "InputRef",
+      "type": "object"
+    },
+    "Opportunity": {
+      "additionalProperties": false,
+      "properties": {
+        "id": {
+          "title": "Id",
+          "type": "string"
+        },
+        "title": {
+          "title": "Title",
+          "type": "string"
+        },
+        "purpose": {
+          "enum": [
+            "Scale",
+            "Optimize",
+            "Prove",
+            "Sustain",
+            "Reassess"
+          ],
+          "title": "Purpose",
+          "type": "string"
+        },
+        "proposed_funding": {
+          "minimum": 0,
+          "title": "Proposed Funding",
+          "type": "number"
+        },
+        "target_claim_ids": {
+          "items": {
+            "type": "string"
+          },
+          "minItems": 1,
+          "title": "Target Claim Ids",
+          "type": "array"
+        },
+        "owner_role": {
+          "title": "Owner Role",
+          "type": "string"
+        },
+        "validation_days": {
+          "exclusiveMinimum": 0,
+          "title": "Validation Days",
+          "type": "integer"
+        },
+        "success_criteria": {
+          "title": "Success Criteria",
+          "type": "string"
+        },
+        "decision_gate": {
+          "title": "Decision Gate",
+          "type": "string"
+        },
+        "expected_outcome": {
+          "title": "Expected Outcome",
+          "type": "string"
+        },
+        "reassessment_trigger": {
+          "title": "Reassessment Trigger",
+          "type": "string"
+        },
+        "dependency_note": {
+          "default": "None identified in this synthetic review.",
+          "title": "Dependency Note",
+          "type": "string"
+        }
+      },
+      "required": [
+        "id",
+        "title",
+        "purpose",
+        "proposed_funding",
+        "target_claim_ids",
+        "owner_role",
+        "validation_days",
+        "success_criteria",
+        "decision_gate",
+        "expected_outcome",
+        "reassessment_trigger"
+      ],
+      "title": "Opportunity",
+      "type": "object"
+    },
+    "Outcome": {
+      "additionalProperties": false,
+      "properties": {
+        "id": {
+          "title": "Id",
+          "type": "string"
+        },
+        "label": {
+          "title": "Label",
+          "type": "string"
+        },
+        "baseline": {
+          "title": "Baseline",
+          "type": "number"
+        },
+        "current": {
+          "title": "Current",
+          "type": "number"
+        },
+        "unit": {
+          "enum": [
+            "minutes",
+            "hours",
+            "fraction",
+            "count",
+            "USD"
+          ],
+          "title": "Unit",
+          "type": "string"
+        },
+        "direction": {
+          "enum": [
+            "increase",
+            "decrease"
+          ],
+          "title": "Direction",
+          "type": "string"
+        },
+        "method": {
+          "title": "Method",
+          "type": "string"
+        },
+        "attribution": {
+          "$ref": "#/$defs/Attribution"
+        },
+        "work_ids": {
+          "items": {
+            "type": "string"
+          },
+          "minItems": 1,
+          "title": "Work Ids",
+          "type": "array"
+        },
+        "measurement_evidence_ids": {
+          "items": {
+            "type": "string"
+          },
+          "minItems": 1,
+          "title": "Measurement Evidence Ids",
+          "type": "array"
+        },
+        "attribution_evidence_ids": {
+          "items": {
+            "type": "string"
+          },
+          "title": "Attribution Evidence Ids",
+          "type": "array"
+        }
+      },
+      "required": [
+        "id",
+        "label",
+        "baseline",
+        "current",
+        "unit",
+        "direction",
+        "method",
+        "attribution",
+        "work_ids",
+        "measurement_evidence_ids"
+      ],
+      "title": "Outcome",
+      "type": "object"
+    },
+    "Rating": {
+      "enum": [
+        "Unknown",
+        "Weak",
+        "Partial",
+        "Strong"
+      ],
+      "title": "Rating",
+      "type": "string"
+    },
+    "Reassessment": {
+      "additionalProperties": false,
+      "properties": {
+        "id": {
+          "title": "Id",
+          "type": "string"
+        },
+        "previous_review_id": {
+          "title": "Previous Review Id",
+          "type": "string"
+        },
+        "action_id": {
+          "title": "Action Id",
+          "type": "string"
+        },
+        "trigger": {
+          "title": "Trigger",
+          "type": "string"
+        },
+        "result": {
+          "title": "Result",
+          "type": "string"
+        },
+        "action_status": {
+          "enum": [
+            "Completed",
+            "In progress",
+            "Stopped"
+          ],
+          "title": "Action Status",
+          "type": "string"
+        },
+        "actual_one_time_cost": {
+          "minimum": 0,
+          "title": "Actual One Time Cost",
+          "type": "number"
+        },
+        "criteria_result": {
+          "title": "Criteria Result",
+          "type": "string"
+        },
+        "evidence_ids": {
+          "items": {
+            "type": "string"
+          },
+          "minItems": 1,
+          "title": "Evidence Ids",
+          "type": "array"
+        }
+      },
+      "required": [
+        "id",
+        "previous_review_id",
+        "action_id",
+        "trigger",
+        "result",
+        "action_status",
+        "actual_one_time_cost",
+        "criteria_result",
+        "evidence_ids"
+      ],
+      "title": "Reassessment",
+      "type": "object"
+    },
+    "Work": {
+      "additionalProperties": false,
+      "properties": {
+        "id": {
+          "title": "Id",
+          "type": "string"
+        },
+        "attempted": {
+          "minimum": 0,
+          "title": "Attempted",
+          "type": "integer"
+        },
+        "accepted": {
+          "minimum": 0,
+          "title": "Accepted",
+          "type": "integer"
+        },
+        "human_intervention": {
+          "minimum": 0,
+          "title": "Human Intervention",
+          "type": "integer"
+        },
+        "execution_ids": {
+          "items": {
+            "type": "string"
+          },
+          "minItems": 1,
+          "title": "Execution Ids",
+          "type": "array"
+        },
+        "evidence_ids": {
+          "items": {
+            "type": "string"
+          },
+          "minItems": 1,
+          "title": "Evidence Ids",
+          "type": "array"
+        }
+      },
+      "required": [
+        "id",
+        "attempted",
+        "accepted",
+        "human_intervention",
+        "execution_ids",
+        "evidence_ids"
+      ],
+      "title": "Work",
+      "type": "object"
+    }
+  },
+  "additionalProperties": false,
+  "properties": {
+    "review_id": {
+      "title": "Review Id",
+      "type": "string"
+    },
+    "workload_id": {
+      "title": "Workload Id",
+      "type": "string"
+    },
+    "period": {
+      "pattern": "^\\d{4}-(0[1-9]|1[0-2])$",
+      "title": "Period",
+      "type": "string"
+    },
+    "currency": {
+      "const": "USD",
+      "default": "USD",
+      "title": "Currency",
+      "type": "string"
+    },
+    "synthetic": {
+      "const": true,
+      "default": true,
+      "title": "Synthetic",
+      "type": "boolean"
+    },
+    "evidence": {
+      "items": {
+        "$ref": "#/$defs/EvidenceRecord"
+      },
+      "minItems": 1,
+      "title": "Evidence",
+      "type": "array"
+    },
+    "executions": {
+      "items": {
+        "$ref": "#/$defs/Execution"
+      },
+      "minItems": 1,
+      "title": "Executions",
+      "type": "array"
+    },
+    "work": {
+      "items": {
+        "$ref": "#/$defs/Work"
+      },
+      "minItems": 1,
+      "title": "Work",
+      "type": "array"
+    },
+    "costs": {
+      "items": {
+        "$ref": "#/$defs/CostItem"
+      },
+      "minItems": 1,
+      "title": "Costs",
+      "type": "array"
+    },
+    "outcomes": {
+      "items": {
+        "$ref": "#/$defs/Outcome"
+      },
+      "minItems": 1,
+      "title": "Outcomes",
+      "type": "array"
+    },
+    "benefits": {
+      "items": {
+        "$ref": "#/$defs/Benefit"
+      },
+      "minItems": 1,
+      "title": "Benefits",
+      "type": "array"
+    },
+    "gates": {
+      "items": {
+        "$ref": "#/$defs/Gate"
+      },
+      "minItems": 1,
+      "title": "Gates",
+      "type": "array"
+    },
+    "dependencies": {
+      "items": {
+        "$ref": "#/$defs/Dependency"
+      },
+      "minItems": 1,
+      "title": "Dependencies",
+      "type": "array"
+    },
+    "opportunity": {
+      "$ref": "#/$defs/Opportunity"
+    },
+    "decision": {
+      "anyOf": [
+        {
+          "$ref": "#/$defs/DecisionRecord"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "default": null
+    },
+    "action": {
+      "anyOf": [
+        {
+          "$ref": "#/$defs/ActionRecord"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "default": null
+    },
+    "reassessment": {
+      "anyOf": [
+        {
+          "$ref": "#/$defs/Reassessment"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "default": null
+    }
+  },
+  "required": [
+    "review_id",
+    "workload_id",
+    "period",
+    "evidence",
+    "executions",
+    "work",
+    "costs",
+    "outcomes",
+    "benefits",
+    "gates",
+    "dependencies",
+    "opportunity"
+  ],
+  "title": "Review",
+  "type": "object"
+}

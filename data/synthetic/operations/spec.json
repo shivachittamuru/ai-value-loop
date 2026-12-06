@@ -1,0 +1,22 @@
+{
+  "workload_id": "operations",
+  "name": "Operations Agent",
+  "portfolio": "Operations",
+  "purpose": "Resolve incidents within SLA and reduce external vendor and overtime expenditure.",
+  "work_unit": "operational incident",
+  "acceptance_definition": "Incident resolved correctly within SLA and change-control requirements.",
+  "quality_floor": "SLA compliance at least 98%; no unauthorized changes.",
+  "system_boundary": "Models, incident tooling, runtime, human review, maintenance, controls and fallback operations.",
+  "decision_context": "Attractive observed economics but continuity readiness blocks expansion.",
+  "owners": {
+    "business": "Operations Agent Business Lead",
+    "evidence": "Evidence Steward",
+    "technical": "AI Engineering Lead",
+    "control": "Risk and Controls Lead",
+    "decision_authority": "Contoso Investment Council"
+  },
+  "required_gates": [
+    "Quality and safety",
+    "Continuity and fallback"
+  ]
+}

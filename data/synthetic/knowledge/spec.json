@@ -1,0 +1,23 @@
+{
+  "workload_id": "knowledge",
+  "name": "Enterprise Knowledge Assistant",
+  "portfolio": "Customer service",
+  "purpose": "Provide timely grounded policy answers; maintain the required knowledge service.",
+  "mandatory": true,
+  "work_unit": "user question",
+  "acceptance_definition": "Correct grounded answer relevant to the question, accepted under the review protocol.",
+  "quality_floor": "At least 95% grounded correctness on audited questions; accessible manual policy lookup fallback.",
+  "system_boundary": "Model, retrieval, indexed documents, runtime, human review, maintenance and controls.",
+  "decision_context": "Fictional policy requires access to knowledge, not use of AI itself. Sustain required service and evaluate alternatives; weak financial economics do not automatically justify retirement.",
+  "owners": {
+    "business": "Enterprise Knowledge Assistant Business Lead",
+    "evidence": "Evidence Steward",
+    "technical": "AI Engineering Lead",
+    "control": "Risk and Controls Lead",
+    "decision_authority": "Contoso Investment Council"
+  },
+  "required_gates": [
+    "Quality and safety",
+    "Continuity and fallback"
+  ]
+}

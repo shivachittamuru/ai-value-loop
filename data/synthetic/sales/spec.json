@@ -1,0 +1,22 @@
+{
+  "workload_id": "sales",
+  "name": "Sales Assistant",
+  "portfolio": "Commercial",
+  "purpose": "Qualify leads and improve conversion without degrading lead quality.",
+  "work_unit": "sales qualification task",
+  "acceptance_definition": "Correct qualification accepted by the responsible sales representative.",
+  "quality_floor": "At least 95% qualification accuracy in the audited sample; no privacy violations.",
+  "system_boundary": "Model, CRM integration, runtime, human review, engineering and controls.",
+  "decision_context": "Commercial hypothesis with weak causal evidence; bounded proof, not automatic scale.",
+  "owners": {
+    "business": "Sales Assistant Business Lead",
+    "evidence": "Evidence Steward",
+    "technical": "AI Engineering Lead",
+    "control": "Risk and Controls Lead",
+    "decision_authority": "Contoso Investment Council"
+  },
+  "required_gates": [
+    "Quality and safety",
+    "Continuity and fallback"
+  ]
+}
