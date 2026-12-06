@@ -3,17 +3,17 @@ from __future__ import annotations
 from pathlib import Path
 import pandas as pd
 import streamlit as st
-from evidence_spine.repository import load_portfolio, snapshot, resolve_input
-from evidence_spine.contracts import EvidenceRecord, Benefit, Outcome, Work, Execution, CostItem, Rating
-from evidence_spine.economics import calculate, project, Scenario, RANK, evaluate_benefit
-from evidence_spine.decisions import assess
-from evidence_spine.lineage import Spine
-from evidence_spine.simulation import SalesHypothesis
-from evidence_spine.visuals import quadrant_chart
+from ai_value_loop.repository import load_portfolio, snapshot, resolve_input
+from ai_value_loop.contracts import EvidenceRecord, Benefit, Outcome, Work, Execution, CostItem, Rating
+from ai_value_loop.economics import calculate, project, Scenario, RANK, evaluate_benefit
+from ai_value_loop.decisions import assess
+from ai_value_loop.lineage import Spine
+from ai_value_loop.simulation import SalesHypothesis
+from ai_value_loop.visuals import quadrant_chart
 
 ROOT = Path(__file__).resolve().parents[1]
 DATA = ROOT / "data" / "synthetic"
-st.set_page_config(page_title="AI Evidence Spine", page_icon="🧭", layout="wide")
+st.set_page_config(page_title="AI Value Loop", page_icon="🧭", layout="wide")
 # Read source on each rerun: edits to valid JSON become evidence on refresh, not a hidden UI writeback.
 try:
     portfolio = load_portfolio(DATA)
@@ -82,7 +82,7 @@ def current_metrics(r):
         st.info(f"Hypothesis active — projected monthly cost {money(p.cost)}, benefit {money(p.benefit)}, ratio {ratio(p.ratio)}, quadrant {pa.quadrant}. Recorded evidence is unchanged.")
 
 with st.sidebar:
-    st.title("Evidence spine")
+    st.title("AI Value Loop")
     st.caption("CONTOSO · SYNTHETIC REFERENCE APP")
     for v in VIEWS:
         if st.button(v,key="nav-"+v,type="primary" if st.session_state.view==v else "secondary",use_container_width=True): goto(v)

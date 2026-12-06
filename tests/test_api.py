@@ -1,6 +1,6 @@
 """HTTP boundary tests: React consumes existing domain outputs, never recalculates them."""
 from fastapi.testclient import TestClient
-from evidence_spine.api import app
+from ai_value_loop.api import app
 
 client = TestClient(app)
 

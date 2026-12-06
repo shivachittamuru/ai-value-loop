@@ -10,7 +10,7 @@ from .decisions import assess
 from .lineage import Spine
 
 DATA = Path(__file__).resolve().parents[2] / 'data' / 'synthetic'
-app = FastAPI(title='AI Evidence Spine', version='0.2.0')
+app = FastAPI(title='AI Value Loop', version='0.2.0')
 app.add_middleware(CORSMiddleware, allow_origins=['http://localhost:5173','http://127.0.0.1:5173'], allow_methods=['GET','POST'], allow_headers=['Content-Type'])
 
 class ScenarioRequest(BaseModel):

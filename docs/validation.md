@@ -1,19 +1,41 @@
-# Build verification
+---
+title: AI Value Loop Build Verification
+description: M7.1 rebrand validation results and remaining manual acceptance checks.
+---
 
-Executed in the build environment (Python 3.13.5, Pydantic 2.13.5, Plotly 6.5.2, pandas 2.2.3):
+## M7.1 verification
 
-- Deterministic fixture generation.
-- `PYTHONPATH=src python -m evidence_spine validate`: PASS — 5 workload specifications, 6 reviews, 237 navigable nodes, 343 typed links.
-- `pytest -q`: 26 passed, 1 skipped. Tests cover economic calculations, workload distribution, claim overlap, source reconciliation, invalid references and units, causal claim validation, scenario isolation, gating/authorization, reassessment, graph traversal in both directions, Plotly chart serialization and the annual sales model.
-- `python -m compileall -q app src scripts`: PASS.
+Executed locally on Windows for the AI Value Loop rebrand:
 
-## Not verified in this environment
+- `uv sync`: PASS; installs the renamed `ai-value-loop` distribution
+- `uv run python -m ai_value_loop validate`: PASS; 5 workload specifications, 6 reviews, 237 navigable nodes, 343 typed links
+- `uv run pytest -q`: PASS; 31 passed, including Streamlit navigation through all four views
+- `npm install` from `frontend`: PASS
+- `npm run build` from `frontend`: PASS; TypeScript typecheck and Vite production build
+- `uv run python -m ai_value_loop --help`: PASS; AI Value Loop CLI metadata
+- `uv run python -m compileall -q app src scripts`: PASS
+- FastAPI startup via `uv run uvicorn ai_value_loop.api:app --host 127.0.0.1 --port 8000`: PASS; OpenAPI title and bootstrap endpoint verified
+- React startup via `npm run dev`: PASS; HTTP readiness and browser rendering verified
 
-Streamlit was not preinstalled and the package index could not be reached (DNS/network unavailable). No live Streamlit server or browser-rendered UI was tested. The optional `tests/test_ui.py` was skipped for that reason. An actual local `uv sync`, dependency lock creation, UI smoke test and manual interaction test remain required. No uv.lock is bundled. No Azure/Agent 365/Foundry/Power BI integration or live source data was tested.
+Browser checks confirmed the `Contoso | AI Value Loop` title and visible AI Value Loop brand, portfolio, Evidence spine workspace, Investment lab and reassessment. Changing Support contribution margin from 60% to 80% returned a 1.65x projected ratio while retaining the 1.425x recorded ratio and $300K authorization. Reset restored the initial position. Showing the subsequent review displayed the 1.97x Support position and mixed-period disclosure. Temporary verification servers were stopped afterward.
+
+## Preservation and reference audit
+
+The contract, economics, decisions, lineage, repository, simulation and visuals modules are unchanged apart from their package directory. Synthetic datasets, JSON schemas, the evidence contract documentation and fixture generator were not modified or regenerated.
+
+Before/after fingerprints matched for the bootstrap response, Support margin scenario response, invalid-scenario response and OpenAPI document (excluding the intended application title change). Python and npm dependency locks changed only their project names; dependency versions were preserved.
+
+No stale Python package imports, module launch commands or application branding remain. Evidence Spine references intentionally describe the methodology, evidence navigation or source material. The `ai-evidence-spine` repository/root-directory references remain intentional until a separate rename is approved.
+
+## Warnings and limitations
+
+Pytest emitted one existing Starlette/httpx deprecation warning. npm reported an unapproved esbuild install script; the typecheck and Vite build still succeeded. No dependency upgrades or script approvals were made as part of the rebrand.
+
+No Azure/Agent 365/Foundry/Power BI integration or live source data was tested. Streamlit interaction compatibility was verified with AppTest, not a live Streamlit browser session. A full event-screen acceptance walkthrough remains manual. No commit or push was performed.
 
 ## Manual local acceptance checklist
 
-- [ ] `uv sync` completes and `uv run pytest -q` includes UI smoke test. If Streamlit changes cause an API issue, capture the exact version and exception.
+- [x] `uv sync` completes and `uv run pytest -q` includes the Streamlit UI smoke test.
 - [ ] Portfolio opens with five workloads and expected ratio table; both quadrant thresholds align. Selecting a point or the fallback picker opens the correct workload.
 - [ ] Navigate from Support assessment to a benefit, input source, and back downstream; correct IDs and period preserved. Inspect outcome → accepted work → execution.
 - [ ] Change Support margin only from .60 to .80 in Investment lab; portfolio projected ratio changes to 1.65x; recorded ratio stays 1.425x; approval/evidence unchanged. Reset.

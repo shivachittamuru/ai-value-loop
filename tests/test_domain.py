@@ -3,13 +3,13 @@ from dataclasses import asdict
 import copy
 import pytest
 from pydantic import ValidationError
-from evidence_spine.contracts import Rating, Portfolio, Work, ClaimNature, GateResult
-from evidence_spine.repository import load_portfolio, snapshot, validate_portfolio, resolve_input
-from evidence_spine.economics import calculate, evaluate_benefit, Scenario, project, RANK
-from evidence_spine.decisions import assess
-from evidence_spine.lineage import Spine
-from evidence_spine.simulation import SalesHypothesis
-from evidence_spine.visuals import quadrant_chart
+from ai_value_loop.contracts import Rating, Portfolio, Work, ClaimNature, GateResult
+from ai_value_loop.repository import load_portfolio, snapshot, validate_portfolio, resolve_input
+from ai_value_loop.economics import calculate, evaluate_benefit, Scenario, project, RANK
+from ai_value_loop.decisions import assess
+from ai_value_loop.lineage import Spine
+from ai_value_loop.simulation import SalesHypothesis
+from ai_value_loop.visuals import quadrant_chart
 
 ROOT=Path(__file__).resolve().parents[1]
 

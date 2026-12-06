@@ -1,31 +1,31 @@
-# React interface — v0.2 starter
+---
+title: AI Value Loop React Interface
+description: Local setup and architecture of the React interface and Python API.
+---
 
-The original Streamlit UI is preserved. React is the preferred demo interface going forward. This is an additive UI change: the v2 evidence contract, JSON datasets, lineage graph, financial calculations, decision rules, and authorization records are unchanged.
+The original Streamlit UI is preserved. React is the preferred demo interface going forward. Both interfaces are branded AI Value Loop; Evidence Spine remains the methodology and navigation capability. The v2 evidence contract, JSON datasets, lineage graph, financial calculations, decision rules, and authorization records are unchanged.
 
 ## Start locally (Windows PowerShell)
 
 Requirements: Python 3.11–3.13 (3.12 recommended), uv, Node.js 22, npm. Use the repository root (the directory with `pyproject.toml`).
 
-### Terminal 1 — Python engine and API
+### Terminal 1: Python engine and API
 
-For the complete v0.2 ZIP, dependencies are already declared:
+Dependencies are already declared in `pyproject.toml`:
 
 ```powershell
 uv sync --python 3.12
+uv run python -m ai_value_loop validate
 uv run pytest -q
-uv run uvicorn evidence_spine.api:app --host 127.0.0.1 --port 8000
+uv run uvicorn ai_value_loop.api:app --host 127.0.0.1 --port 8000
 ```
 
-For the additive overlay ZIP, copy its contents into your existing repository root, then first run:
+Run `uv sync` again when updating an existing checkout so the renamed `ai-value-loop`
+distribution is installed. Use `ai_value_loop` in Python imports and module launch
+commands. The GitHub repository and root directory are not renamed in this release.
+Inspect the API at <http://127.0.0.1:8000/docs>.
 
-```powershell
-uv add "fastapi>=0.115,<1" "uvicorn>=0.30,<1"
-uv add --dev "httpx>=0.27,<1"
-```
-
-Then run the commands above. The overlay intentionally does not replace `pyproject.toml`, your synthetic data, original README, or the domain modules. Review `git diff` before committing. The API can be inspected at http://127.0.0.1:8000/docs.
-
-### Terminal 2 — React
+### Terminal 2: React
 
 From the repository root:
 
@@ -36,7 +36,7 @@ npm run build
 npm run dev
 ```
 
-Open http://127.0.0.1:5173. Keep the API terminal running. Vite proxies `/api` to port 8000. Both development servers bind only to localhost. If a port is occupied, stop the existing process or update `frontend/vite.config.ts` and the API launch command together. No cloud credentials, database, or Azure provisioning are needed. Commit the generated `frontend/package-lock.json` after the local install/build succeeds; do not commit `node_modules` or `dist`.
+Open <http://127.0.0.1:5173>. Keep the API terminal running. The React package is `ai-value-loop-ui`. Vite proxies `/api` to port 8000. Both development servers bind only to localhost. If a port is occupied, use an available port and update `frontend/vite.config.ts` and the API launch command together. No cloud credentials, database, or Azure provisioning are needed. Review the generated `frontend/package-lock.json` before committing; do not commit `node_modules` or `dist`.
 
 ## Three-minute Support Agent walkthrough
 
@@ -57,7 +57,7 @@ frontend/src/types.ts          UI-facing API shapes
 frontend/src/style.css         Responsive compact visual layout
                    |
                    v
-src/evidence_spine/api.py       Thin read-only FastAPI adapter
+src/ai_value_loop/api.py       Thin read-only FastAPI adapter
                    |
                    v
 contracts / repository / economics / decisions / lineage (unchanged)
@@ -79,8 +79,8 @@ contracts / repository / economics / decisions / lineage (unchanged)
 
 ## Validation and known limits
 
-- Original domain tests and four new HTTP boundary tests passed: 30 passed, one original Streamlit smoke test skipped (unavailable dependency).
-- TypeScript/TSX files passed a syntax transpilation check with the installed TypeScript compiler. This is not a full typecheck or React build. npm registry DNS/network access was unavailable in the creation environment, so dependency install, Vite build, browser rendering, responsiveness and user navigation remain unverified. Run `npm install` and `npm run build` locally and follow the walkthrough above.
+- M7.1 verification: `uv sync`, `uv run python -m ai_value_loop validate` and `uv run pytest -q` passed. All 31 Python tests ran, including the Streamlit navigation test.
+- `npm install` and `npm run build` passed, including TypeScript typechecking and the Vite production build. FastAPI and React development servers started successfully. Browser checks confirmed the AI Value Loop title/branding, portfolio, evidence workspace, Investment lab, reassessment, Support margin hypothesis (1.65x projected vs 1.425x recorded) and reset. See [validation notes](validation.md) for preserved invariants and warnings. Event-screen legibility and a full manual walkthrough remain acceptance tasks.
 - The API is a local demonstration service. Authentication, authorization, database persistence, deployment, production audit trail and multi-user concurrency are deferred.
 - The optional separate annual Sales hypothesis from the original Streamlit UI is not yet ported to React. All five workloads' existing monthly inputs and shared scenario calculations are supported.
 - The visual design uses React, TypeScript, SVG and CSS with no chart-library dependency. It is a first implementation, not a pixel-perfect replica of the chat visuals. Browser testing and a focused visual polish pass are the next milestone.

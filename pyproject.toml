@@ -3,7 +3,7 @@ requires = ["setuptools>=68"]
 build-backend = "setuptools.build_meta"
 
 [project]
-name = "ai-evidence-spine"
+name = "ai-value-loop"
 version = "0.1.0"
 description = "Synthetic AI investment evidence-to-decision reference application"
 requires-python = ">=3.11,<3.14"

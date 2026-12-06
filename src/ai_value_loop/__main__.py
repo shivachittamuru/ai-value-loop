@@ -12,7 +12,7 @@ from .contracts import Portfolio
 
 
 def main():
-    ap=argparse.ArgumentParser(description="AI Evidence Spine")
+    ap=argparse.ArgumentParser(description="AI Value Loop")
     ap.add_argument("command",choices=["validate","export"])
     ap.add_argument("--data",type=Path,default=Path("data/synthetic"))
     ap.add_argument("--out",type=Path,default=Path("exports"))

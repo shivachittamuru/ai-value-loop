@@ -1,10 +1,13 @@
-# AI Evidence Spine — Project Design and Implementation Plan
+---
+title: AI Value Loop Project Design and Implementation Plan
+description: Design principles, architecture and scope for the synthetic AI investment demo.
+---
 
 ## Purpose
 
 The partner-event presentation **Beyond AI Consumption: Turning AI Investments into Measurable Business Value** culminates in an executive question: where should fictional Contoso allocate its next $2M? The previous Power BI prototype demonstrated cost per accepted work, value claims, a four-quadrant assessment, what-if multipliers and drill-through. It also revealed that analytical pages alone do not make the connections from source evidence to decisions explicit.
 
-The reference app demonstrates the connective tissue: a workload produces evidence; evidence supports or challenges an investment decision; authorized resources lead to interventions; subsequent evidence supports reassessment. Navigation must work in both directions, and the same economics must drive workload and portfolio views.
+AI Value Loop demonstrates the connective tissue: a workload produces evidence; evidence supports or challenges an investment decision; authorized resources lead to interventions; subsequent evidence supports reassessment. Navigation must work in both directions, and the same economics must drive workload and portfolio views. Evidence Spine remains the underlying methodology and evidence navigation capability, not the application name.
 
 ## Design sources and fidelity
 
@@ -46,7 +49,7 @@ flowchart TD
   J --> C
 ```
 
-The app is a thin local presentation layer. The domain engine can be used without Streamlit. A future React/FastAPI app or Power BI import should call/export the same model instead of independently implementing the economic rules. There is no database or live Azure integration in this starter. JSON is sufficient for a small, version-controlled synthetic dataset.
+The app is a thin local presentation layer. The `ai_value_loop` domain engine can be used without Streamlit. The React/FastAPI interface and optional Power BI export use the same model instead of independently implementing the economic rules. There is no database or live Azure integration in this starter. JSON is sufficient for a small, version-controlled synthetic dataset.
 
 ## Four input categories
 

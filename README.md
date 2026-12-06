@@ -1,8 +1,13 @@
-# AI Evidence Spine
+---
+title: AI Value Loop
+description: Synthetic AI investment evidence-to-decision reference application.
+---
 
 **From AI consumption to evidence-driven investment decisions.**
 
-A local Python + Streamlit reference application for a fictional five-workload Contoso portfolio. It connects execution, accepted work, business outcomes, economic benefits, decisions, proposed interventions, recorded authorization and reassessment. It is a learning and partner-event demonstration, not an investment optimizer or a production product.
+A local Python reference application with React/FastAPI and Streamlit interfaces for a fictional five-workload Contoso portfolio. It connects execution, accepted work, business outcomes, economic benefits, decisions, proposed interventions, recorded authorization and reassessment. It is a learning and partner-event demonstration, not an investment optimizer or a production product.
+
+AI Value Loop uses the Evidence Spine methodology for evidence relationships and bidirectional navigation. The application and Python package have been renamed; the evidence contract, synthetic data, calculations and decision rules are unchanged. The GitHub repository and local root directory remain `ai-evidence-spine` for now.
 
 > Every business, operational, financial and decision record is synthetic. No customer data, real experiment, real invoice, actual authorization, or live Microsoft service connection is included. The December follow-up is a fictional subsequent review, not a forecast or an actual result.
 
@@ -12,7 +17,7 @@ Extract the zip, open PowerShell in the extracted `ai-evidence-spine` directory,
 
 ```powershell
 uv sync --python 3.12
-uv run python -m evidence_spine validate
+uv run python -m ai_value_loop validate
 uv run pytest -q
 uv run streamlit run app/main.py
 ```
@@ -24,12 +29,17 @@ If you prefer standard Python:
 ```powershell
 py -3.12 -m venv .venv
 .\.venv\Scripts\python.exe -m pip install -e . pytest
-.\.venv\Scripts\python.exe -m evidence_spine validate
+.\.venv\Scripts\python.exe -m ai_value_loop validate
 .\.venv\Scripts\python.exe -m pytest -q
 .\.venv\Scripts\python.exe -m streamlit run app/main.py
 ```
 
 If your machine has a port conflict, add `--server.port 8502` to the Streamlit command.
+
+For the preferred React interface, follow [the React setup guide](docs/react-ui.md).
+After `uv sync`, start `uv run uvicorn ai_value_loop.api:app --host 127.0.0.1 --port 8000`
+in one terminal. In another, run `cd frontend`, `npm install`, `npm run build` and
+`npm run dev`. Open <http://127.0.0.1:5173> while the API is running.
 
 ## 2. Explore the demo before reading the code
 
@@ -59,7 +69,8 @@ ai-evidence-spine/
 ├── README.md
 ├── pyproject.toml
 ├── app/main.py                   # Streamlit UI, no core financial rules
-├── src/evidence_spine/
+├── src/ai_value_loop/
+│   ├── api.py                    # FastAPI adapter for the React interface
 │   ├── contracts.py              # Pydantic types and local field rules
 │   ├── repository.py             # loading, referential and reconciliation checks
 │   ├── economics.py              # single source of truth for benefit calculations
@@ -68,6 +79,7 @@ ai-evidence-spine/
 │   ├── simulation.py             # separate annual commercial hypothesis
 │   ├── visuals.py                # Plotly portfolio matrix
 │   └── __main__.py               # validate / export commands
+├── frontend/                     # React interface; Python supplies domain outputs
 ├── data/synthetic/
 │   ├── portfolio.json            # policy and file manifest
 │   └── <workload>/               # stable spec + immutable review snapshots
@@ -82,20 +94,20 @@ ai-evidence-spine/
 ## 5. Extend or inspect the data
 
 - Edit a copy of a JSON review or add a new review file and register it in `data/synthetic/portfolio.json`. Keep `workload_id` stable; use a new unique `review_id` and node IDs for a new period. Prefer new snapshots over changing historical evidence.
-- Re-run `uv run python -m evidence_spine validate` and `uv run pytest -q`. The tests include fixture-specific expectations; update expectations only if the corresponding change is deliberate and documented.
+- Re-run `uv run python -m ai_value_loop validate` and `uv run pytest -q`. The tests include fixture-specific expectations; update expectations only if the corresponding change is deliberate and documented.
 - Refresh the Streamlit app. The source records are loaded on each rerun. Changes to evidence can change the baseline decision; changes in the UI are only hypotheses.
 - `uv run python scripts/generate_data.py` **overwrites the starter fixture files**. Do not run it after editing evidence unless you intend to reset the data.
 
 ### Optional Power BI reuse
 
 ```powershell
-uv run python -m evidence_spine export --out exports
+uv run python -m ai_value_loop export --out exports
 ```
 
 Import `reviews.csv`, `benefits.csv`, `nodes.csv`, and `links.csv` if you want a Power BI view of the same domain engine. The export is a simple interchange surface, **not** a preconfigured Power BI report or a live connector. Do not sum ratios or mix periods. No `.pbix` is included; preserve the existing report as the fallback.
 
 ## 6. Verification and limitations
 
-See [validation notes](docs/validation.md). The domain engine, graph, Plotly figure serialization and Python syntax were tested in the build environment. Streamlit could not be installed there because package-network access was unavailable, so live browser rendering and Streamlit interaction tests still need to be verified locally. The included UI smoke test runs when Streamlit is installed. No `uv.lock` is included for the same reason.
+See [validation notes](docs/validation.md) for the M7.1 rebrand checks. Dependency sync, CLI validation, all 31 Python tests (including Streamlit navigation), and the React typecheck/production build passed. FastAPI and React started successfully; browser checks covered branding, all four React views, a Support margin hypothesis, reset and reassessment. The repository includes Python and frontend dependency lock files.
 
 This is a small reference app: one currency, monthly recurring economics, synthetic batch-level lineage, one fully linked reassessment, manually defined ratings, conservative gate rules, no actual approvals/writeback, no enterprise access controls, no provider integrations, no portfolio optimizer. It deliberately does not claim to reproduce Patrick's full unpublished contract or all Value-to-Action decision rules.
