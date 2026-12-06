@@ -94,20 +94,6 @@ uv run python -m evidence_spine export --out exports
 
 Import `reviews.csv`, `benefits.csv`, `nodes.csv`, and `links.csv` if you want a Power BI view of the same domain engine. The export is a simple interchange surface, **not** a preconfigured Power BI report or a live connector. Do not sum ratios or mix periods. No `.pbix` is included; preserve the existing report as the fallback.
 
-### Create your own private GitHub repo
-
-After testing locally, with GitHub CLI authenticated as the intended account:
-
-```powershell
-git init -b main
-git add .
-git commit -m "Initialize AI evidence spine reference application"
-gh auth status
-gh repo create ai-evidence-spine --private --source=. --remote=origin --push
-```
-
-The zip is not a clone and does not contain `.git` history. Keep it private initially and confirm organizational IP / publication requirements. Do not commit internal PDFs or presentation decks without appropriate permission.
-
 ## 6. Verification and limitations
 
 See [validation notes](docs/validation.md). The domain engine, graph, Plotly figure serialization and Python syntax were tested in the build environment. Streamlit could not be installed there because package-network access was unavailable, so live browser rendering and Streamlit interaction tests still need to be verified locally. The included UI smoke test runs when Streamlit is installed. No `uv.lock` is included for the same reason.
