@@ -52,6 +52,7 @@ Open <http://127.0.0.1:5173>. Keep the API terminal running. The React package i
 frontend/src/main.tsx          Shared UI state; four views
 frontend/src/Evidence.tsx      Record-level graph navigation
 frontend/src/Technology.tsx    Optional contextual capability pathways
+frontend/src/Architecture.tsx  Interactive partner reference architecture
 frontend/src/components.tsx    SVG quadrant + reusable metrics
 frontend/src/api.ts            Typed HTTP client
 frontend/src/types.ts          UI-facing API shapes
@@ -89,6 +90,22 @@ cost pathways, cost category. A source kind without an explicit catalog mapping
 has no pathway shown. Catalog context is not recorded provenance, deployment,
 registration or approval. If the optional catalog request fails, the core UI
 remains available and the browser console reports the failure.
+
+## Reference Architecture
+
+The fifth navigation destination is an illustrative implementation blueprint.
+Select a diagram component, then a capability to inspect its catalog contribution,
+partner opportunity, limitations and official documentation. The four evidence
+inputs feed an optional Fabric integration layer and the common evidence contract.
+Governance spans the lifecycle, not the telemetry route. The feedback connector
+returns updated evidence from authorized interventions to subsequent decisions.
+
+The workload selector highlights capabilities from the existing catalog mappings,
+including intervention capabilities. Selecting a workload also selects its review
+in the application; Explore workload evidence opens that review's assessment.
+Product details scroll inside the desktop side panel. On small screens, the panel
+stacks below the diagram. If the optional catalog is unavailable, the structural
+blueprint remains visible with an explicit status and no product pathways.
 
 ## UI design constraints
 

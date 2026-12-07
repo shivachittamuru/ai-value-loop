@@ -15,3 +15,38 @@
 .technology-links{display:flex;flex-wrap:wrap;gap:8px;margin-top:6px}
 .technology-links a{color:var(--blue);font-size:11px}
 .technology-links a:focus-visible,summary:focus-visible{outline:2px solid var(--blue);outline-offset:2px}
+
+.architecture-workspace{display:grid;grid-template-columns:minmax(0,2.7fr) minmax(280px,1fr);gap:14px;align-items:start}
+.architecture-diagram{display:flex;flex-direction:column;gap:0;padding:12px;position:relative}
+.architecture-tile{width:100%;text-align:left;border:1px solid var(--line);border-radius:8px;background:white;color:var(--navy);padding:9px 11px;display:flex;flex-direction:column;gap:5px;min-width:0}
+.architecture-tile:hover{border-color:var(--blue)}
+.architecture-tile.selected{outline:2px solid var(--blue);outline-offset:-2px}
+.architecture-tile.applicable{border-left:4px solid var(--green)}
+.architecture-tile-heading{display:flex;justify-content:space-between;align-items:baseline;gap:5px;flex-wrap:wrap}
+.architecture-tile-heading strong{font-size:12px}
+.architecture-match{font-size:9px;color:var(--muted)}
+.architecture-tile .technology-indicator{font-size:10px;padding:2px 5px}
+.architecture-contract{font-size:12px;font-weight:600;color:var(--blue)}
+.architecture-governance{border:1px dashed var(--muted);padding:7px;border-radius:9px;margin-bottom:9px;display:flex;align-items:center;gap:10px}
+.architecture-governance>.architecture-tile{flex:1}
+.architecture-governance>.small{max-width:145px}
+.architecture-inputs{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:8px}
+.architecture-inputs .architecture-tile{height:100%}
+.architecture-connector{display:flex;justify-content:center;align-items:center;gap:6px;font-size:19px;line-height:1.1;color:var(--blue);padding:3px 0}
+.architecture-connector span{font-size:10px;color:var(--muted)}
+.architecture-return{font-size:11px;color:var(--blue);border:1px dashed var(--blue);border-top:0;border-radius:0 0 9px 9px;margin:0 10px;padding:7px;text-align:center}
+.architecture-cycle{display:grid;grid-template-columns:14px minmax(0,1fr);gap:4px}
+.architecture-flow{display:flex;flex-direction:column;min-width:0}
+.architecture-feedback-rail{border-left:1px dashed var(--blue);border-bottom:1px dashed var(--blue);color:var(--blue);font-size:18px;line-height:1;margin-top:8px;margin-bottom:12px}
+.architecture-detail{display:flex;flex-direction:column;gap:11px;max-height:calc(100vh - 215px);overflow:auto}
+.architecture-detail .detail{font-size:12px}
+.architecture-workload-note{border-left:3px solid var(--green);padding-left:9px}
+.architecture-product-picker{display:flex;flex-direction:column;gap:5px}
+.architecture-product-picker button{border:1px solid var(--line);border-radius:6px;background:white;color:var(--navy);text-align:left;padding:6px 8px;font-size:11px;display:flex;justify-content:space-between;gap:5px}
+.architecture-product-picker button span{font-size:9px;color:var(--muted)}
+.architecture-product-picker button[aria-pressed=true]{border-color:var(--blue);font-weight:650}
+.architecture-product-detail{border-top:1px solid var(--line);padding-top:10px;display:flex;flex-direction:column;gap:9px}
+.architecture-legend{border-top:1px solid var(--line);padding-top:9px;font-size:10px;color:var(--muted)}
+@media(max-width:1200px){.architecture-inputs{grid-template-columns:repeat(2,minmax(0,1fr))}.architecture-workspace{grid-template-columns:minmax(0,2fr) minmax(260px,1fr)}}
+@media(min-width:761px) and (max-width:1250px){.topbar:has(.nav:last-child:nth-child(5)){gap:9px;padding-left:12px;padding-right:12px}.topbar:has(.nav:last-child:nth-child(5)) .nav{font-size:12px;padding:0 7px}.topbar:has(.nav:last-child:nth-child(5)) .brand-sub,.topbar:has(.nav:last-child:nth-child(5)) .synthetic{display:none}}
+@media(max-width:760px){.architecture-workspace{grid-template-columns:1fr}.architecture-detail{max-height:none}.architecture-governance{flex-direction:column;align-items:stretch}.architecture-governance>.small{max-width:none}.architecture-inputs{grid-template-columns:repeat(2,minmax(0,1fr))}.architecture-tile-heading{flex-direction:column}}

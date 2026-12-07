@@ -4,12 +4,14 @@ import type {CapabilityCatalog,Data,Review,Scenario,View} from './types';
 import {bootstrap,capabilityCatalog,simulate} from './api';
 import {Button,Metric,Metrics,Quadrant,RatingLabel} from './components';
 import {Evidence} from './Evidence';
+import {Architecture} from './Architecture';
 import {InterventionTechnology,ReassessmentTechnology,WorkloadTechnologyContext} from './Technology';
 import {compact,money,ratio,pct,short,val,displayText} from './format';
 import './style.css';
 const clean=():Scenario=>({cost_multiplier:1,benefit_multiplier:1,overrides:{}});
-const nav:{id:View;label:string}[]=[{id:'portfolio',label:'Portfolio'},{id:'evidence',label:'Evidence spine'},{id:'lab',label:'Investment lab'},{id:'review',label:'Reassessment'}];
+const nav:{id:View;label:string}[]=[{id:'portfolio',label:'Portfolio'},{id:'evidence',label:'Evidence spine'},{id:'lab',label:'Investment lab'},{id:'review',label:'Reassessment'},{id:'architecture',label:'Reference Architecture'}];
 function App(){
+ const [architectureScope,setArchitectureScope]=useState('');
  const [catalog,setCatalog]=useState<CapabilityCatalog|null>(null);
  const [data,setData]=useState<Data|null>(null),[reviews,setReviews]=useState<Review[]>([]),[view,setView]=useState<View>('portfolio'),[selected,setSelected]=useState('support:2026-09'),[nodeId,setNodeId]=useState('support:2026-09:assessment'),[history,setHistory]=useState<string[]>([]),[latest,setLatest]=useState(false),[scenario,setScenario]=useState<Scenario>(clean),[error,setError]=useState(''),[busy,setBusy]=useState(false);
  async function refresh(){setBusy(true);setError('');try{const d=await bootstrap();setData(d);setReviews(d.reviews);setScenario(clean());setSelected(d.initial_ids.find(id=>id.startsWith('support:'))??d.initial_ids[0]);setNodeId((d.initial_ids.find(id=>id.startsWith('support:'))??d.initial_ids[0])+':assessment');setHistory([]);setLatest(false);}catch(e){setError(displayText(String(e)));}finally{setBusy(false);}}
@@ -34,6 +36,7 @@ function App(){
  <Sensitivity scenario={scenario} apply={apply} busy={busy}/></div>}
  {view==='evidence'&&<Evidence catalog={catalog} data={data} review={reviews.find(r=>r.review_id===node.review_id)!} node={node} open={open} onBack={goBack} onPortfolio={showPortfolio} onLab={()=>setView('lab')}/>}
  {view==='lab'&&<Lab catalog={catalog} key={`${current.review_id}:${JSON.stringify(scenario)}`} review={current} reviews={reviews} select={select} scenario={scenario} apply={apply} busy={busy} open={open} returnPortfolio={showPortfolio}/>}
+ {view==='architecture'&&<Architecture catalog={catalog} reviews={reviews} scope={architectureScope} onScope={id=>{setArchitectureScope(id);if(id){const target=portfolio.find(review=>review.workload_id===id);if(target)select(target.review_id)}}} onEvidence={()=>{const target=portfolio.find(review=>review.workload_id===architectureScope);if(target)open(target.review_id+':assessment')}}/>}
  {view==='review'&&<Reassessment catalog={catalog} data={data} reviews={reviews} open={open} showLatest={()=>{void (async()=>{if(await apply(clean())){setLatest(true);select('support:2026-12');setView('portfolio')}})()}}/>}
  </main><footer className="footer"><span>Evidence → Decision → Action → Reassessment</span><span>USD · Monthly review basis · {reviews.some(r=>r.projection.active)?'Hypotheses active':'Recorded fictional evidence'}</span>{reviews.some(r=>r.projection.active)&&<button className="text-button" disabled={busy} onClick={()=>void apply(clean())}>Reset hypotheses</button>}</footer></div>
 }
