@@ -1,7 +1,8 @@
 import {useState} from 'react';
-import type {Capability,CapabilityCatalog,Review,WorkloadMapping} from './types';
+import type {Capability,CapabilityCatalog,Review} from './types';
 import {Button} from './components';
-import {TechnologyIndicator,workloadMapping} from './Technology';
+import {TechnologyIndicator} from './Technology';
+import {applicableIds,workloadMapping} from './capabilities';
 
 type SectionId = 'build'|'governance'|'execution'|'cost'|'quality'|'business'|'integration'|'value'|'feedback';
 type ArchitectureSection = {id:SectionId;title:string;categories:string[];contribution:string;opportunity:string;limitation:string};
@@ -22,19 +23,12 @@ function sectionCapabilities(catalog:CapabilityCatalog|null, section:Architectur
     (section.id!=='feedback'||item.category==='Action and reassessment'||item.evidence_types.includes('Reassessment')))??[];
 }
 
-function applicableIds(mapping:WorkloadMapping|undefined):Set<string>{
-  if(!mapping)return new Set();
-  return new Set([mapping.deployment.capability_id,...mapping.governance.capability_ids,
-    ...mapping.evidence_mappings.map(item=>item.capability_id),
-    ...mapping.interventions.flatMap(item=>item.capability_ids)]);
-}
-
 export function Architecture({catalog,reviews,scope,onScope,onEvidence}:{catalog:CapabilityCatalog|null;reviews:Review[];scope:string;onScope:(id:string)=>void;onEvidence:()=>void}){
   const [selected,setSelected]=useState<SectionId>('integration');
   const [productId,setProductId]=useState<string|null>(null);
   const section=sections.find(item=>item.id===selected)!;
   const mapping=workloadMapping(catalog,scope);
-  const applicable=applicableIds(mapping);
+  const applicable=applicableIds(catalog,scope);
   const allProducts=sectionCapabilities(catalog,section);
   const products=scope?allProducts.filter(item=>applicable.has(item.id)):allProducts;
   const product=products.find(item=>item.id===productId);
@@ -81,7 +75,7 @@ export function Architecture({catalog,reviews,scope,onScope,onEvidence}:{catalog
       <aside className="panel architecture-detail" aria-label="Architecture component details" key={`${selected}:${scope}`}>
         <div className="eyebrow">Selected component</div><h2>{section.title}</h2><p className="small">{section.contribution}</p>
         <div className="detail"><div className="eyebrow">Partner implementation opportunity</div>{section.opportunity}</div>
-        {mapping&&<div className="architecture-workload-note"><span className="eyebrow">Workload pathway</span><p className="small">{selected==='build'?mapping.deployment.rationale:selected==='governance'?mapping.governance.note:contextNotes.length?contextNotes.map(item=>item.note).join(' '):'Partner implementation of this shared layer requires source-specific design; no direct product mapping is recorded.'}</p></div>}
+        {mapping&&<details className="architecture-workload-note"><summary>Workload pathway</summary><p className="small">{selected==='build'?mapping.deployment.rationale:selected==='governance'?mapping.governance.note:contextNotes.length?contextNotes.map(item=>item.note).join(' '):'Partner implementation of this shared layer requires source-specific design; no direct product mapping is recorded.'}</p></details>}
         <div className="detail"><div className="eyebrow">Material limitations</div>{section.limitation}</div>
         {products.length>0&&<><div className="eyebrow">Select a relevant capability</div><div className="architecture-product-picker">{products.map(item=><button type="button" key={item.id} aria-pressed={product?.id===item.id} onClick={()=>setProductId(item.id)}>{item.product}<span>{item.capability_kind}</span></button>)}</div></>}
         {product&&<ProductDetail product={product}/>}

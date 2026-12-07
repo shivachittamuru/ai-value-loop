@@ -32,6 +32,7 @@ From the repository root:
 ```powershell
 cd frontend
 npm install
+npm test
 npm run build
 npm run dev
 ```
@@ -49,9 +50,10 @@ Open <http://127.0.0.1:5173>. Keep the API terminal running. The React package i
 ## Architecture
 
 ```text
-frontend/src/main.tsx          Shared UI state; four views
+frontend/src/main.tsx          Shared UI state; five views
 frontend/src/Evidence.tsx      Record-level graph navigation
 frontend/src/Technology.tsx    Optional contextual capability pathways
+frontend/src/capabilities.ts   Shared role-aware capability resolution
 frontend/src/Architecture.tsx  Interactive partner reference architecture
 frontend/src/components.tsx    SVG quadrant + reusable metrics
 frontend/src/api.ts            Typed HTTP client
@@ -91,6 +93,16 @@ has no pathway shown. Catalog context is not recorded provenance, deployment,
 registration or approval. If the optional catalog request fails, the core UI
 remains available and the browser console reports the failure.
 
+All applicable products appear as wrapping indicators. Catalog mapping roles
+distinguish potential evidence sources, agent platforms, complementary telemetry
+and evaluation, data integration, analytics, governance and workflow. Roles are
+available in indicator tooltips and accessible labels; expanded details show each
+role, mapping contribution and product limitations. Ordering follows these roles
+and catalog mapping order, with duplicate IDs removed. Exporting outputs to Foundry
+Evaluations from another platform requires a partner adapter; evaluation and
+telemetry do not establish business acceptance. Attribution records without a
+defensible mapping remain unmapped.
+
 ## Reference Architecture
 
 The fifth navigation destination is an illustrative implementation blueprint.
@@ -106,6 +118,8 @@ in the application; Explore workload evidence opens that review's assessment.
 Product details scroll inside the desktop side panel. On small screens, the panel
 stacks below the diagram. If the optional catalog is unavailable, the structural
 blueprint remains visible with an explicit status and no product pathways.
+Tiles retain compact previews; the side panel exposes all relevant products.
+Workload mapping notes are collapsed by default to keep the diagram prominent.
 
 ## UI design constraints
 

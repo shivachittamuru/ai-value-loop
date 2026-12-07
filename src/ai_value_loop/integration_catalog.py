@@ -49,6 +49,7 @@ class Governance(CatalogModel):
 
 class EvidenceMapping(CatalogModel):
     capability_id: Identifier
+    role: Literal["primary", "platform", "telemetry", "evaluation", "integration", "analytics", "governance", "workflow"]
     evidence_types: list[EvidenceType] = Field(min_length=1)
     integration_kind: IntegrationKind
     note: str = Field(min_length=1)

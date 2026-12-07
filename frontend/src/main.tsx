@@ -1,7 +1,7 @@
 import {useState,useEffect} from 'react';
 import {createRoot} from 'react-dom/client';
 import type {CapabilityCatalog,Data,Review,Scenario,View} from './types';
-import {bootstrap,capabilityCatalog,simulate} from './api';
+import {bootstrap,optionalCapabilityCatalog,simulate} from './api';
 import {Button,Metric,Metrics,Quadrant,RatingLabel} from './components';
 import {Evidence} from './Evidence';
 import {Architecture} from './Architecture';
@@ -16,7 +16,7 @@ function App(){
  const [data,setData]=useState<Data|null>(null),[reviews,setReviews]=useState<Review[]>([]),[view,setView]=useState<View>('portfolio'),[selected,setSelected]=useState('support:2026-09'),[nodeId,setNodeId]=useState('support:2026-09:assessment'),[history,setHistory]=useState<string[]>([]),[latest,setLatest]=useState(false),[scenario,setScenario]=useState<Scenario>(clean),[error,setError]=useState(''),[busy,setBusy]=useState(false);
  async function refresh(){setBusy(true);setError('');try{const d=await bootstrap();setData(d);setReviews(d.reviews);setScenario(clean());setSelected(d.initial_ids.find(id=>id.startsWith('support:'))??d.initial_ids[0]);setNodeId((d.initial_ids.find(id=>id.startsWith('support:'))??d.initial_ids[0])+':assessment');setHistory([]);setLatest(false);}catch(e){setError(displayText(String(e)));}finally{setBusy(false);}}
  useEffect(()=>{void refresh()},[]);
- useEffect(()=>{let active=true;capabilityCatalog().then(result=>{if(active)setCatalog(result)}).catch(error=>{console.warn('Optional Microsoft capability context unavailable:',error)});return ()=>{active=false}},[]);
+ useEffect(()=>{let active=true;optionalCapabilityCatalog().then(result=>{if(active)setCatalog(result)});return ()=>{active=false}},[]);
  async function apply(s:Scenario){setBusy(true);setError('');try{const res=await simulate(s);setReviews(res.reviews);setScenario(s);return true;}catch(e){setError(displayText(String(e)));return false;}finally{setBusy(false);}}
  if(!data)return <main className="loading"><h1>AI Value Loop</h1><p>{error||'Loading evidence…'}</p>{error&&<><p>Start the Python API on port 8000, then retry.</p><Button onClick={()=>void refresh()}>Retry</Button></>}</main>;
  const activeIds=latest?data.latest_ids:data.initial_ids;const current=reviews.find(r=>r.review_id===selected)??reviews[0];const portfolio=activeIds.map(id=>reviews.find(r=>r.review_id===id)!).filter(Boolean);const node=data.nodes.find(n=>n.id===nodeId)??data.nodes.find(n=>n.id===current.review_id+':assessment')!;

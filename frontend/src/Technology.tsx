@@ -1,34 +1,21 @@
-import type {Capability,CapabilityCatalog,EvidenceMapping,Node,WorkloadMapping} from './types';
+import type {CapabilityCatalog,Node} from './types';
+import {evidenceCapabilities,mapped,resolve,roleLabels,workloadMapping} from './capabilities';
+import type {PathwayItem} from './capabilities';
 
-type PathwayItem = {capability:Capability;note?:string;kind?:string};
-
-function resolve(catalog:CapabilityCatalog, ids:string[]):PathwayItem[]{
-  const capabilities=new Map(catalog.capabilities.map(capability=>[capability.id,capability]));
-  return [...new Set(ids)].flatMap(id=>{const capability=capabilities.get(id);return capability?[{capability}]:[]});
-}
-
-function mapped(catalog:CapabilityCatalog, mappings:EvidenceMapping[]):PathwayItem[]{
-  const capabilities=new Map(catalog.capabilities.map(capability=>[capability.id,capability]));
-  return mappings.flatMap(mapping=>{const capability=capabilities.get(mapping.capability_id);return capability?[{capability,note:mapping.note,kind:mapping.integration_kind}]:[]});
-}
-
-export function workloadMapping(catalog:CapabilityCatalog|null, workloadId:string):WorkloadMapping|undefined{
-  return catalog?.workloads.find(workload=>workload.workload_id===workloadId);
-}
-
-export function TechnologyIndicator({product}:{product:string}){
-  return <span className="technology-indicator">{product}</span>;
+export function TechnologyIndicator({product,context}:{product:string;context?:string}){
+  return <span className="technology-indicator" title={context} aria-label={context?`${product}: ${context}`:undefined}>{product}</span>;
 }
 
 export function CapabilityPathway({items,title='Microsoft implementation pathway',note}:{items:PathwayItem[];title?:string;note?:string}){
   if(!items.length)return null;
   return <section className="technology-pathway" aria-label={title}>
     <div className="technology-heading"><span className="eyebrow">{title}</span><span className="technology-context">Illustrative · not connected</span></div>
-    <div className="technology-indicators">{items.slice(0,2).map(({capability})=><TechnologyIndicator key={capability.id} product={capability.product}/>)}{items.length>2&&<span className="technology-more">+{items.length-2} in details</span>}</div>
+    <div className="technology-indicators">{items.map(({capability,role})=><TechnologyIndicator key={capability.id} product={capability.product} context={role?roleLabels[role]:undefined}/>)}</div>
     <details className="technology-details"><summary>Explore pathway details</summary>
       {note&&<p>{note}</p>}
-      {items.map(({capability,note:itemNote,kind})=><div className="technology-detail" key={capability.id}>
+      {items.map(({capability,note:itemNote,kind,role})=><div className="technology-detail" key={capability.id}>
         <strong>{capability.product}</strong><span className="technology-kind">{kind??capability.capability_kind} pathway</span>
+        {role&&<div className="eyebrow">{roleLabels[role]}</div>}
         {itemNote&&<p>{itemNote}</p>}
         <p><b>Contribution:</b> {capability.contribution}</p>
         <p><b>Partner opportunity:</b> {capability.partner_opportunity}</p>
@@ -56,15 +43,7 @@ export function WorkloadTechnologyContext({catalog,workloadId}:{catalog:Capabili
 
 export function EvidenceTechnology({catalog,workloadId,node}:{catalog:CapabilityCatalog|null;workloadId:string;node:Node}){
   if(!catalog)return null;
-  const workload=workloadMapping(catalog,workloadId);
-  if(!workload)return null;
-  const mappings=workload.evidence_mappings.filter(mapping=>{
-    if(!mapping.evidence_types.includes(node.stage))return false;
-    if(node.stage==='Source evidence')return typeof node.detail.kind==='string'&&mapping.source_kinds.includes(node.detail.kind);
-    if(node.stage==='Cost'&&mapping.cost_categories.length)return typeof node.detail.category==='string'&&mapping.cost_categories.includes(node.detail.category);
-    return true;
-  });
-  return <CapabilityPathway items={mapped(catalog,mappings)} key={node.id}/>;
+  return <CapabilityPathway items={evidenceCapabilities(catalog,workloadId,node)} key={node.id}/>;
 }
 
 export function InterventionTechnology({catalog,workloadId,reviewId,proposalId}:{catalog:CapabilityCatalog|null;workloadId:string;reviewId:string;proposalId:string}){

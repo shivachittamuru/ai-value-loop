@@ -47,7 +47,7 @@ def test_catalog_endpoint_and_evidence_references():
 @pytest.mark.parametrize('mutation', [
     'duplicate_capability', 'duplicate_workload', 'unknown_capability',
     'unknown_stage', 'unsupported_stage', 'duplicate_proposal', 'non_microsoft_docs',
-    'source_without_stage', 'cost_without_stage', 'duplicate_source_kind',
+    'source_without_stage', 'cost_without_stage', 'duplicate_source_kind', 'invalid_role', 'missing_role',
 ])
 def test_catalog_rejects_invalid_structure_and_references(mutation):
     data = deepcopy(load_catalog().model_dump())
@@ -67,10 +67,14 @@ def test_catalog_rejects_invalid_structure_and_references(mutation):
     elif mutation == 'non_microsoft_docs':
         data['capabilities'][0]['documentation'] = ['https://example.com/']
     elif mutation == 'source_without_stage':
-        workload['evidence_mappings'][0]['evidence_types'] = ['Execution']
+        workload['evidence_mappings'][1]['evidence_types'] = ['Execution']
     elif mutation == 'cost_without_stage':
         workload['evidence_mappings'][0]['cost_categories'] = ['model']
     elif mutation == 'duplicate_source_kind':
-        workload['evidence_mappings'][0]['source_kinds'] = ['Execution', 'Execution']
+        workload['evidence_mappings'][1]['source_kinds'] = ['Execution', 'Execution']
+    elif mutation == 'invalid_role':
+        workload['evidence_mappings'][0]['role'] = 'actual provenance'
+    elif mutation == 'missing_role':
+        del workload['evidence_mappings'][0]['role']
     with pytest.raises(ValidationError):
         CapabilityCatalog.model_validate(data)
