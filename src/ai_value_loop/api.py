@@ -7,7 +7,7 @@ from pydantic import BaseModel, ConfigDict, Field
 from .repository import load_portfolio, snapshot, resolve_input
 from .economics import calculate, project, Scenario, RANK
 from .decisions import assess
-from .lineage import Spine
+from .lineage import EvidenceChain
 from .integration_catalog import CapabilityCatalog, load_catalog
 
 DATA = Path(__file__).resolve().parents[2] / 'data' / 'synthetic'
@@ -49,10 +49,10 @@ def rows(p, request):
 @app.get('/api/bootstrap')
 def bootstrap():
     p = load_portfolio(DATA)
-    spine = Spine(p)
+    evidence_chain = EvidenceChain(p)
     initial = snapshot(p, False)
     return {'policy':p.policy.model_dump(mode='json'), 'initial_ids':[r.review_id for r in initial], 'latest_ids':[r.review_id for r in snapshot(p,True)],
-        'reviews':rows(p,ScenarioRequest()), 'nodes':[asdict(n) for n in spine.nodes.values()], 'edges':[asdict(e) for e in spine.edges],
+        'reviews':rows(p,ScenarioRequest()), 'nodes':[asdict(n) for n in evidence_chain.nodes.values()], 'edges':[asdict(e) for e in evidence_chain.edges],
         'funding':{'proposed':sum(r.opportunity.proposed_funding for r in initial), 'authorized':sum(r.decision.authorized_funding for r in initial if r.decision and r.decision.status=='Authorized')}}
 
 @app.post('/api/scenario')

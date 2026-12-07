@@ -7,13 +7,13 @@ description: Synthetic AI investment evidence-to-decision reference application.
 
 A local Python reference application with React/FastAPI and Streamlit interfaces for a fictional five-workload Contoso portfolio. It connects execution, accepted work, business outcomes, economic value, decisions, proposed interventions, recorded authorization and reassessment. It is a learning and partner-event demonstration, not an investment optimizer or a production product.
 
-AI Value Loop uses the Evidence Spine methodology for evidence relationships and bidirectional navigation. The application and Python package have been renamed; the evidence contract, synthetic data, calculations and decision rules are unchanged. The GitHub repository and local root directory remain `ai-evidence-spine` for now.
+AI Value Loop uses the Evidence Chain methodology to represent traceable evidence relationships and support bidirectional navigation. The chain is a branching graph, not a strictly linear sequence. The evidence contract, synthetic data, calculations and decision rules are unchanged. The GitHub repository and local root directory are named `ai-value-loop`.
 
 > Every business, operational, financial and decision record is synthetic. No customer data, real experiment, real invoice, actual authorization, or live Microsoft service connection is included. The December follow-up is a fictional subsequent review, not a forecast or an actual result.
 
 ## 1. Get started (Windows PowerShell)
 
-Extract the zip, open PowerShell in the extracted `ai-evidence-spine` directory, and run:
+Extract the zip, open PowerShell in the extracted `ai-value-loop` directory, and run:
 
 ```powershell
 uv sync --python 3.12
@@ -50,7 +50,7 @@ economic calculations.
 ## 2. Explore the demo before reading the code
 
 1. **Portfolio decision:** compare five workloads in the four-quadrant matrix; click/select a bubble and open its evidence, or use the workload picker.
-2. **Evidence spine:** start at the Support decision, follow incoming links to its included financial claims, then to a formula input, outcome or source record. Navigate downstream again using the right-hand links. The stage buttons and record picker are shortcuts; the links represent actual relationships.
+2. **Evidence Chain:** start at the Support decision, follow incoming links to its included financial claims, then to a formula input, outcome or source record. Navigate downstream again using the right-hand links. The stage buttons and record picker are shortcuts; the links represent actual relationships.
 3. **Investment lab:** inspect the proposal and adjust a workload-specific assumption (e.g., Support contribution margin). Return to the portfolio and see the changed projected ratio. Reset all hypotheses in the sidebar.
 4. **Decision & reassessment:** review $1.7M in proposed funding vs the $2M budget and the separate fictional $300K authorization. Inspect the Support action and subsequent review, then select **Show new evidence in portfolio**. The recorded Support position moves from Optimize to Scale candidate. Other workloads explicitly retain their September reviews.
 
@@ -71,7 +71,7 @@ Support follow-up: $70K recurring cost, $138K included economic value, 1.971x, S
 ## 4. How the repository is organized
 
 ```text
-ai-evidence-spine/
+ai-value-loop/
 ├── README.md
 ├── pyproject.toml
 ├── app/main.py                   # Streamlit UI, no core financial rules

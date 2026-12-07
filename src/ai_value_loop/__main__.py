@@ -7,7 +7,7 @@ from pathlib import Path
 from .repository import load_portfolio
 from .economics import calculate
 from .decisions import assess
-from .lineage import Spine
+from .lineage import EvidenceChain
 from .contracts import Portfolio
 
 
@@ -17,7 +17,7 @@ def main():
     ap.add_argument("--data",type=Path,default=Path("data/synthetic"))
     ap.add_argument("--out",type=Path,default=Path("exports"))
     args=ap.parse_args()
-    p=load_portfolio(args.data);g=Spine(p);specs={s.workload_id:s for s in p.specs}
+    p=load_portfolio(args.data);chain=EvidenceChain(p);specs={s.workload_id:s for s in p.specs}
     rows=[];benefits=[]
     for r in p.reviews:
         e=calculate(r);a=assess(specs[r.workload_id],r,p.policy)
@@ -25,7 +25,7 @@ def main():
         for b,x in zip(r.benefits,e.benefits):
             benefits.append(dict(ReviewId=r.review_id,BenefitId=b.id,Claim=b.label,Nature=b.nature.value,Attribution=b.attribution.value,Rating=x.decision_rating.value,Gross=x.gross,Adjusted=x.adjusted,Included=b.included,InclusionRationale=b.inclusion_rationale,Formula=x.formula,Inputs=json.dumps(x.inputs),Synthetic=True))
     if args.command=="validate":
-        print(f"PASS: {len(p.specs)} workloads, {len(p.reviews)} reviews, {len(g.nodes)} evidence/claim nodes, {len(g.edges)} typed links.")
+        print(f"PASS: {len(p.specs)} workloads, {len(p.reviews)} reviews, {len(chain.nodes)} evidence/claim nodes, {len(chain.edges)} typed Evidence Chain links.")
         for row in rows: print(f"{row['ReviewId']:20} ${row['RecurringCost']:9,.0f} cost  ${row['EstimatedBenefit']:9,.0f} value  {row['ValueToCost']:.3f}x  {row['EvidenceRating']:7}  {row['Quadrant']:11} / {row['RecommendedAction']}")
     else:
         args.out.mkdir(parents=True,exist_ok=True)
@@ -33,8 +33,8 @@ def main():
             with (args.out/name).open("w",newline="",encoding="utf-8-sig") as f:
                 w=csv.DictWriter(f,fieldnames=list(data[0]));w.writeheader();w.writerows(data)
         write_csv("reviews.csv",rows);write_csv("benefits.csv",benefits)
-        write_csv("nodes.csv",[dict(NodeId=n.id,ReviewId=n.review_id,Stage=n.stage,Label=n.label,Detail=json.dumps(n.detail,ensure_ascii=False)) for n in g.nodes.values()])
-        write_csv("links.csv",[dict(SourceId=x.source,TargetId=x.target,Relation=x.relation) for x in g.edges])
+        write_csv("nodes.csv",[dict(NodeId=n.id,ReviewId=n.review_id,Stage=n.stage,Label=n.label,Detail=json.dumps(n.detail,ensure_ascii=False)) for n in chain.nodes.values()])
+        write_csv("links.csv",[dict(SourceId=x.source,TargetId=x.target,Relation=x.relation) for x in chain.edges])
         (args.out/"portfolio-schema.json").write_text(json.dumps(Portfolio.model_json_schema(),indent=2),encoding="utf-8")
         print(f"Wrote five exports to {args.out}")
 

@@ -17,7 +17,7 @@ Executed locally on Windows for the AI Value Loop rebrand:
 - FastAPI startup via `uv run uvicorn ai_value_loop.api:app --host 127.0.0.1 --port 8000`: PASS; OpenAPI title and bootstrap endpoint verified
 - React startup via `npm run dev`: PASS; HTTP readiness and browser rendering verified
 
-Browser checks confirmed the `Contoso | AI Value Loop` title and visible AI Value Loop brand, portfolio, Evidence spine workspace, Investment lab and reassessment. Changing Support contribution margin from 60% to 80% returned a 1.65x projected ratio while retaining the 1.425x recorded ratio and $300K authorization. Reset restored the initial position. Showing the subsequent review displayed the 1.97x Support position and mixed-period disclosure. Temporary verification servers were stopped afterward.
+Browser checks confirmed the `Contoso | AI Value Loop` title and visible AI Value Loop brand, portfolio, evidence navigation workspace, Investment lab and reassessment. Changing Support contribution margin from 60% to 80% returned a 1.65x projected ratio while retaining the 1.425x recorded ratio and $300K authorization. Reset restored the initial position. Showing the subsequent review displayed the 1.97x Support position and mixed-period disclosure. Temporary verification servers were stopped afterward.
 
 ## Preservation and reference audit
 
@@ -25,7 +25,7 @@ The contract, economics, decisions, lineage, repository, simulation and visuals 
 
 Before/after fingerprints matched for the bootstrap response, Support margin scenario response, invalid-scenario response and OpenAPI document (excluding the intended application title change). Python and npm dependency locks changed only their project names; dependency versions were preserved.
 
-No stale Python package imports, module launch commands or application branding remain. Evidence Spine references intentionally describe the methodology, evidence navigation or source material. The `ai-evidence-spine` repository/root-directory references remain intentional until a separate rename is approved.
+No stale Python package imports, module launch commands or application branding remain. Evidence Chain is the current methodology and navigation terminology. The external source filename `EvidenceSpine_Value2Action.pdf` is retained only to identify the referenced historical material accurately.
 
 ## Warnings and limitations
 

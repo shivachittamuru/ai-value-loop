@@ -19,7 +19,7 @@ class Edge:
     target: str
     relation: str
 
-class Spine:
+class EvidenceChain:
     def __init__(self, portfolio: Portfolio):
         self.nodes: dict[str, Node] = {}
         self.edges: list[Edge] = []

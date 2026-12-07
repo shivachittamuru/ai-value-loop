@@ -7,7 +7,7 @@ from ai_value_loop.repository import load_portfolio, snapshot, resolve_input
 from ai_value_loop.contracts import EvidenceRecord, Benefit, Outcome, Work, Execution, CostItem, Rating
 from ai_value_loop.economics import calculate, project, Scenario, RANK, evaluate_benefit
 from ai_value_loop.decisions import assess
-from ai_value_loop.lineage import Spine
+from ai_value_loop.lineage import EvidenceChain
 from ai_value_loop.simulation import SalesHypothesis
 from ai_value_loop.visuals import quadrant_chart
 
@@ -17,7 +17,7 @@ st.set_page_config(page_title="AI Value Loop", page_icon="🧭", layout="wide")
 # Read source on each rerun: edits to valid JSON become evidence on refresh, not a hidden UI writeback.
 try:
     portfolio = load_portfolio(DATA)
-    spine = Spine(portfolio)
+    evidence_chain = EvidenceChain(portfolio)
 except Exception as exc:
     st.error("The evidence contract did not validate. Correct the source records before assessing investments.")
     st.exception(exc)
@@ -25,12 +25,15 @@ except Exception as exc:
 specs = {s.workload_id:s for s in portfolio.specs}
 reviews = {r.review_id:r for r in portfolio.reviews}
 short_names = dict(support="Support",coding="Developer",sales="Sales",operations="Operations",knowledge="Knowledge")
-VIEWS = ["Portfolio decision", "Evidence spine", "Investment lab", "Decision & reassessment"]
+VIEWS = ["Portfolio decision", "Evidence Chain", "Investment lab", "Decision & reassessment"]
 for key, value in {"view":VIEWS[0],"review_id":"support:2026-09","node_id":"support:2026-09:assessment","followup":False,"cost_pct":100,"benefit_pct":100,"overrides":{},"revision":0}.items():
     if key not in st.session_state: st.session_state[key]=value
+# Keep active Streamlit sessions on the renamed view after a code reload.
+if st.session_state.view=="Evidence Spine":
+    st.session_state.view="Evidence Chain"
 if st.session_state.review_id not in reviews:
     st.session_state.review_id=next(iter(reviews))
-if st.session_state.node_id not in spine.nodes:
+if st.session_state.node_id not in evidence_chain.nodes:
     st.session_state.node_id=st.session_state.review_id+":assessment"
 
 
@@ -68,7 +71,7 @@ def goto(view, review_id=None, node_id=None):
         st.session_state.node_id=node_id or review_id+":assessment"
     elif node_id:
         st.session_state.node_id=node_id
-        st.session_state.review_id=spine.nodes[node_id].review_id
+        st.session_state.review_id=evidence_chain.nodes[node_id].review_id
     st.rerun()
 
 def reset_scenario():
@@ -146,10 +149,10 @@ if st.session_state.view=="Portfolio decision":
             row=next((r for r in rows if r["workload_id"]==wid),None)
             if row:
                 st.write(f"Selected bubble: **{row['name']}**")
-                if st.button("Open selected bubble",type="primary",use_container_width=True): goto("Evidence spine",row["review_id"])
+                if st.button("Open selected bubble",type="primary",use_container_width=True): goto("Evidence Chain",row["review_id"])
         ids=[r["review_id"] for r in rows]
         selected=st.selectbox("Or choose from portfolio",ids,format_func=lambda i:specs[reviews[i].workload_id].name,key="portfolio-picker")
-        if st.button("Explore evidence",use_container_width=True): goto("Evidence spine",selected)
+        if st.button("Explore evidence",use_container_width=True): goto("Evidence Chain",selected)
         if st.button("Explore proposed investment",use_container_width=True): goto("Investment lab",selected)
     st.subheader("Decision summary")
     df=pd.DataFrame([{ "Workload":r["name"],"Review":r["period"],"Current cost":money(r["baseline_cost"]),"Current ratio":ratio(r["baseline_ratio"]),"Displayed ratio":ratio(r["ratio"]),"Evidence":r["rating"],"Quadrant":r["quadrant"],"Action":r["recommendation"]} for r in rows])
@@ -158,10 +161,10 @@ if st.session_state.view=="Portfolio decision":
     with st.expander("Evidence source and model boundary"):
         st.write("Native Microsoft tools can supply execution, evaluation and cost records. The business supplies acceptance, causal and financial evidence. All source records in this app are fictional, explicitly marked synthetic; no Agent 365, Foundry or FinOps live integration is claimed.")
 
-elif st.session_state.view=="Evidence spine":
+elif st.session_state.view=="Evidence Chain":
     r,s=selection()
     st.title(s.name)
-    st.caption(f"Evidence spine · {r.period} · {s.portfolio} · {s.work_unit}")
+    st.caption(f"Evidence Chain · {r.period} · {s.portfolio} · {s.work_unit}")
     current_metrics(r)
     with st.expander("Workload contract and ownership"):
         st.write(s.purpose); st.write(f"**Accepted work:** {s.acceptance_definition}"); st.write(f"**Quality floor:** {s.quality_floor}"); st.write(f"**System boundary:** {s.system_boundary}"); st.write(display_text(s.decision_context)); st.json(s.owners.model_dump())
@@ -173,19 +176,19 @@ elif st.session_state.view=="Evidence spine":
         st.dataframe(pd.DataFrame([{"Cost component":c.label,"Cadence":c.cadence,"USD":money(c.amount),"Allocation":c.allocation} for c in r.costs]),hide_index=True,use_container_width=True)
         st.dataframe(pd.DataFrame([{"Business outcome":o.label,"Baseline":fmt_input(o.baseline,o.unit),"Current":fmt_input(o.current,o.unit),"Unit":o.unit,"Attribution":o.attribution.value} for o in r.outcomes]),hide_index=True,use_container_width=True)
     # Direct links in both directions, plus stage shortcuts. The same review context is retained.
-    relevant=[n for n in spine.nodes.values() if n.review_id==r.review_id]
+    relevant=[n for n in evidence_chain.nodes.values() if n.review_id==r.review_id]
     stages=["Workload","Execution","Accepted work","Cost","Outcome","Value","Decision","Proposal","Authorized decision","Action","Reassessment"]
-    st.subheader("Navigate the spine")
+    st.subheader("Navigate the Evidence Chain")
     for start in range(0,len(stages),5):
         cols=st.columns(min(5,len(stages)-start))
         for col,stage in zip(cols,stages[start:start+5]):
             options=[n for n in relevant if n.stage==stage]
-            if col.button(stage,disabled=not options,key=f"stage-{stage}",use_container_width=True): goto("Evidence spine",r.review_id,options[0].id)
-    node=spine.nodes[st.session_state.node_id]
-    if node.review_id!=r.review_id: node=spine.nodes[r.review_id+":assessment"]
+            if col.button(stage,disabled=not options,key=f"stage-{stage}",use_container_width=True): goto("Evidence Chain",r.review_id,options[0].id)
+    node=evidence_chain.nodes[st.session_state.node_id]
+    if node.review_id!=r.review_id: node=evidence_chain.nodes[r.review_id+":assessment"]
     options=[n.id for n in relevant]
-    chosen=st.selectbox("Jump to any evidence or claim record",options,index=options.index(node.id),format_func=lambda i:f"{spine.nodes[i].stage} · {spine.nodes[i].label}",key=f"node-picker-{node.id}")
-    if st.button("Open record",key="open-record"): goto("Evidence spine",node_id=chosen)
+    chosen=st.selectbox("Jump to any evidence or claim record",options,index=options.index(node.id),format_func=lambda i:f"{evidence_chain.nodes[i].stage} · {evidence_chain.nodes[i].label}",key=f"node-picker-{node.id}")
+    if st.button("Open record",key="open-record"): goto("Evidence Chain",node_id=chosen)
     st.divider()
     st.caption(f"{node.stage.upper()}  ·  {node.review_id}")
     st.subheader(node.label)
@@ -196,7 +199,7 @@ elif st.session_state.view=="Evidence spine":
         c1,c2,c3=st.columns(3); c1.metric("Gross claim",money(result.gross)); c2.metric("Adjusted value",money(result.adjusted)); c3.metric("Decision evidence",result.decision_rating.value)
         st.write(f"**Claim:** {obj.nature.value} · **Attribution:** {obj.attribution.value} · **Included:** {'Yes' if obj.included else 'No'}")
         st.write(f"**Value calculation:** {result.formula}"); st.write(f"**Inclusion rationale:** {display_text(obj.inclusion_rationale)}"); st.write(f"**Limitation:** {obj.limitations}")
-        st.dataframe(pd.DataFrame([{"Input":ref.label,"Recorded":fmt_input(result.inputs[k],ref.unit),"Hypothesis":fmt_input(projection.inputs[k],ref.unit),"Source":spine.nodes[ref.source_id].label,"Field":ref.field} for k,ref in obj.inputs.items()]),hide_index=True,use_container_width=True)
+        st.dataframe(pd.DataFrame([{"Input":ref.label,"Recorded":fmt_input(result.inputs[k],ref.unit),"Hypothesis":fmt_input(projection.inputs[k],ref.unit),"Source":evidence_chain.nodes[ref.source_id].label,"Field":ref.field} for k,ref in obj.inputs.items()]),hide_index=True,use_container_width=True)
         st.write("**Why this rating?** " + " ".join(display_text(reason) for reason in result.rating_reasons))
         if scenario_for(r).overrides.get(obj.id): st.caption(f"Projected adjusted value with input overrides (before global multiplier): {money(projection.adjusted)}. Not new evidence.")
         if st.button("Adjust economic inputs in investment lab"): goto("Investment lab",r.review_id)
@@ -222,14 +225,14 @@ elif st.session_state.view=="Evidence spine":
     with st.expander("Inspect complete record (JSON)"): st.json(node.detail)
     st.divider()
     l,rr=st.columns(2)
-    for col,title,edges,reverse in [(l,"← Supporting evidence / upstream",spine.upstream(node.id),True),(rr,"Downstream implications →",spine.downstream(node.id),False)]:
+    for col,title,edges,reverse in [(l,"← Supporting evidence / upstream",evidence_chain.upstream(node.id),True),(rr,"Downstream implications →",evidence_chain.downstream(node.id),False)]:
         with col:
             st.markdown(f"**{title}**")
             if not edges: st.caption("No direct links in this direction.")
             for i,edge in enumerate(edges):
-                linked=spine.nodes[edge.source if reverse else edge.target]
+                linked=evidence_chain.nodes[edge.source if reverse else edge.target]
                 st.caption(f"{display_text(edge.relation)} · {linked.stage} · {linked.review_id}")
-                if st.button(linked.label,key=f"edge-{node.id}-{reverse}-{i}",use_container_width=True): goto("Evidence spine",node_id=linked.id)
+                if st.button(linked.label,key=f"edge-{node.id}-{reverse}-{i}",use_container_width=True): goto("Evidence Chain",node_id=linked.id)
     st.divider()
     st.subheader("Value composition")
     e=calculate(r)
@@ -248,7 +251,7 @@ elif st.session_state.view=="Investment lab":
     with l: st.write(f"**Owner:** {o.owner_role}");st.write(f"**Success criteria:** {o.success_criteria}");st.write(f"**Decision gate:** {o.decision_gate}")
     with rr: st.write(f"**Reassessment trigger:** {o.reassessment_trigger}");st.write(f"**Dependency:** {display_text(o.dependency_note)}")
     for claim in o.target_claim_ids:
-        if st.button("Inspect: "+spine.nodes[claim].label,key="proposal-target-"+claim): goto("Evidence spine",node_id=claim)
+        if st.button("Inspect: "+evidence_chain.nodes[claim].label,key="proposal-target-"+claim): goto("Evidence Chain",node_id=claim)
     st.divider();st.subheader("Adjust workload-specific assumptions")
     st.write("Change the inputs behind the same included value formulas used by the portfolio. These values are session-only hypotheses; even overriding a measured input does not change the recorded claim, rating or approval.")
     if st.button("Clear this workload's hypotheses"):
@@ -303,11 +306,11 @@ else:
             st.markdown(f"### {r.period} — {a.quadrant}")
             st.metric("Recurring value / cost",ratio(e.benefit_to_cost)); st.write(f"Cost **{money(e.recurring_cost)}** · Recorded value **{money(e.estimated_benefit)}** · Acceptance **{percent(e.acceptance_rate)}** · Cost / accepted case **${e.cost_per_accepted:.2f}**")
             st.write(f"Evidence: **{e.evidence_rating.value}** · Recommendation: **{a.recommended_action}**")
-            if st.button("Inspect review evidence",key=f"review-evidence-{r.review_id}"): goto("Evidence spine",r.review_id)
+            if st.button("Inspect review evidence",key=f"review-evidence-{r.review_id}"): goto("Evidence Chain",r.review_id)
     st.write(f"**Original authorization:** {money(old.decision.authorized_funding)} for optimization only. **Fictional implementation expense:** {money(new.reassessment.actual_one_time_cost)}. **Review:** {new.reassessment.criteria_result}")
     st.write(new.reassessment.result)
     st.caption("The December monthly ratio excludes one-time expense and is not project ROI or proof of future marginal returns. The previous action and subsequent evidence remain independently recorded. Other workloads have no December review.")
-    if st.button("Inspect reassessment and prior action lineage"): goto("Evidence spine",node_id=new.reassessment.id)
+    if st.button("Inspect reassessment and prior action lineage"): goto("Evidence Chain",node_id=new.reassessment.id)
     if st.button("Show new evidence in portfolio",type="primary"):
         st.session_state.followup=True;goto("Portfolio decision",new.review_id)
     if st.button("Return to original portfolio"):

@@ -7,7 +7,7 @@ from ai_value_loop.contracts import Rating, Portfolio, Work, ClaimNature, GateRe
 from ai_value_loop.repository import load_portfolio, snapshot, validate_portfolio, resolve_input
 from ai_value_loop.economics import calculate, evaluate_benefit, Scenario, project, RANK
 from ai_value_loop.decisions import assess
-from ai_value_loop.lineage import Spine
+from ai_value_loop.lineage import EvidenceChain
 from ai_value_loop.simulation import SalesHypothesis
 from ai_value_loop.visuals import quadrant_chart
 
@@ -159,14 +159,14 @@ def test_reassessment_spending_and_lineage(p):
 
 
 def test_lineage_forward_reverse(p):
-    g=Spine(p);r=get(p,"support");new=get(p,"support","2026-12")
+    chain=EvidenceChain(p);r=get(p,"support");new=get(p,"support","2026-12")
     target=r.review_id+":assessment";execution=r.executions[0].id;source=r.executions[0].evidence_ids[0]
-    assert execution in g.ancestors(target) and source in g.ancestors(target)
-    assert target in g.descendants(source)
-    assert new.review_id+":assessment" in g.descendants(r.action.id)
-    assert r.decision.id in g.ancestors(new.reassessment.id)
-    assert new.costs[0].id in g.ancestors(new.reassessment.id)
-    for n in g.nodes:assert n not in g.descendants(n) # acyclic graph
+    assert execution in chain.ancestors(target) and source in chain.ancestors(target)
+    assert target in chain.descendants(source)
+    assert new.review_id+":assessment" in chain.descendants(r.action.id)
+    assert r.decision.id in chain.ancestors(new.reassessment.id)
+    assert new.costs[0].id in chain.ancestors(new.reassessment.id)
+    for n in chain.nodes:assert n not in chain.descendants(n) # acyclic graph
 
 
 def test_chart_coordinates_use_domain(p):

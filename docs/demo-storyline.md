@@ -68,7 +68,7 @@ Click **Show new evidence in portfolio**. Support now has a new review; the othe
 
 Open Sales Investment lab. The annual hypothesis assumes 5,000 eligible opportunities, +2 percentage points conversion, $20K annual contract value, 50% first-year recognition, 60% contribution margin, $500K project investment and $100K annual operating cost. That produces $2M potential ARR, $600K projected first-year contribution and break-even first-year net value. At +3pp, projected net value is $300K. This is separate from the monthly claims; no automatic relationship between investment and conversion uplift is assumed. A controlled pilot would need to establish achievable improvement.
 
-**Close:** "The decision isn't the dashboard. The evidence spine allows a business leader to explain, challenge, act on and revisit the decision. The platform supplies relevant signals; the business defines and owns the investment decision."
+**Close:** "The decision isn't the dashboard. The Evidence Chain allows a business leader to explain, challenge, act on and revisit the decision. The platform supplies relevant signals; the business defines and owns the investment decision."
 
 ## Learning experiments after the demo
 

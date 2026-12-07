@@ -1,5 +1,5 @@
 ---
-title: From the Power BI Discovery Prototype to the Evidence Spine
+title: From the Power BI Discovery Prototype to the Evidence Chain
 description: Migration context for the synthetic portfolio and economic claims.
 ---
 
