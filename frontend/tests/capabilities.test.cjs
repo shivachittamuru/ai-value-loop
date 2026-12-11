@@ -9,10 +9,12 @@ const root=pathResolve(__dirname,'..');
 const output=mkdtempSync(join(tmpdir(),'ai-value-loop-capabilities-'));
 after(()=>rmSync(output,{recursive:true,force:true}));
 execFileSync(process.execPath,[join(root,'node_modules','typescript','bin','tsc'),
-  join(root,'src','capabilities.ts'),join(root,'src','api.ts'),'--outDir',output,
+  join(root,'src','capabilities.ts'),join(root,'src','api.ts'),join(root,'src','architectureTopology.ts'),join(root,'src','technicalLayout.ts'),'--outDir',output,
   '--module','commonjs','--target','ES2022','--strict','--skipLibCheck']);
 const {evidenceCapabilities,mapped,applicableIds}=require(join(output,'capabilities.js'));
 const {optionalCapabilityCatalog}=require(join(output,'api.js'));
+const {technicalNodes,technicalEdges,technicalApplicability}=require(join(output,'architectureTopology.js'));
+const {technicalLayout,technicalRoutes}=require(join(output,'technicalLayout.js'));
 const raw=JSON.parse(readFileSync(join(root,'..','data','integrations','microsoft-capabilities.json'),'utf8'));
 const catalog={...raw,workloads:raw.workloads.map(workload=>({...workload,evidence_mappings:workload.evidence_mappings.map(mapping=>({source_kinds:[],cost_categories:[],...mapping}))}))};
 const at=(workload,stage,detail={})=>evidenceCapabilities(catalog,workload,{stage,detail});
@@ -76,6 +78,42 @@ test('architecture shares the workload capability set and ignores missing catalo
     }
   }
   assert.equal(applicableIds(null,'support').size,0);
+});
+
+test('technical topology references real nodes and catalog capabilities',()=>{
+  const nodeIds=new Set(technicalNodes.map(node=>node.id));
+  assert.equal(nodeIds.size,technicalNodes.length);
+  assert.equal(new Set(technicalEdges.map(edge=>edge.id)).size,technicalEdges.length);
+  for(const node of technicalNodes)if(node.capability)assert.ok(catalog.capabilities.some(item=>item.id===node.capability),node.id);
+  for(const edge of technicalEdges){
+    assert.ok(nodeIds.has(edge.source)&&nodeIds.has(edge.target),edge.id);
+    if(edge.kind!=='custom')assert.match(edge.url,/^https:\/\/learn\.microsoft\.com\//);
+  }
+});
+
+test('technical pathways derive product applicability from each workload catalog mapping',()=>{
+  for(const workload of catalog.workloads){
+    const applicable=technicalApplicability(catalog,workload.workload_id);
+    const ids=applicableIds(catalog,workload.workload_id);
+    for(const node of technicalNodes.filter(node=>node.capability))assert.equal(applicable.has(node.id),ids.has(node.capability),`${workload.workload_id}: ${node.id}`);
+  }
+  assert.equal(technicalApplicability(null,'support').size,0);
+  assert.equal(technicalApplicability(catalog,'').size,0);
+});
+
+test('technical layout retains catalog selections and connects evidence through action and feedback',()=>{
+  const nodes=new Set(technicalNodes.map(node=>node.id));
+  const placed=new Set(technicalLayout.map(node=>node.id));
+  const edges=new Map(technicalEdges.map(edge=>[edge.id,edge]));
+  assert.equal(placed.size,technicalLayout.length);
+  assert.equal(new Set(technicalRoutes.map(route=>route.id)).size,technicalRoutes.length);
+  for(const node of technicalLayout)assert.ok(nodes.has(node.id),node.id);
+  for(const route of technicalRoutes){
+    const edge=edges.get(route.id);
+    assert.ok(edge&&placed.has(edge.source)&&placed.has(edge.target),route.id);
+  }
+  for(const id of ['insights-storage','evaluation-storage','finops-storage','enterprise-storage','storage-contract','contract-engine','engine-react','automate-action','action-enterprise'])
+    assert.ok(technicalRoutes.some(route=>route.id===id),id);
 });
 
 test('optional API failure logs and returns no context; successful loading is retained',async()=>{

@@ -3,6 +3,8 @@ import type {Capability,CapabilityCatalog,Review} from './types';
 import {Button} from './components';
 import {TechnologyIndicator} from './Technology';
 import {applicableIds,workloadMapping} from './capabilities';
+import {ProductDetail} from './ProductDetail';
+import {TechnicalArchitecture} from './TechnicalArchitecture';
 
 type SectionId = 'build'|'governance'|'execution'|'cost'|'quality'|'business'|'integration'|'value'|'feedback';
 type ArchitectureSection = {id:SectionId;title:string;categories:string[];contribution:string;opportunity:string;limitation:string};
@@ -26,6 +28,7 @@ function sectionCapabilities(catalog:CapabilityCatalog|null, section:Architectur
 export function Architecture({catalog,reviews,scope,onScope,onEvidence}:{catalog:CapabilityCatalog|null;reviews:Review[];scope:string;onScope:(id:string)=>void;onEvidence:()=>void}){
   const [selected,setSelected]=useState<SectionId>('integration');
   const [productId,setProductId]=useState<string|null>(null);
+  const [view,setView]=useState<'flow'|'technical'>('flow');
   const section=sections.find(item=>item.id===selected)!;
   const mapping=workloadMapping(catalog,scope);
   const applicable=applicableIds(catalog,scope);
@@ -54,6 +57,11 @@ export function Architecture({catalog,reviews,scope,onScope,onEvidence}:{catalog
       <div className="actions"><select aria-label="Architecture workload" value={scope} onChange={event=>{onScope(event.target.value);setProductId(null)}}><option value="">Entire ecosystem</option>{workloads.map(workload=><option value={workload.workload_id} key={workload.workload_id}>{workload.name}</option>)}</select>{scope&&<Button onClick={onEvidence}>Explore workload evidence →</Button>}</div>
     </div>
     {!catalog&&<div className="small muted" role="status">Capability catalog unavailable or loading. The blueprint remains available; product pathways are hidden.</div>}
+    <div className="architecture-tabs" role="group" aria-label="Architecture view">
+      <button type="button" aria-pressed={view==='flow'} onClick={()=>setView('flow')}>Evidence Flow</button>
+      <button type="button" aria-pressed={view==='technical'} onClick={()=>setView('technical')}>Technical Architecture</button>
+    </div>
+    {view==='technical'?<TechnicalArchitecture catalog={catalog} scope={scope}/>:<>
     <div className="architecture-workspace">
       <section className="panel architecture-diagram" aria-label="Interactive reference architecture">
         <div className="architecture-governance">{tile('governance')}<span className="small muted">Cross-cutting coverage, not a telemetry hop</span></div>
@@ -82,15 +90,6 @@ export function Architecture({catalog,reviews,scope,onScope,onEvidence}:{catalog
         <div className="architecture-legend">Native capability · Configurable pathway · Custom partner implementation</div>
       </aside>
     </div>
-  </div>;
-}
-
-function ProductDetail({product}:{product:Capability}){
-  return <div className="architecture-product-detail" key={product.id}><h3>{product.product}</h3>
-    <p className="small">{product.contribution}</p>
-    <div className="detail"><div className="eyebrow">Relevant evidence</div>{product.evidence_types.join(' · ')}</div>
-    <div className="detail"><div className="eyebrow">Partner opportunity</div>{product.partner_opportunity}</div>
-    <div className="detail"><div className="eyebrow">Prerequisites and limitations</div>{product.limitations}</div>
-    <details><summary>Official documentation</summary><div className="technology-links">{product.documentation.map((url,index)=><a key={url} href={url} target="_blank" rel="noopener noreferrer">Microsoft Learn{product.documentation.length>1?` ${index+1}`:''} ↗</a>)}</div></details>
+    </>}
   </div>;
 }

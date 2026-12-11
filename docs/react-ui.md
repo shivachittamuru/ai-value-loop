@@ -121,6 +121,32 @@ blueprint remains visible with an explicit status and no product pathways.
 Tiles retain compact previews; the side panel exposes all relevant products.
 Workload mapping notes are collapsed by default to keep the diagram prominent.
 
+The Reference Architecture also includes a Technical Architecture view. Four
+boundaries group evidence sources, the optional Fabric data platform, the custom
+value engine, and experience and action. Governance spans the diagram, and a
+feedback path returns updated evidence to source systems. The separate declarative
+topology distinguishes documented, configurable and partner-built connections.
+Select a product or connection to open its collapsible details panel; its
+connection list provides access to paths not shown on the simplified diagram.
+Use the zoom and fit controls, drag the diagram background, or focus it and use
+arrow keys to pan. Workload highlighting comes
+from the same capability catalog; it does not assert an integration is deployed.
+Fabric is optional, cloud exports can include FOCUS-compatible cost data, and
+non-cloud costs and authoritative business records require separate integration.
+The custom AI Value Loop contract, Python engine, FastAPI and React experience are
+not Microsoft products.
+
+The local, unmodified SVG assets come from Microsoft's
+[Azure architecture icons](https://learn.microsoft.com/en-us/azure/architecture/icons/)
+and [Power Platform icons](https://learn.microsoft.com/en-us/power-platform/guidance/icons).
+The Azure pack supplies Foundry, Application Insights, Azure Monitor and Cost
+Management; the Power Platform pack supplies Copilot Studio, Agent 365, Dataverse
+and Power Automate. Microsoft permits copying, distributing and displaying these
+icons in architecture diagrams, training and documentation. Do not crop, rotate,
+distort or use them as a logo for a custom product. Other components use neutral
+generic symbols. The icons are served locally and do not require external image
+requests.
+
 ## UI design constraints
 
 - Data/visuals first. One compact synthetic-data indicator; keep necessary scenario and cost-basis distinctions near the relevant data.
