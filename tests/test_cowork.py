@@ -245,6 +245,66 @@ def test_cowork_api_scope_and_scenario():
     assert client.get("/api/bootstrap?portfolio=combined").status_code == 422
 
 
+@pytest.mark.parametrize(
+    "accepted,effort,expected_spend_per_accepted,net,capacity,redeployed",
+    [(90, 50, 700 / 90, 130, 9_750, 4_875), (0, 5, None, -5, -375, 0)],
+)
+def test_workflow_projection_keeps_recorded_decision_and_evidence(
+    accepted, effort, expected_spend_per_accepted, net, capacity, redeployed,
+):
+    baseline = client.get("/api/bootstrap?portfolio=cowork").json()["reviews"]
+    response = client.post("/api/scenario?portfolio=cowork", json={"cowork_assumptions": {BRIEFING: {
+        "credits_per_attempt": 450, "accepted_deliverables": accepted,
+        "human_effort_hours": effort, "productive_redeployment": .5,
+    }}})
+    assert response.status_code == 200
+    projected = response.json()["reviews"]
+    for row, original in zip(projected, baseline, strict=True):
+        projection = row.pop("cowork_projection")
+        original.pop("cowork_projection")
+        assert row == original
+        if row["review_id"] == BRIEFING:
+            assert projection == {
+                "projected_credits": 45_000, "credit_cost": 450, "incremental_spend": 700,
+                "spend_per_accepted": expected_spend_per_accepted, "net_hours_returned": net,
+                "potential_capacity_value": capacity, "modeled_redeployed_value": redeployed,
+            }
+            assert row["economics"]["realized_financial_value"] is None
+            assert row["assessment"]["recommended_action"] == "Prove"
+        else:
+            assert projection is None
+
+
+@pytest.mark.parametrize("portfolio,review_id,changes", [
+    ("enterprise-agents", "support:2026-09", {}),
+    ("cowork", "support:2026-09", {}),
+    ("cowork", BRIEFING, {"accepted_deliverables": 101}),
+    ("cowork", BRIEFING, {"productive_redeployment": 1.01}),
+])
+def test_reject_invalid_workflow_assumptions(portfolio, review_id, changes):
+    assumptions = {
+        "credits_per_attempt": 450, "accepted_deliverables": 90,
+        "human_effort_hours": 50, "productive_redeployment": .5, **changes,
+    }
+    response = client.post(f"/api/scenario?portfolio={portfolio}", json={"cowork_assumptions": {review_id: assumptions}})
+    assert response.status_code == 422
+
+
+def test_cowork_capability_catalog_is_scoped(portfolio):
+    response = client.get("/api/microsoft-capabilities?portfolio=cowork")
+    assert response.status_code == 200
+    catalog = response.json()
+    assert {m["workload_id"] for m in catalog["workloads"]} == {s.workload_id for s in portfolio.specs}
+    assert {i["proposal_id"] for m in catalog["workloads"] for i in m["interventions"]} == {
+        r.opportunity.id for r in portfolio.reviews
+    }
+    for mapping in catalog["workloads"]:
+        graph = next(m for m in mapping["evidence_mappings"] if m["capability_id"] == "graph-cost-management")
+        assert graph["evidence_types"] == ["Consumption"]
+    default = client.get("/api/microsoft-capabilities").json()
+    assert "copilot-cowork" not in {cap["id"] for cap in default["capabilities"]}
+
+
 def test_json_schema_parity():
     for name, model in (("portfolio", Portfolio), ("review", Review), ("workload-spec", WorkloadSpec)):
         stored = json.loads((ROOT / "schemas" / f"{name}.schema.json").read_text(encoding="utf-8"))

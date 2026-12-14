@@ -1,14 +1,24 @@
 export type Rating = 'Unknown'|'Weak'|'Partial'|'Strong';
 export type Assessment = {quadrant:string;recommended_action:string;reasons:string[];expansion_eligible:boolean;hypothetical:boolean};
-export type Economics = {recurring_cost:number;estimated_benefit:number;evidence_backed_benefit:number|null;benefit_to_cost:number|null;accepted:number;attempted:number;acceptance_rate:number|null;cost_per_accepted:number|null;one_time_cost:number;evidence_rating:Rating;provider_cost:number;ai_execution_cost:number;benefits:{benefit_id:string;gross:number;adjusted:number;included:boolean;decision_rating:Rating;evidence_backed:boolean}[]};
+export type Economics = {recurring_cost:number;estimated_benefit:number|null;evidence_backed_benefit:number|null;benefit_to_cost:number|null;accepted:number;attempted:number;acceptance_rate:number|null;cost_per_accepted:number|null;one_time_cost:number;evidence_rating:Rating;provider_cost:number|null;ai_execution_cost:number|null;benefits:{benefit_id:string;gross:number;adjusted:number;included:boolean;decision_rating:Rating;evidence_backed:boolean}[]};
 export type Input = {key:string;label:string;unit:string;source_id:string;value:number};
 export type InputGroup = {benefit_id:string;label:string;formula:string;fields:Input[]};
 export type Proposal = {id:string;title:string;purpose:string;proposed_funding:number;owner_role:string;validation_days:number;success_criteria:string;decision_gate:string;expected_outcome:string;reassessment_trigger:string;dependency_note:string;target_claim_ids:string[]};
-export type Review = {review_id:string;workload_id:string;name:string;period:string;economics:Economics;assessment:Assessment;projection:{cost:number;benefit:number;ratio:number|null;active:boolean};projected_assessment:Assessment;rating_position:number;opportunity:Proposal;decision:{id:string;status:string;authorized_funding:number;authority:string;action:string}|null;reassessment:{id:string;previous_review_id:string;action_id:string;actual_one_time_cost:number;criteria_result:string;result:string}|null;inputs:InputGroup[]};
+export type Review = {review_id:string;workload_id:string;name:string;period:string;economics:Economics;assessment:Assessment;projection:{cost:number;benefit:number|null;ratio:number|null;active:boolean};projected_assessment:Assessment;rating_position:number;opportunity:Proposal;decision:{id:string;status:string;authorized_funding:number;authority:string;action:string}|null;reassessment:{id:string;previous_review_id:string;action_id:string;actual_one_time_cost:number;criteria_result:string;result:string}|null;inputs:InputGroup[];profile?:'cowork'};
+export type Coverage = {population:string;covered:number;eligible:number;gap_reason:string|null};
+export type CoworkReview = Review & {
+  profile:'cowork'; cohort_id:string; cost_boundary_description:string;
+  coverage:Record<'acceptance'|'consumption'|'effort'|'financial',Coverage>;
+  economics:Economics & {allocated_credits:number;unallocated_credits:number;billed_credit_expenditure:number;effective_credit_rate:number|null;credits_per_accepted_deliverable:number|null;incremental_spend_per_accepted_deliverable:number|null;net_hours_returned:number|null;potential_capacity_value:number|null;realized_financial_value:number|null;effort_measurement_rating:Rating};
+  cowork_assumptions:CoworkAssumptions|null; cowork_projection:CoworkProjection|null;
+};
+export type CoworkAssumptions = {credits_per_attempt:number;accepted_deliverables:number;human_effort_hours:number;productive_redeployment:number};
+export type CoworkProjection = {projected_credits:number;credit_cost:number;incremental_spend:number;spend_per_accepted:number|null;net_hours_returned:number;potential_capacity_value:number;modeled_redeployed_value:number};
+export type Portfolio = {portfolio_id:string;product_id:string;name:string};
 export type Node = {id:string;review_id:string;stage:string;label:string;detail:Record<string,unknown>};
 export type Edge = {source:string;target:string;relation:string};
 export type Data = {policy:{economic_hurdle:number;evidence_hurdle:string;investment_budget:number};initial_ids:string[];latest_ids:string[];reviews:Review[];nodes:Node[];edges:Edge[];funding:{proposed:number;authorized:number}};
-export type Scenario = {cost_multiplier:number;benefit_multiplier:number;overrides:Record<string,Record<string,Record<string,number>>>};
+export type Scenario = {cost_multiplier:number;benefit_multiplier:number;overrides:Record<string,Record<string,Record<string,number>>>;cowork_assumptions?:Record<string,CoworkAssumptions>};
 export type View = 'portfolio'|'evidence-chain'|'lab'|'review'|'architecture';
 export type Capability = {id:string;product:string;category:string;contribution:string;evidence_types:string[];capability_kind:'native'|'configurable'|'custom';limitations:string;partner_opportunity:string;documentation:string[]};
 export type CapabilityRole = 'primary'|'platform'|'telemetry'|'evaluation'|'integration'|'analytics'|'governance'|'workflow';

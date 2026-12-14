@@ -3,11 +3,10 @@ import type {KeyboardEvent,PointerEvent} from 'react';
 import type {CapabilityCatalog} from './types';
 import {workloadMapping} from './capabilities';
 import {ProductDetail} from './ProductDetail';
-import {technicalNodes,technicalEdges,technicalApplicability} from './architectureTopology';
-import {technicalLayout,technicalRoutes} from './technicalLayout';
+import {technicalNodes as agentNodes,technicalEdges as agentEdges,coworkTechnicalNodes,coworkTechnicalEdges,technicalApplicability} from './architectureTopology';
+import {technicalLayout as agentLayout,technicalRoutes as agentRoutes,coworkTechnicalLayout,coworkTechnicalRoutes} from './technicalLayout';
 
 const initial={x:0,y:0,scale:1};
-const primaryIds=new Set(technicalLayout.map(item=>item.id));
 
 function NeutralIcon({x,y,id}:{x:number;y:number;id:string}){
   const data=['enterprise','dataverse','storage','contract','exports','noncloud'].includes(id);
@@ -25,13 +24,16 @@ function NeutralIcon({x,y,id}:{x:number;y:number;id:string}){
   </g>;
 }
 
-export function TechnicalArchitecture({catalog,scope}:{catalog:CapabilityCatalog|null;scope:string}){
+export function TechnicalArchitecture({catalog,scope,cowork=false}:{catalog:CapabilityCatalog|null;scope:string;cowork?:boolean}){
+  const technicalNodes=cowork?coworkTechnicalNodes:agentNodes,technicalEdges=cowork?coworkTechnicalEdges:agentEdges;
+  const technicalLayout=cowork?coworkTechnicalLayout:agentLayout,technicalRoutes=cowork?coworkTechnicalRoutes:agentRoutes;
+  const secondary=technicalNodes.filter(node=>!technicalLayout.some(place=>place.id===node.id));
   const [selection,setSelection]=useState<{type:'node'|'edge';id:string}>({type:'node',id:'fabric'});
   const [detailsOpen,setDetailsOpen]=useState(false);
   const [viewport,setViewport]=useState(initial);
   const drag=useRef<{x:number;y:number;originX:number;originY:number}|null>(null);
   const svg=useRef<SVGSVGElement>(null);
-  const applicable=technicalApplicability(catalog,scope);
+  const applicable=technicalApplicability(catalog,scope,technicalNodes);
   const selectedNode=selection.type==='node'?technicalNodes.find(node=>node.id===selection.id):undefined;
   const selectedEdge=selection.type==='edge'?technicalEdges.find(edge=>edge.id===selection.id):undefined;
   const product=catalog?.capabilities.find(item=>item.id===selectedNode?.capability);
@@ -75,11 +77,11 @@ export function TechnicalArchitecture({catalog,scope}:{catalog:CapabilityCatalog
             <rect className="technical-platform-boundary" x="530" y="80" width="230" height="365" rx="8"/>
             <rect className="technical-custom-boundary" x="780" y="80" width="250" height="365" rx="8"/>
             <rect x="1050" y="80" width="338" height="365" rx="8"/>
-            <text x="28" y="102">01 · AGENTS AND EVIDENCE SOURCES</text>
+            <text x="28" y="102">{cowork?'01 · COWORK AND EVIDENCE SOURCES':'01 · AGENTS AND EVIDENCE SOURCES'}</text>
             <text x="547" y="102">02 · DATA PLATFORM</text>
             <text x="797" y="102">03 · VALUE ENGINE</text>
             <text x="1067" y="102">04 · EXPERIENCE AND ACTION</text>
-            <text x="28" y="250" className="technical-group-label">CLOUD AND NON-CLOUD COSTS</text>
+            <text x="28" y="250" className="technical-group-label">{cowork?'CREDIT USAGE AND BILLED COSTS':'CLOUD AND NON-CLOUD COSTS'}</text>
             <text x="28" y="351" className="technical-group-label">AUTHORITATIVE BUSINESS AND FINANCE</text>
             <text x="552" y="128" className="technical-boundary-label">Microsoft Fabric · optional</text>
             <text x="552" y="367" className="technical-group-label">Integration preserves source provenance</text>
@@ -110,7 +112,7 @@ export function TechnicalArchitecture({catalog,scope}:{catalog:CapabilityCatalog
         </g>
       </svg>
       <div className="technical-legend"><span><i className="technical-key documented"/> Documented</span><span><i className="technical-key configurable"/> Configurable</span><span><i className="technical-key custom"/> Partner-built</span><span>Green: workload pathway</span><span>Fabric is optional · AI Value Loop is custom</span></div>
-      <details className="technical-secondary"><summary>More products</summary><div className="technical-secondary-buttons">{technicalNodes.filter(node=>!primaryIds.has(node.id)).map(node=><button type="button" key={node.id} onClick={()=>choose('node',node.id)} className={scope&&applicable.has(node.id)?'mapped':''}>{node.label}</button>)}</div></details>
+      {secondary.length>0&&<details className="technical-secondary"><summary>More products</summary><div className="technical-secondary-buttons">{secondary.map(node=><button type="button" key={node.id} onClick={()=>choose('node',node.id)} className={scope&&applicable.has(node.id)?'mapped':''}>{node.label}</button>)}</div></details>}
     </section>
     {detailsOpen&&<aside id="technical-details" className="panel architecture-detail technical-details" aria-label="Technical architecture details">
       <div className="between"><div className="eyebrow">{selectedEdge?`${selectedEdge.kind} connection`:'Selected component'}</div><button type="button" className="technical-close" onClick={()=>setDetailsOpen(false)} aria-label="Close details">×</button></div>

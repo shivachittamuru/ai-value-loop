@@ -1,4 +1,5 @@
 """Illustrative Microsoft capabilities, separate from the evidence contract."""
+import json
 from pathlib import Path
 from typing import Literal
 from pydantic import BaseModel, ConfigDict, Field, model_validator
@@ -7,7 +8,7 @@ CATALOG = Path(__file__).resolve().parents[2] / "data" / "integrations" / "micro
 EvidenceType = Literal[
     "Workload", "Source evidence", "Execution", "Accepted work", "Cost", "Outcome",
     "Value", "Control", "Dependency", "Decision", "Proposal", "Authorized decision",
-    "Action", "Reassessment",
+    "Action", "Reassessment", "Consumption", "Human effort",
 ]
 IntegrationKind = Literal["native", "configurable", "custom"]
 Identifier = str
@@ -115,5 +116,32 @@ class CapabilityCatalog(CatalogModel):
         return self
 
 
-def load_catalog() -> CapabilityCatalog:
-    return CapabilityCatalog.model_validate_json(CATALOG.read_text(encoding="utf-8"))
+def load_catalog(*, cowork: bool = False) -> CapabilityCatalog:
+    agent = CapabilityCatalog.model_validate_json(CATALOG.read_text(encoding="utf-8"))
+    if not cowork:
+        return agent
+    data = json.loads(CATALOG.with_name("cowork-capabilities.json").read_text(encoding="utf-8"))
+    shared_ids = {"cost-management", "enterprise-systems", "fabric-data-factory", "power-automate"}
+    shared = [item.model_copy(update={"product": "Azure Cost Management"}) if item.id == "cost-management" else item
+              for item in agent.capabilities if item.id in shared_ids]
+    interventions = {
+        "account-briefing": {"2026-09": "Measure the authorized workflow change against the same acceptance rubric.",
+                             "2026-10": "Continue finance validation before expanding the pilot."},
+        "financial-reporting": {"2026-09": "Reconcile external spending while monitoring credit policy and acceptance."},
+        "research-analysis": {"2026-09": "Tune the credit boundary and validate accepted output and rework before expansion."},
+    }
+    return CapabilityCatalog(
+        version=agent.version, disclaimer=agent.disclaimer,
+        capabilities=[*data["capabilities"], *shared],
+        workloads=[WorkloadMapping(
+            workload_id=id,
+            deployment=Deployment(capability_id="copilot-cowork", rationale="Delegated knowledge work; enterprise acceptance is measured separately."),
+            governance=Governance(capability_ids=["m365-cost-management", "graph-cost-management"],
+                                  note="Illustrative pilot spending controls. Usage and alerts do not authorize investments."),
+            evidence_mappings=data["evidence_mappings"],
+            interventions=[InterventionMapping(
+                review_id=f"{id}:{period}", proposal_id=f"{id}:{period}:proposal",
+                capability_ids=["m365-cost-management", "power-automate", "enterprise-systems"], note=note,
+            ) for period, note in periods.items()],
+        ) for id, periods in interventions.items()],
+    )

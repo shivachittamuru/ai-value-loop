@@ -13,8 +13,8 @@ execFileSync(process.execPath,[join(root,'node_modules','typescript','bin','tsc'
   '--module','commonjs','--target','ES2022','--strict','--skipLibCheck']);
 const {evidenceCapabilities,mapped,applicableIds}=require(join(output,'capabilities.js'));
 const {optionalCapabilityCatalog}=require(join(output,'api.js'));
-const {technicalNodes,technicalEdges,technicalApplicability}=require(join(output,'architectureTopology.js'));
-const {technicalLayout,technicalRoutes}=require(join(output,'technicalLayout.js'));
+const {technicalNodes,technicalEdges,technicalApplicability,coworkTechnicalNodes,coworkTechnicalEdges}=require(join(output,'architectureTopology.js'));
+const {technicalLayout,technicalRoutes,coworkTechnicalLayout,coworkTechnicalRoutes}=require(join(output,'technicalLayout.js'));
 const raw=JSON.parse(readFileSync(join(root,'..','data','integrations','microsoft-capabilities.json'),'utf8'));
 const catalog={...raw,workloads:raw.workloads.map(workload=>({...workload,evidence_mappings:workload.evidence_mappings.map(mapping=>({source_kinds:[],cost_categories:[],...mapping}))}))};
 const at=(workload,stage,detail={})=>evidenceCapabilities(catalog,workload,{stage,detail});
@@ -114,6 +114,19 @@ test('technical layout retains catalog selections and connects evidence through 
   }
   for(const id of ['insights-storage','evaluation-storage','finops-storage','enterprise-storage','storage-contract','contract-engine','engine-react','automate-action','action-enterprise'])
     assert.ok(technicalRoutes.some(route=>route.id===id),id);
+});
+
+test('Cowork topology separates usage and billing and connects authorized actions back to enterprise evidence',()=>{
+  const nodes=new Set(coworkTechnicalNodes.map(node=>node.id));
+  const placed=new Set(coworkTechnicalLayout.map(node=>node.id));
+  assert.deepEqual(placed,nodes);
+  assert.ok(!nodes.has('insights')&&!nodes.has('foundry'));
+  const edges=new Map(coworkTechnicalEdges.map(edge=>[edge.id,edge]));
+  assert.deepEqual(new Set(coworkTechnicalRoutes.map(route=>route.id)),new Set(edges.keys()));
+  for(const edge of edges.values())assert.ok(placed.has(edge.source)&&placed.has(edge.target),edge.id);
+  assert.equal(edges.get('credits-storage').source,'credits');
+  assert.equal(edges.get('billing-storage').source,'azure-billing');
+  assert.equal(edges.get('action-enterprise').target,'enterprise');
 });
 
 test('optional API failure logs and returns no context; successful loading is retained',async()=>{

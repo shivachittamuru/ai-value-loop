@@ -47,3 +47,24 @@ export const technicalRoutes:{id:string;path:string}[]=[
   {id:'automate-action',path:'M1217 305 V321'},
   {id:'action-enterprise',path:'M1217 381 V461 H254 V432'},
 ];
+
+export const coworkTechnicalLayout:Placement[]=[
+  ...technicalLayout.filter(place=>['enterprise','fabric','storage','contract','engine','react','automate','action'].includes(place.id)).map(place=>
+    place.id==='contract'?{...place,subtitle:'Cowork cohort-period profile'}:place),
+  {id:'m365-cost',x:28,y:14,width:470,height:48,subtitle:'Credit limits, monitoring and pilot audience'},
+  {id:'cowork',x:28,y:120,width:220,height:34},
+  {id:'cowork-report',x:260,y:120,width:220,height:34},
+  {id:'analytics',x:260,y:158,width:220,height:34},
+  {id:'viva',x:260,y:196,width:220,height:34},
+  {id:'credits',x:260,y:259,width:220,height:34,label:'Graph beta credit reports'},
+  {id:'azure-billing',x:260,y:305,width:220,height:34},
+];
+export const coworkTechnicalRoutes:{id:string;path:string}[]=[
+  ...technicalRoutes.filter(route=>['enterprise-storage','fabric-storage','storage-contract','contract-engine','engine-react','react-automate','automate-action','action-enterprise'].includes(route.id)),
+  {id:'cowork-report',path:'M248 137 H260'},
+  {id:'report-storage',path:'M480 137 H496 V253 H552'},
+  {id:'analytics-storage',path:'M480 175 H502 V267 H552'},
+  {id:'viva-storage',path:'M480 213 H508 V281 H552'},
+  {id:'credits-storage',path:'M480 276 H514 V295 H552'},
+  {id:'billing-storage',path:'M480 322 H526 V328 H552'},
+];

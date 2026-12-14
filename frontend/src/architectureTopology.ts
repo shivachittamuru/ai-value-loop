@@ -61,8 +61,30 @@ export const technicalEdges:TechnicalEdge[]=[
   {id:'action-enterprise',source:'action',target:'enterprise',kind:'custom',mechanism:'Authorized interventions can generate new operational and business evidence for a subsequent review.',limitation:'Source records remain authoritative; action execution, attribution and reassessment require organizational ownership.'},
 ];
 
-export function technicalApplicability(catalog:CapabilityCatalog|null,scope:string):Set<string>{
+const sharedNodes=new Set(['enterprise','fabric','storage','contract','engine','react','automate','action']);
+export const coworkTechnicalNodes:TechnicalNode[]=[
+  ...technicalNodes.filter(node=>sharedNodes.has(node.id)),
+  {id:'cowork',label:'Microsoft Copilot Cowork',x:28,y:120,capability:'copilot-cowork'},
+  {id:'cowork-report',label:'Cowork Usage and Value',x:260,y:120,capability:'cowork-usage-value'},
+  {id:'analytics',label:'Agent 365 Business Analytics',x:260,y:158,capability:'agent-365-business-analytics',icon:'agent-365.svg'},
+  {id:'viva',label:'Viva Insights',x:260,y:196,capability:'viva-insights'},
+  {id:'m365-cost',label:'Microsoft 365 Cost Management',x:28,y:14,capability:'m365-cost-management'},
+  {id:'credits',label:'Microsoft Graph credit reports',x:260,y:259,capability:'graph-cost-management'},
+  {id:'azure-billing',label:'Azure Cost Management',x:260,y:305,capability:'cost-management',icon:'cost-management.svg'},
+];
+const sharedEdges=new Set(['enterprise-storage','fabric-storage','storage-contract','contract-engine','engine-react','react-automate','automate-action','action-enterprise']);
+export const coworkTechnicalEdges:TechnicalEdge[]=[
+  ...technicalEdges.filter(edge=>sharedEdges.has(edge.id)),
+  {id:'cowork-report',source:'cowork',target:'cowork-report',kind:'documented',mechanism:'View Cowork use and estimated assisted hours in the Microsoft 365 admin report.',limitation:'Conversation-level activity and estimates do not establish business acceptance or returned hours.',url:'https://learn.microsoft.com/en-us/microsoft-365/admin/activity-reports/cowork-usage-report'},
+  {id:'report-storage',source:'cowork-report',target:'storage',kind:'custom',mechanism:'Align available usage and estimated impact with the pilot cohort-period.',limitation:'Validate permissions, coverage, windows and access method before designing an adapter.'},
+  {id:'analytics-storage',source:'analytics',target:'storage',kind:'custom',mechanism:'Use available native estimated-value analytics as context for validation.',limitation:'Frontier availability varies. Estimates stay distinct from validated capacity and realized cash.',url:'https://learn.microsoft.com/en-us/microsoft-agent-365/business-analytics/services/microsoft-copilot'},
+  {id:'viva-storage',source:'viva',target:'storage',kind:'custom',mechanism:'Use available adoption and survey context when evaluating the pilot.',limitation:'No dedicated Cowork feed is assumed. Respect licensing, privacy thresholds and aggregate reporting.'},
+  {id:'credits-storage',source:'credits',target:'storage',kind:'custom',mechanism:'Evaluate documented beta credit usage at supported user, group and service scopes.',limitation:'No invoice, currency, price or settlement information. Do not assign residual credits to individual tasks.',url:'https://learn.microsoft.com/en-us/microsoft-365/copilot/extensibility/api/admin-settings/cost-management/overview'},
+  {id:'billing-storage',source:'azure-billing',target:'storage',kind:'custom',mechanism:'Reconcile applicable Azure pay-as-you-go charges with authorized finance records.',limitation:'Billing scope and funding class matter; Azure charges do not establish the entire cost boundary.'},
+];
+
+export function technicalApplicability(catalog:CapabilityCatalog|null,scope:string,nodes=technicalNodes):Set<string>{
   if(!catalog||!scope)return new Set();
   const ids=applicableIds(catalog,scope);
-  return new Set(technicalNodes.filter(node=>!node.capability||ids.has(node.capability)).map(node=>node.id));
+  return new Set(nodes.filter(node=>!node.capability||ids.has(node.capability)).map(node=>node.id));
 }

@@ -1,5 +1,6 @@
 """Reproducible benefit calculations. Amounts are USD in one monthly review."""
 from dataclasses import dataclass, field
+from math import isfinite
 from .contracts import Benefit, CoworkBenefit, CoworkReview, EvidenceReview, ClaimNature, Attribution, Rating
 from .repository import resolve_input
 
@@ -35,7 +36,6 @@ def evaluate_benefit(review: EvidenceReview, b: Benefit | CoworkBenefit, overrid
     if overrides and not set(overrides) <= set(raw):
         raise ValueError("Unknown economic override")
     v = {**raw, **(overrides or {})}
-    from math import isfinite
     if any(not isfinite(x) or x < 0 for k, x in v.items() if k not in {"time_saved", "uplift", "net_hours_returned"}):
         raise ValueError("Invalid nonnegative economic input")
     if any(not isfinite(x) for x in v.values()):
@@ -207,6 +207,53 @@ class Projection:
     benefit: float | None
     ratio: float | None
     active: bool
+
+
+@dataclass(frozen=True)
+class CoworkAssumptions:
+    credits_per_attempt: float
+    accepted_deliverables: int
+    human_effort_hours: float
+    productive_redeployment: float
+
+
+@dataclass(frozen=True)
+class CoworkProjection:
+    projected_credits: float
+    credit_cost: float
+    incremental_spend: float
+    spend_per_accepted: float | None
+    net_hours_returned: float
+    potential_capacity_value: float
+    modeled_redeployed_value: float
+
+
+def cowork_assumptions(review: CoworkReview, economics: CoworkEconomics) -> CoworkAssumptions | None:
+    if (review.cost_boundary != "incremental" or not review.work[0].coverage.complete
+            or not economics.attempted or not economics.accepted or economics.effective_credit_rate is None
+            or economics.net_hours_returned is None or economics.potential_capacity_value is None):
+        return None
+    return CoworkAssumptions(economics.allocated_credits / economics.attempted,
+                             economics.accepted, economics.assisted_human_hours, 0)
+
+
+def project_cowork(review: CoworkReview, economics: CoworkEconomics, assumptions: CoworkAssumptions) -> CoworkProjection:
+    if cowork_assumptions(review, economics) is None or economics.effective_credit_rate is None:
+        raise ValueError("Cowork scenario requires covered incremental cost, acceptance and effort evidence")
+    if (not all(isfinite(x) and x >= 0 for x in (assumptions.credits_per_attempt, assumptions.human_effort_hours))
+            or not 0 <= assumptions.accepted_deliverables <= economics.attempted
+            or not 0 <= assumptions.productive_redeployment <= 1):
+        raise ValueError("Invalid Cowork scenario assumptions")
+    credits = assumptions.credits_per_attempt * economics.attempted
+    credit_cost = round(credits * economics.effective_credit_rate, 2)
+    spend = round(credit_cost + economics.recurring_cost - economics.billed_credit_expenditure, 2)
+    baseline = review.effort.manual_baseline_hours / economics.accepted * assumptions.accepted_deliverables
+    net_hours = baseline - assumptions.human_effort_hours
+    capacity = next(b for b in review.benefits if b.formula == "aggregate_capacity")
+    value = evaluate_benefit(review, capacity, {"net_hours_returned": net_hours}).adjusted
+    return CoworkProjection(credits, credit_cost, spend,
+                            spend / assumptions.accepted_deliverables if assumptions.accepted_deliverables else None,
+                            net_hours, value, round(max(value, 0) * assumptions.productive_redeployment, 2))
 
 
 def project(review: EvidenceReview, scenario: Scenario) -> Projection:

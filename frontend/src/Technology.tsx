@@ -26,7 +26,7 @@ export function CapabilityPathway({items,title='Microsoft implementation pathway
   </section>;
 }
 
-export function WorkloadTechnologyContext({catalog,workloadId}:{catalog:CapabilityCatalog|null;workloadId:string}){
+export function WorkloadTechnologyContext({catalog,workloadId,cowork=false}:{catalog:CapabilityCatalog|null;workloadId:string;cowork?:boolean}){
   if(!catalog)return null;
   const workload=workloadMapping(catalog,workloadId);
   if(!workload)return null;
@@ -35,7 +35,7 @@ export function WorkloadTechnologyContext({catalog,workloadId}:{catalog:Capabili
   if(!deployment.length&&!governance.length)return null;
   return <div className="workload-technology">
     <div className="technology-heading"><span className="eyebrow">Possible Microsoft pathway</span><span className="technology-context">Illustrative</span></div>
-    {deployment.length>0&&<div className="technology-row"><span>Agent development</span><TechnologyIndicator product={deployment[0].capability.product}/></div>}
+    {deployment.length>0&&<div className="technology-row"><span>{cowork?'Knowledge work':'Agent development'}</span><TechnologyIndicator product={deployment[0].capability.product}/></div>}
     {governance.length>0&&<div className="technology-row"><span>Potential governance</span><TechnologyIndicator product={governance[0].capability.product}/></div>}
     <details className="technology-details"><summary>Platform and governance details</summary><p>{workload.deployment.rationale}</p><p>{workload.governance.note}</p><p>Not deployed or registered by this demo.</p><div className="technology-indicators">{governance.map(({capability})=><TechnologyIndicator key={capability.id} product={capability.product}/>)}</div></details>
   </div>;

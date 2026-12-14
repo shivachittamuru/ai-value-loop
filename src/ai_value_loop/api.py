@@ -6,7 +6,9 @@ from fastapi import FastAPI, HTTPException
 from fastapi.middleware.cors import CORSMiddleware
 from pydantic import BaseModel, ConfigDict, Field
 from .repository import load_portfolio, snapshot, resolve_input
-from .economics import calculate, project, Scenario, RANK
+from .economics import (
+    CoworkAssumptions, CoworkEconomics, RANK, Scenario, calculate, cowork_assumptions, project, project_cowork,
+)
 from .decisions import assess
 from .lineage import EvidenceChain
 from .integration_catalog import CapabilityCatalog, load_catalog
@@ -18,14 +20,14 @@ app = FastAPI(title='AI Value Loop', version='0.2.0')
 app.add_middleware(CORSMiddleware, allow_origins=['http://localhost:5173','http://127.0.0.1:5173'], allow_methods=['GET','POST'], allow_headers=['Content-Type'])
 
 @app.get('/api/microsoft-capabilities', response_model=CapabilityCatalog)
-def microsoft_capabilities():
-    return load_catalog()
+def microsoft_capabilities(portfolio: PortfolioId = 'enterprise-agents'):
+    return load_catalog(cowork=portfolio == 'cowork')
 
 @app.get('/api/portfolios')
 def portfolios():
     return {'portfolios': [
-        {'portfolio_id': 'enterprise-agents', 'product_id': 'enterprise-agents', 'name': 'Enterprise agent portfolio'},
-        {'portfolio_id': 'cowork', 'product_id': 'microsoft-copilot-cowork', 'name': 'Microsoft Copilot Cowork portfolio'},
+        {'portfolio_id': 'enterprise-agents', 'product_id': 'enterprise-agents', 'name': 'Enterprise Agents'},
+        {'portfolio_id': 'cowork', 'product_id': 'microsoft-copilot-cowork', 'name': 'Copilot Cowork'},
     ]}
 
 
@@ -33,17 +35,31 @@ def _data_path(portfolio: PortfolioId) -> Path:
     return DATA / 'cowork' if portfolio == 'cowork' else DATA
 
 
+class CoworkAssumptionRequest(BaseModel):
+    model_config = ConfigDict(extra='forbid', allow_inf_nan=False)
+    credits_per_attempt: float = Field(ge=0, le=1_000_000_000)
+    accepted_deliverables: int = Field(ge=0, strict=True)
+    human_effort_hours: float = Field(ge=0, le=1_000_000_000)
+    productive_redeployment: float = Field(ge=0, le=1)
+
+
 class ScenarioRequest(BaseModel):
     model_config = ConfigDict(extra='forbid', allow_inf_nan=False)
     cost_multiplier: float = Field(default=1, ge=.5, le=1.5)
     benefit_multiplier: float = Field(default=1, ge=.5, le=2)
     overrides: dict[str, dict[str, dict[str, float]]] = Field(default_factory=dict)
+    cowork_assumptions: dict[str, CoworkAssumptionRequest] = Field(default_factory=dict)
 
 
 def rows(p, request):
     specs = {s.workload_id:s for s in p.specs}
     if not set(request.overrides) <= {r.review_id for r in p.reviews}:
         raise ValueError('Unknown review override')
+    if request.cowork_assumptions:
+        if p.portfolio_id != 'cowork' or not set(request.cowork_assumptions) <= {r.review_id for r in p.reviews}:
+            raise ValueError('Cowork assumptions must target a review in the Cowork portfolio')
+        if request.overrides or request.cost_multiplier != 1 or request.benefit_multiplier != 1:
+            raise ValueError('Do not mix Cowork workflow assumptions with general sensitivity assumptions')
     result = []
     for r in p.reviews:
         s = specs[r.workload_id]
@@ -59,11 +75,15 @@ def rows(p, request):
             'reassessment':r.reassessment.model_dump(mode='json') if r.reassessment else None,
             'inputs':[{'benefit_id':b.id,'label':b.label,'formula':next(x.formula for x in e.benefits if x.benefit_id==b.id),
                 'fields':[{'key':k,'label':v.label,'unit':v.unit,'source_id':v.source_id,'value':resolve_input(r,v)} for k,v in b.inputs.items()]} for b in r.benefits if b.included]}
-        if isinstance(r, CoworkReview) and isinstance(s, CoworkWorkloadSpec):
+        if isinstance(r, CoworkReview) and isinstance(s, CoworkWorkloadSpec) and isinstance(e, CoworkEconomics):
+            defaults = cowork_assumptions(r, e)
+            assumptions = request.cowork_assumptions.get(r.review_id)
             row.update(
                 portfolio_id=p.portfolio_id, product_id=p.product_id, profile=r.profile,
                 business_function_id=s.business_function_id, use_case_id=s.use_case_id, cohort_id=s.cohort_id,
                 currency=r.currency, granularity=r.granularity, cost_boundary_description=r.cost_boundary_description,
+                cowork_assumptions=asdict(defaults) if defaults else None,
+                cowork_projection=asdict(project_cowork(r, e, CoworkAssumptions(**assumptions.model_dump()))) if assumptions else None,
                 coverage={
                     'acceptance': r.work[0].coverage.model_dump(mode='json'),
                     'consumption': r.consumption.coverage.model_dump(mode='json'),

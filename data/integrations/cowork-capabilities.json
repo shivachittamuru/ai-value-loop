@@ -1,0 +1,85 @@
+{
+  "capabilities": [
+    {
+      "id": "copilot-cowork",
+      "product": "Microsoft Copilot Cowork",
+      "category": "Knowledge work",
+      "contribution": "Delegate multistep knowledge work. The in-product Usage view and /cost can show approximate credit usage.",
+      "evidence_types": ["Workload", "Consumption"],
+      "capability_kind": "native",
+      "limitations": "Session credit totals are not invoices or consumption per accepted deliverable.",
+      "partner_opportunity": "Choose a pilot cohort and define business-owner acceptance and review checkpoints.",
+      "documentation": [
+        "https://learn.microsoft.com/en-us/copilot/cowork/guidance/pilot-decide-operate",
+        "https://learn.microsoft.com/en-us/microsoft-365/copilot/ubb-cost-skill"
+      ]
+    },
+    {
+      "id": "m365-cost-management",
+      "product": "Microsoft 365 Cost Management",
+      "category": "FinOps",
+      "contribution": "Manage Copilot Credit usage, pilot audiences, spending policies and thresholds.",
+      "evidence_types": ["Consumption", "Control"],
+      "capability_kind": "configurable",
+      "limitations": "Usage and credit limits are not billed expenditure; reconcile the applicable funding and billing scope separately.",
+      "partner_opportunity": "Define group limits and monitoring for the pilot, then reconcile finance records without forcing residual costs onto tasks.",
+      "documentation": ["https://learn.microsoft.com/en-us/copilot/plan/usage-based-billing-overview-copilot-credits"]
+    },
+    {
+      "id": "graph-cost-management",
+      "product": "Microsoft Graph cost management APIs",
+      "category": "FinOps",
+      "contribution": "Documented beta operations expose credit usage reports, policy controls and balances for supported scopes.",
+      "evidence_types": ["Consumption", "Control"],
+      "capability_kind": "configurable",
+      "limitations": "Beta is subject to change and not supported for production use. Responses exclude currency, price, invoices and settlement. Session details do not establish business task attribution.",
+      "partner_opportunity": "Evaluate permissions, reporting scope, credit allocation and residuals before designing an adapter. No API is called in the demo.",
+      "documentation": ["https://learn.microsoft.com/en-us/microsoft-365/copilot/extensibility/api/admin-settings/cost-management/overview"]
+    },
+    {
+      "id": "agent-365-business-analytics",
+      "product": "Agent 365 Business Analytics",
+      "category": "Adoption and estimated impact",
+      "contribution": "The Microsoft Copilot page already reports adoption, usage and estimated time and value. AI Value Loop complements it with validated business evidence, funding decisions and reassessment.",
+      "evidence_types": ["Source evidence", "Human effort"],
+      "capability_kind": "native",
+      "limitations": "Frontier availability, licenses, data and permissions vary. Estimates are not validated returned hours or financial realization.",
+      "partner_opportunity": "Use native analytics to identify cohorts for validation; keep the estimates separate from controlled effort and financial comparisons.",
+      "documentation": ["https://learn.microsoft.com/en-us/microsoft-agent-365/business-analytics/services/microsoft-copilot"]
+    },
+    {
+      "id": "cowork-usage-value",
+      "product": "Cowork Usage and Value",
+      "category": "Adoption and estimated impact",
+      "contribution": "The Microsoft 365 admin report shows Cowork usage, task categories and estimated assisted hours.",
+      "evidence_types": ["Source evidence", "Human effort"],
+      "capability_kind": "native",
+      "limitations": "A task in the report is a conversation thread or scheduled execution, not an accepted business deliverable. Assisted hours are estimates.",
+      "partner_opportunity": "Align available report windows with the business cohort and preserve definitions and coverage.",
+      "documentation": ["https://learn.microsoft.com/en-us/microsoft-365/admin/activity-reports/cowork-usage-report"]
+    },
+    {
+      "id": "viva-insights",
+      "product": "Viva Insights",
+      "category": "Adoption and estimated impact",
+      "contribution": "Copilot Dashboard and Viva Insights can provide organizational adoption, estimated impact and survey context.",
+      "evidence_types": ["Source evidence", "Human effort"],
+      "capability_kind": "configurable",
+      "limitations": "Licensing, privacy thresholds, feature availability and aggregation apply. Do not assume a Cowork-specific feed or exact task-level measurement.",
+      "partner_opportunity": "Use available organizational context to design a comparable manual and assisted effort study.",
+      "documentation": ["https://learn.microsoft.com/en-us/viva/insights/org-team-insights/copilot-dashboard"]
+    }
+  ],
+  "evidence_mappings": [
+    {"capability_id": "copilot-cowork", "role": "primary", "evidence_types": ["Workload", "Consumption"], "integration_kind": "native", "note": "Scope delegated work and aggregate credit usage."},
+    {"capability_id": "m365-cost-management", "role": "governance", "evidence_types": ["Consumption", "Control"], "integration_kind": "configurable", "note": "Monitor pilot credit consumption and policy coverage."},
+    {"capability_id": "graph-cost-management", "role": "telemetry", "evidence_types": ["Consumption"], "integration_kind": "configurable", "note": "Evaluate documented beta credit reports, not billing or accepted work."},
+    {"capability_id": "cost-management", "role": "integration", "evidence_types": ["Cost"], "cost_categories": ["credit_charge"], "integration_kind": "configurable", "note": "Reconcile actual charges where Azure pay-as-you-go applies."},
+    {"capability_id": "cowork-usage-value", "role": "analytics", "evidence_types": ["Human effort", "Source evidence"], "source_kinds": ["Product estimate"], "integration_kind": "native", "note": "Estimated assisted hours are context, not independently measured human effort."},
+    {"capability_id": "agent-365-business-analytics", "role": "analytics", "evidence_types": ["Human effort", "Source evidence"], "source_kinds": ["Product estimate"], "integration_kind": "native", "note": "Complement native estimates with comparable evidence for decisions."},
+    {"capability_id": "viva-insights", "role": "analytics", "evidence_types": ["Human effort"], "integration_kind": "configurable", "note": "Use applicable usage and survey context; validate effort separately."},
+    {"capability_id": "enterprise-systems", "role": "evaluation", "evidence_types": ["Accepted work", "Cost", "Outcome", "Value"], "integration_kind": "custom", "note": "Business records, effort studies and finance substantiate acceptance, attribution and realized financial value."},
+    {"capability_id": "fabric-data-factory", "role": "integration", "evidence_types": ["Source evidence"], "source_kinds": ["Acceptance audit", "Credit usage", "Credit billing", "Effort study"], "integration_kind": "configurable", "note": "Optional provenance-preserving ingestion and cohort-period normalization."},
+    {"capability_id": "power-automate", "role": "workflow", "evidence_types": ["Action", "Reassessment"], "integration_kind": "configurable", "note": "Route human approvals and schedule evidence refresh after an authorized change."}
+  ]
+}

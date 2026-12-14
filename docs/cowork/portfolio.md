@@ -27,15 +27,33 @@ $cowork.reviews | Select-Object review_id, economics, assessment
 $cowork.nodes | Where-Object stage -In 'Consumption', 'Human effort', 'Reassessment'
 Invoke-RestMethod "$api/api/scenario?portfolio=cowork" -Method Post `
   -ContentType 'application/json' `
-  -Body '{"overrides":{"account-briefing:2026-09":{"account-briefing:2026-09:capacity-value":{"hourly_rate":90}}}}'
+  -Body '{"cowork_assumptions":{"account-briefing:2026-09":{"credits_per_attempt":450,"accepted_deliverables":90,"human_effort_hours":50,"productive_redeployment":0.5}}}'
 ```
 
 Use the shared `nodes` and `edges` in the scoped response to follow evidence in
 either direction. The initial snapshots all use September 2026. Latest snapshots
 use October for Account Briefing and September for the other two workloads;
-they are not a combined single-month total. The React and Streamlit experiences
-still show the default agent portfolio. A product selector and Cowork-specific
-presentation are outside this milestone.
+they are not a combined single-month total.
+
+Start React with `npm --prefix frontend run dev`. Enterprise Agents is the default.
+Select **Copilot Cowork** in the top bar to switch all five views. Each portfolio
+keeps its selected review and Evidence Chain history while the app stays open.
+Switching portfolios clears hypotheses; reloading the browser remembers only
+the portfolio. Streamlit still shows the agent portfolio.
+
+In the Investment Lab, the Python backend holds attempts and other incremental
+spend constant. It models credits for the selected cohort at its recorded
+illustrative effective rate and scales comparable manual effort per accepted
+deliverable. A zero acceptance assumption produces no spend-per-deliverable
+metric. Assumed productive redeployment applies only to positive modeled
+capacity and is neither added to potential capacity nor treated as cash.
+Operational assumptions return a separate projection and do not alter recorded
+evidence, decisions or funding readiness.
+
+The scoped Microsoft capability catalog (`GET /api/microsoft-capabilities?portfolio=cowork`)
+supports both architecture modes and contextual pathways. Native estimated-value
+analytics are complementary to this demo's validated outcomes, investment
+decisions and reassessments. The diagram does not represent live connectors.
 
 ## Contract and validation
 
