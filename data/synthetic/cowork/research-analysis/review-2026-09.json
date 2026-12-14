@@ -1,0 +1,413 @@
+{
+  "profile": "cowork",
+  "granularity": "cohort_period",
+  "review_id": "research-analysis:2026-09",
+  "workload_id": "research-analysis",
+  "period": "2026-09",
+  "currency": "USD",
+  "synthetic": true,
+  "evidence": [
+    {
+      "id": "research-analysis:2026-09:acceptance-audit",
+      "kind": "Acceptance audit",
+      "source_system": "Pilot deliverable register",
+      "source_record": "research-analysis:2026-09:acceptance-audit",
+      "owner_role": "Fictional Contoso evidence steward",
+      "rating": "Strong",
+      "rating_rationale": "Reconciled within the fictional pilot and reporting scope.",
+      "facts": {
+        "attempted": 100,
+        "accepted": 65
+      },
+      "notes": "Accepted only after owner rubric and sign-off; rejected and abandoned attempts remain in the denominator."
+    },
+    {
+      "id": "research-analysis:2026-09:credit-usage",
+      "kind": "Credit usage",
+      "source_system": "Synthetic aggregate usage and allocation register",
+      "source_record": "research-analysis:2026-09:credit-usage",
+      "owner_role": "Fictional Contoso evidence steward",
+      "rating": "Strong",
+      "rating_rationale": "Reconciled within the fictional pilot and reporting scope.",
+      "facts": {
+        "total_credits": 91000,
+        "allocated_credits": 90000,
+        "unallocated_credits": 1000
+      },
+      "notes": "Period-level usage includes retries and failed attempts. No task or session correlation."
+    },
+    {
+      "id": "research-analysis:2026-09:credit-billing",
+      "kind": "Credit billing",
+      "source_system": "Synthetic billing reconciliation",
+      "source_record": "research-analysis:2026-09:credit-billing",
+      "owner_role": "Fictional Contoso evidence steward",
+      "rating": "Strong",
+      "rating_rationale": "Reconciled within the fictional pilot and reporting scope.",
+      "facts": {
+        "amount": 900
+      },
+      "notes": "Fictional billed expense allocated to the cohort, not a usage-export currency field."
+    },
+    {
+      "id": "research-analysis:2026-09:other-spend",
+      "kind": "Delivery expenditure",
+      "source_system": "Synthetic accounts payable",
+      "source_record": "research-analysis:2026-09:other-spend",
+      "owner_role": "Fictional Contoso evidence steward",
+      "rating": "Strong",
+      "rating_rationale": "Reconciled within the fictional pilot and reporting scope.",
+      "facts": {
+        "amount": 600
+      },
+      "notes": "Incremental non-labor service expense; excludes the external expense used for the avoided-cost comparison."
+    },
+    {
+      "id": "research-analysis:2026-09:effort-study",
+      "kind": "Effort study",
+      "source_system": "Synthetic paired active-time study",
+      "source_record": "research-analysis:2026-09:effort-study",
+      "owner_role": "Fictional Contoso evidence steward",
+      "rating": "Strong",
+      "rating_rationale": "Reconciled within the fictional pilot and reporting scope.",
+      "facts": {
+        "manual_baseline_hours": 130,
+        "baseline": 130,
+        "current": 105,
+        "preparation_and_prompting_hours": 30,
+        "review_hours": 30,
+        "correction_hours": 30,
+        "failed_attempt_hours": 15
+      },
+      "notes": "Matched manual active effort for comparable accepted deliverables. Assisted effort includes preparation and prompting, review, corrections and time spent on failed attempts in the same cohort."
+    },
+    {
+      "id": "research-analysis:2026-09:effort-attribution",
+      "kind": "Effort attribution",
+      "source_system": "Synthetic pilot comparison protocol",
+      "source_record": "research-analysis:2026-09:effort-attribution",
+      "owner_role": "Fictional Contoso evidence steward",
+      "rating": "Strong",
+      "rating_rationale": "Reconciled within the fictional pilot and reporting scope.",
+      "facts": {},
+      "notes": "Matched deliverable mix, quality and accepted volume. Counterfactual is a comparable manual process, not elapsed time."
+    },
+    {
+      "id": "research-analysis:2026-09:capacity-rate",
+      "kind": "Capacity rate",
+      "source_system": "Synthetic finance valuation assumption",
+      "source_record": "research-analysis:2026-09:capacity-rate",
+      "owner_role": "Fictional Contoso evidence steward",
+      "rating": "Strong",
+      "rating_rationale": "Reconciled within the fictional pilot and reporting scope.",
+      "facts": {
+        "hourly_rate": 75
+      },
+      "notes": "Illustrative USD per active hour returned; does not establish redeployment or cash savings."
+    },
+    {
+      "id": "research-analysis:2026-09:external-expense-ledger",
+      "kind": "External expense ledger",
+      "source_system": "Synthetic vendor invoice reconciliation",
+      "source_record": "research-analysis:2026-09:external-expense-ledger",
+      "owner_role": "Fictional Contoso evidence steward",
+      "rating": "Strong",
+      "rating_rationale": "Reconciled within the fictional pilot and reporting scope.",
+      "facts": {
+        "baseline": 7000,
+        "current": 5800
+      },
+      "notes": "Comparable external delivery spend; excludes Cowork charges and other incremental expenditure in this review."
+    },
+    {
+      "id": "research-analysis:2026-09:financial-attribution",
+      "kind": "Financial attribution",
+      "source_system": "Synthetic procurement comparison",
+      "source_record": "research-analysis:2026-09:financial-attribution",
+      "owner_role": "Fictional Contoso evidence steward",
+      "rating": "Strong",
+      "rating_rationale": "Reconciled within the fictional pilot and reporting scope.",
+      "facts": {},
+      "notes": "Same accepted workload scope and quality at unchanged vendor rates. Approved purchasing changes removed attributable external work; no unrelated price or volume change."
+    },
+    {
+      "id": "research-analysis:2026-09:finance-signoff",
+      "kind": "Finance sign-off",
+      "source_system": "Synthetic finance close review",
+      "source_record": "research-analysis:2026-09:finance-signoff",
+      "owner_role": "Fictional Contoso evidence steward",
+      "rating": "Strong",
+      "rating_rationale": "Reconciled within the fictional pilot and reporting scope.",
+      "facts": {},
+      "notes": "Fictional finance owner approved the comparable external expense reduction, not capacity converted to cash."
+    },
+    {
+      "id": "research-analysis:2026-09:quality-audit",
+      "kind": "Control",
+      "source_system": "Synthetic quality and acceptance audit",
+      "source_record": "research-analysis:2026-09:quality-audit",
+      "owner_role": "Fictional Contoso evidence steward",
+      "rating": "Strong",
+      "rating_rationale": "Reconciled within the fictional pilot and reporting scope.",
+      "facts": {},
+      "notes": "Internal normalized synthetic evidence."
+    },
+    {
+      "id": "research-analysis:2026-09:fallback-test",
+      "kind": "Control",
+      "source_system": "Synthetic risk and fallback review",
+      "source_record": "research-analysis:2026-09:fallback-test",
+      "owner_role": "Fictional Contoso evidence steward",
+      "rating": "Strong",
+      "rating_rationale": "Reconciled within the fictional pilot and reporting scope.",
+      "facts": {},
+      "notes": "Fictional check of data scope, owner approval, credit monitoring, and tested manual fallback."
+    }
+  ],
+  "outcomes": [
+    {
+      "id": "research-analysis:2026-09:effort-comparison",
+      "label": "Comparable active human effort",
+      "baseline": 130,
+      "current": 105,
+      "unit": "hours",
+      "direction": "decrease",
+      "method": "Matched manual active effort for comparable accepted deliverables. Assisted effort includes preparation and prompting, review, corrections and time spent on failed attempts in the same cohort.",
+      "attribution": "Attributed",
+      "work_ids": [
+        "research-analysis:2026-09:deliverables"
+      ],
+      "measurement_evidence_ids": [
+        "research-analysis:2026-09:effort-study"
+      ],
+      "attribution_evidence_ids": [
+        "research-analysis:2026-09:effort-attribution"
+      ]
+    },
+    {
+      "id": "research-analysis:2026-09:external-expense",
+      "label": "Comparable external delivery expenditure",
+      "baseline": 7000,
+      "current": 5800,
+      "unit": "USD",
+      "direction": "decrease",
+      "method": "Matched vendor scope, rate, volume and period; validated against invoices.",
+      "attribution": "Incremental",
+      "work_ids": [
+        "research-analysis:2026-09:deliverables"
+      ],
+      "measurement_evidence_ids": [
+        "research-analysis:2026-09:external-expense-ledger"
+      ],
+      "attribution_evidence_ids": [
+        "research-analysis:2026-09:financial-attribution"
+      ]
+    }
+  ],
+  "benefits": [
+    {
+      "id": "research-analysis:2026-09:capacity-value",
+      "label": "Potential capacity value",
+      "kind": "capacity",
+      "nature": "Potential",
+      "attribution": "Attributed",
+      "formula": "aggregate_capacity",
+      "inputs": {
+        "net_hours_returned": {
+          "source_id": "research-analysis:2026-09:human-effort",
+          "field": "net_hours_returned",
+          "label": "Validated aggregate net hours returned",
+          "unit": "hours"
+        },
+        "hourly_rate": {
+          "source_id": "research-analysis:2026-09:capacity-rate",
+          "field": "hourly_rate",
+          "label": "Illustrative hourly capacity rate",
+          "unit": "USD/hour"
+        }
+      },
+      "outcome_ids": [
+        "research-analysis:2026-09:effort-comparison"
+      ],
+      "evidence_ids": [
+        "research-analysis:2026-09:capacity-rate"
+      ],
+      "included": false,
+      "overlap_group": "delivery-efficiency",
+      "inclusion_rationale": "Excluded from decision total because it may overlap the realized expense reduction.",
+      "limitations": "Returned hours are not proof of productive redeployment or financial realization."
+    },
+    {
+      "id": "research-analysis:2026-09:avoided-expenditure",
+      "label": "Realized external expense reduction",
+      "kind": "avoided_cost",
+      "nature": "Realized",
+      "attribution": "Incremental",
+      "formula": "avoided_cost",
+      "inputs": {
+        "baseline_spend": {
+          "source_id": "research-analysis:2026-09:external-expense",
+          "field": "baseline",
+          "label": "Comparable external baseline spend",
+          "unit": "USD"
+        },
+        "current_spend": {
+          "source_id": "research-analysis:2026-09:external-expense",
+          "field": "current",
+          "label": "Current external spend",
+          "unit": "USD"
+        }
+      },
+      "outcome_ids": [
+        "research-analysis:2026-09:external-expense"
+      ],
+      "evidence_ids": [
+        "research-analysis:2026-09:finance-signoff"
+      ],
+      "included": true,
+      "overlap_group": "delivery-efficiency",
+      "inclusion_rationale": "Independently substantiated fictional expense reduction; do not add overlapping capacity.",
+      "limitations": "Fictional analysis; not a claim about a customer, invoice, or future marginal impact."
+    }
+  ],
+  "work": [
+    {
+      "id": "research-analysis:2026-09:deliverables",
+      "attempted": 100,
+      "accepted": 65,
+      "evidence_ids": [
+        "research-analysis:2026-09:acceptance-audit"
+      ],
+      "coverage": {
+        "population": "Delegated attempts in cohort",
+        "covered": 100,
+        "eligible": 100,
+        "gap_reason": null
+      }
+    }
+  ],
+  "consumption": {
+    "id": "research-analysis:2026-09:consumption",
+    "meter": "copilot_credits",
+    "total_credits": 91000,
+    "allocated_credits": 90000,
+    "unallocated_credits": 1000,
+    "allocation": "estimated_allocation",
+    "allocation_method": "Reviewed cohort allocation from a broader usage pool; remainder stays unallocated.",
+    "coverage": {
+      "population": "Reconciled usage periods in source billing scope",
+      "covered": 1,
+      "eligible": 1,
+      "gap_reason": null
+    },
+    "evidence_ids": [
+      "research-analysis:2026-09:credit-usage"
+    ]
+  },
+  "effort": {
+    "id": "research-analysis:2026-09:human-effort",
+    "manual_baseline_hours": 130,
+    "preparation_and_prompting_hours": 30,
+    "review_hours": 30,
+    "correction_hours": 30,
+    "failed_attempt_hours": 15,
+    "coverage": {
+      "population": "Comparable accepted deliverables (with failed-attempt effort included)",
+      "covered": 65,
+      "eligible": 65,
+      "gap_reason": null
+    },
+    "comparison_method": "Matched manual active effort for comparable accepted deliverables. Assisted effort includes preparation and prompting, review, corrections and time spent on failed attempts in the same cohort.",
+    "evidence_ids": [
+      "research-analysis:2026-09:effort-study"
+    ],
+    "estimated_assisted_hours": {
+      "hours": null,
+      "unavailable_reason": "No product estimate is represented for this review."
+    },
+    "productively_redeployed_hours": {
+      "hours": null,
+      "unavailable_reason": "No independently measured redeployment."
+    }
+  },
+  "financial_coverage": {
+    "population": "Comparable manual and assisted external spending windows",
+    "covered": 2,
+    "eligible": 2,
+    "gap_reason": null
+  },
+  "cost_boundary": "incremental",
+  "cost_boundary_description": "Monthly incremental cash expense versus the existing manual workflow: allocated billed credits and new non-labor operating expenditure. Existing licenses and payroll excluded; human effort is netted in returned hours. One-time intervention costs are separate.",
+  "costs": [
+    {
+      "id": "research-analysis:2026-09:billed-credits",
+      "category": "credit_charge",
+      "label": "Billed Copilot Credit expense",
+      "amount": 900,
+      "cadence": "recurring",
+      "allocation": "Recorded amount for this cohort and reporting period.",
+      "evidence_ids": [
+        "research-analysis:2026-09:credit-billing"
+      ]
+    },
+    {
+      "id": "research-analysis:2026-09:other-incremental",
+      "category": "other_non_labor",
+      "label": "Other incremental expense",
+      "amount": 600,
+      "cadence": "recurring",
+      "allocation": "Recorded amount for this cohort and reporting period.",
+      "evidence_ids": [
+        "research-analysis:2026-09:other-spend"
+      ]
+    }
+  ],
+  "gates": [
+    {
+      "id": "research-analysis:2026-09:gate-0",
+      "name": "Deliverable quality",
+      "result": "Pass",
+      "evidence_ids": [
+        "research-analysis:2026-09:quality-audit"
+      ],
+      "condition": "Maintain approved scope and review evidence before changing the workflow."
+    },
+    {
+      "id": "research-analysis:2026-09:gate-1",
+      "name": "Data handling and human fallback",
+      "result": "Pass",
+      "evidence_ids": [
+        "research-analysis:2026-09:fallback-test"
+      ],
+      "condition": "Maintain approved scope and review evidence before changing the workflow."
+    }
+  ],
+  "dependencies": [
+    {
+      "id": "research-analysis:2026-09:dependency",
+      "description": "Manual workflow remains available",
+      "exposure": "Missing source access or rejected draft",
+      "tolerance": "No unreviewed delivery",
+      "fallback": "Return to manual preparation with owner review",
+      "last_tested": "2026-09-15",
+      "evidence_ids": [
+        "research-analysis:2026-09:fallback-test"
+      ]
+    }
+  ],
+  "opportunity": {
+    "id": "research-analysis:2026-09:proposal",
+    "title": "Reduce research rework and monitor consumption",
+    "purpose": "Prove",
+    "proposed_funding": 200,
+    "target_claim_ids": [
+      "research-analysis:2026-09:avoided-expenditure"
+    ],
+    "owner_role": "Fictional pilot owner",
+    "validation_days": 30,
+    "success_criteria": "Maintain quality, compare accepted volume, credits, and active effort.",
+    "decision_gate": "Human approval required; verify marginal economics before expansion.",
+    "expected_outcome": "Better evidence of repeatable economics without weaker acceptance.",
+    "reassessment_trigger": "Next reporting period or material quality or spending change."
+  }
+}

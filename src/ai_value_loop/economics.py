@@ -1,6 +1,6 @@
 """Reproducible benefit calculations. Amounts are USD in one monthly review."""
 from dataclasses import dataclass, field
-from .contracts import Benefit, Review, ClaimNature, Attribution, Rating
+from .contracts import Benefit, CoworkBenefit, CoworkReview, EvidenceReview, ClaimNature, Attribution, Rating
 from .repository import resolve_input
 
 RANK = {Rating.UNKNOWN: 0, Rating.WEAK: 1, Rating.PARTIAL: 2, Rating.STRONG: 3}
@@ -11,7 +11,7 @@ def weakest(ratings) -> Rating:
     return min(ratings, key=RANK.__getitem__) if ratings else Rating.UNKNOWN
 
 
-def evidence_rating(review: Review, ids: list[str]) -> Rating:
+def evidence_rating(review: EvidenceReview, ids: list[str]) -> Rating:
     lookup = {e.id: e.rating for e in review.evidence}
     return weakest(lookup[i] for i in ids)
 
@@ -29,14 +29,14 @@ class BenefitResult:
     included: bool
 
 
-def evaluate_benefit(review: Review, b: Benefit, overrides: dict[str, float] | None = None) -> BenefitResult:
+def evaluate_benefit(review: EvidenceReview, b: Benefit | CoworkBenefit, overrides: dict[str, float] | None = None) -> BenefitResult:
     """Overrides are hypotheses only. They never upgrade recorded evidence."""
     raw = {k: resolve_input(review, ref) for k, ref in b.inputs.items()}
     if overrides and not set(overrides) <= set(raw):
         raise ValueError("Unknown economic override")
     v = {**raw, **(overrides or {})}
     from math import isfinite
-    if any(not isfinite(x) or x < 0 for k, x in v.items() if k not in {"time_saved", "uplift"}):
+    if any(not isfinite(x) or x < 0 for k, x in v.items() if k not in {"time_saved", "uplift", "net_hours_returned"}):
         raise ValueError("Invalid nonnegative economic input")
     if any(not isfinite(x) for x in v.values()):
         raise ValueError("Nonfinite economic input")
@@ -52,6 +52,9 @@ def evaluate_benefit(review: Review, b: Benefit, overrides: dict[str, float] | N
         gross = hours * v["hourly_rate"]
         adjusted = gross * v["realization"]
         formula = "Eligible volume × time saved (hours) × loaded hourly rate × usable capacity fraction"
+    elif b.formula == "aggregate_capacity":
+        gross = adjusted = v["net_hours_returned"] * v["hourly_rate"]
+        formula = "Validated net hours returned × illustrative hourly capacity rate (not cash)"
     elif b.formula == "revenue_contribution":
         gross = v["revenue"]
         adjusted = gross * v["margin"]
@@ -106,40 +109,87 @@ def evaluate_benefit(review: Review, b: Benefit, overrides: dict[str, float] | N
 @dataclass(frozen=True)
 class Economics:
     recurring_cost: float
-    ai_execution_cost: float
-    provider_cost: float
+    ai_execution_cost: float | None
+    provider_cost: float | None
     one_time_cost: float
     attempted: int
     accepted: int
     acceptance_rate: float | None
     cost_per_accepted: float | None
-    estimated_benefit: float
+    estimated_benefit: float | None
     evidence_backed_benefit: float | None
     benefit_to_cost: float | None
     evidence_rating: Rating
     benefits: tuple[BenefitResult, ...]
 
 
-def calculate(review: Review) -> Economics:
+@dataclass(frozen=True)
+class CoworkEconomics(Economics):
+    allocated_credits: int
+    unallocated_credits: int
+    billed_credit_expenditure: float
+    effective_credit_rate: float | None
+    credits_per_accepted_deliverable: float | None
+    incremental_spend_per_accepted_deliverable: float | None
+    cost_boundary: str
+    assisted_human_hours: float
+    net_hours_returned: float | None
+    estimated_assisted_hours: float | None
+    productively_redeployed_hours: float | None
+    effort_measurement_rating: Rating
+    potential_capacity_value: float | None
+    realized_financial_value: float | None
+
+
+def calculate(review: EvidenceReview) -> Economics:
     recurring = sum(c.amount for c in review.costs if c.cadence == "recurring")
     # Synthetic model charges are provider charges, execution includes model + allocated runtime.
-    provider = sum(c.amount for c in review.costs if c.category == "model" and c.cadence == "recurring")
-    execution = sum(c.amount for c in review.costs if c.category in {"model", "infrastructure"} and c.cadence == "recurring")
+    cowork = isinstance(review, CoworkReview)
+    provider = None if cowork else sum(c.amount for c in review.costs if c.category == "model" and c.cadence == "recurring")
+    execution = None if cowork else sum(c.amount for c in review.costs if c.category in {"model", "infrastructure"} and c.cadence == "recurring")
     one_time = sum(c.amount for c in review.costs if c.cadence == "one_time")
     attempted = sum(w.attempted for w in review.work)
     accepted = sum(w.accepted for w in review.work)
     results = tuple(evaluate_benefit(review, b) for b in review.benefits)
     included = [b for b in results if b.included]
-    total = sum(b.adjusted for b in included)
+    total = sum(b.adjusted for b in included) if included else None
     backed_claims = [b.adjusted for b in included if b.evidence_backed]
     backed = sum(backed_claims) if backed_claims else None
     # Conservative decision rating: all included benefits, recurring cost, accepted work.
     supporting = [evidence_rating(review, c.evidence_ids) for c in review.costs if c.cadence == "recurring"]
     supporting += [evidence_rating(review, w.evidence_ids) for w in review.work]
     rating = weakest([*[b.decision_rating for b in included], *supporting])
-    return Economics(recurring, execution, provider, one_time, attempted, accepted,
-                     accepted/attempted if attempted else None, recurring/accepted if accepted else None,
-                     total, backed, total/recurring if recurring else None, rating, results)
+    if isinstance(review, CoworkReview) and not review.work[0].coverage.complete:
+        rating = weakest([rating, Rating.PARTIAL])
+    complete_work = not isinstance(review, CoworkReview) or review.work[0].coverage.complete
+    common = (
+        recurring, execution, provider, one_time, attempted, accepted,
+        accepted/attempted if attempted and complete_work else None,
+        recurring/accepted if accepted and complete_work else None,
+        total, backed, total/recurring if recurring and total is not None else None, rating, results,
+    )
+    if not isinstance(review, CoworkReview):
+        return Economics(*common)
+    effort = review.effort
+    usage = review.consumption
+    credit_cost = sum(c.amount for c in review.costs if c.category == "credit_charge")
+    comparable_credits = usage.coverage.complete and usage.allocation != "unallocated"
+    capacity = next((b.adjusted for claim, b in zip(review.benefits, results) if claim.kind == "capacity"), None)
+    realized = next((b.adjusted for b in results if b.evidence_backed), None)
+    return CoworkEconomics(
+        *common,
+        allocated_credits=usage.allocated_credits, unallocated_credits=usage.unallocated_credits,
+        billed_credit_expenditure=credit_cost,
+        effective_credit_rate=credit_cost/usage.allocated_credits if comparable_credits and usage.allocated_credits else None,
+        credits_per_accepted_deliverable=usage.allocated_credits/accepted if comparable_credits and accepted and complete_work else None,
+        incremental_spend_per_accepted_deliverable=recurring/accepted if review.cost_boundary == "incremental" and accepted and complete_work else None,
+        cost_boundary=review.cost_boundary, assisted_human_hours=effort.assisted_human_hours,
+        net_hours_returned=effort.net_hours_returned if effort.coverage.complete else None,
+        estimated_assisted_hours=effort.estimated_assisted_hours.hours,
+        productively_redeployed_hours=effort.productively_redeployed_hours.hours,
+        effort_measurement_rating=evidence_rating(review, effort.evidence_ids),
+        potential_capacity_value=capacity, realized_financial_value=realized,
+    )
 
 @dataclass(frozen=True)
 class Scenario:
@@ -154,12 +204,12 @@ class Scenario:
 @dataclass(frozen=True)
 class Projection:
     cost: float
-    benefit: float
+    benefit: float | None
     ratio: float | None
     active: bool
 
 
-def project(review: Review, scenario: Scenario) -> Projection:
+def project(review: EvidenceReview, scenario: Scenario) -> Projection:
     base = calculate(review)
     known = {b.id for b in review.benefits}
     if not set(scenario.overrides) <= known:
@@ -167,9 +217,9 @@ def project(review: Review, scenario: Scenario) -> Projection:
     for b in review.benefits:
         if b.id in scenario.overrides and not set(scenario.overrides[b.id]) <= set(b.inputs):
             raise ValueError("Unknown economic input override")
-    benefit = sum(evaluate_benefit(review, b, scenario.overrides.get(b.id)).adjusted for b in review.benefits if b.included)
+    benefits = [evaluate_benefit(review, b, scenario.overrides.get(b.id)).adjusted for b in review.benefits if b.included]
+    benefit = sum(benefits) * scenario.benefit_multiplier if benefits else None
     cost = base.recurring_cost * scenario.cost_multiplier
-    benefit *= scenario.benefit_multiplier
     active = scenario.cost_multiplier != 1 or scenario.benefit_multiplier != 1 or any(
         resolve_input(review, b.inputs[k]) != value for b in review.benefits for k, value in scenario.overrides.get(b.id, {}).items())
-    return Projection(cost, benefit, benefit/cost if cost else None, active)
+    return Projection(cost, benefit, benefit/cost if cost and benefit is not None else None, active)

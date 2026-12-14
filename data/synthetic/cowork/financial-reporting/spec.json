@@ -1,0 +1,26 @@
+{
+  "profile": "cowork",
+  "workload_id": "financial-reporting",
+  "name": "Financial Reporting",
+  "portfolio": "Contoso Cowork pilot",
+  "business_function_id": "finance",
+  "use_case_id": "financial-reporting",
+  "cohort_id": "finance-pilot",
+  "purpose": "Measure delegated preparation of reporting packs in a bounded pilot.",
+  "owners": {
+    "business": "Finance pilot owner",
+    "evidence": "Pilot evidence steward",
+    "technical": "Workplace AI lead",
+    "control": "Risk and controls lead",
+    "decision_authority": "Fictional Contoso Investment Council"
+  },
+  "work_unit": "reporting pack",
+  "acceptance_definition": "Finance reviewer accepts one reconciled pack per reporting case after required controls.",
+  "quality_floor": "Business owner rubric passed.",
+  "system_boundary": "Monthly incremental cash expense versus the existing manual workflow: allocated billed credits and new non-labor operating expenditure. Existing licenses and payroll excluded; human effort is netted in returned hours. One-time intervention costs are separate.",
+  "required_gates": [
+    "Deliverable quality",
+    "Data handling and human fallback"
+  ],
+  "decision_context": "Fictional pilot economics and quality."
+}

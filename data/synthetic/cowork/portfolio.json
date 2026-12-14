@@ -1,0 +1,21 @@
+{
+  "schema_version": "2.1",
+  "portfolio_id": "cowork",
+  "product_id": "microsoft-copilot-cowork",
+  "policy": {
+    "economic_hurdle": 1.5,
+    "evidence_hurdle": "Strong",
+    "investment_budget": 2000
+  },
+  "specs": [
+    "account-briefing/spec.json",
+    "financial-reporting/spec.json",
+    "research-analysis/spec.json"
+  ],
+  "reviews": [
+    "account-briefing/review-2026-09.json",
+    "financial-reporting/review-2026-09.json",
+    "research-analysis/review-2026-09.json",
+    "account-briefing/review-2026-10.json"
+  ]
+}

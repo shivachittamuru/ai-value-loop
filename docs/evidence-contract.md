@@ -83,3 +83,8 @@ The loader checks unique stable IDs, workload-period uniqueness, valid same-revi
 ## Extension points
 
 Add more evidence kinds and formula methods only when a workload requires them. Keep `contracts.py` and `repository.py` independent of the UI. Future versions might add per-input evidence ratings, source timestamps/hashes, decision policy versions, documented materiality, shared resource allocation, individual work-to-trace lineage, actual decision history, authentication, and immutable storage. Do not implement these just to make the demo look enterprise-ready.
+
+The [Cowork v2.1 evidence profile](cowork/portfolio.md) uses the same claim,
+control, decision and reassessment methodology with cohort-period evidence.
+It is a separate synthetic portfolio; the v2.0 agent fixtures and default API
+behavior remain unchanged.

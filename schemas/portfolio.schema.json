@@ -54,6 +54,116 @@
       "title": "ActionRecord",
       "type": "object"
     },
+    "AggregateEffort": {
+      "additionalProperties": false,
+      "properties": {
+        "id": {
+          "title": "Id",
+          "type": "string"
+        },
+        "manual_baseline_hours": {
+          "minimum": 0,
+          "title": "Manual Baseline Hours",
+          "type": "number"
+        },
+        "preparation_and_prompting_hours": {
+          "minimum": 0,
+          "title": "Preparation And Prompting Hours",
+          "type": "number"
+        },
+        "review_hours": {
+          "minimum": 0,
+          "title": "Review Hours",
+          "type": "number"
+        },
+        "correction_hours": {
+          "minimum": 0,
+          "title": "Correction Hours",
+          "type": "number"
+        },
+        "failed_attempt_hours": {
+          "minimum": 0,
+          "title": "Failed Attempt Hours",
+          "type": "number"
+        },
+        "coverage": {
+          "$ref": "#/$defs/Coverage"
+        },
+        "comparison_method": {
+          "minLength": 1,
+          "title": "Comparison Method",
+          "type": "string"
+        },
+        "evidence_ids": {
+          "items": {
+            "type": "string"
+          },
+          "minItems": 1,
+          "title": "Evidence Ids",
+          "type": "array"
+        },
+        "estimated_assisted_hours": {
+          "$ref": "#/$defs/HourObservation"
+        },
+        "productively_redeployed_hours": {
+          "$ref": "#/$defs/HourObservation"
+        }
+      },
+      "required": [
+        "id",
+        "manual_baseline_hours",
+        "preparation_and_prompting_hours",
+        "review_hours",
+        "correction_hours",
+        "failed_attempt_hours",
+        "coverage",
+        "comparison_method",
+        "evidence_ids",
+        "estimated_assisted_hours",
+        "productively_redeployed_hours"
+      ],
+      "title": "AggregateEffort",
+      "type": "object"
+    },
+    "AggregateWork": {
+      "additionalProperties": false,
+      "properties": {
+        "id": {
+          "title": "Id",
+          "type": "string"
+        },
+        "attempted": {
+          "minimum": 0,
+          "title": "Attempted",
+          "type": "integer"
+        },
+        "accepted": {
+          "minimum": 0,
+          "title": "Accepted",
+          "type": "integer"
+        },
+        "coverage": {
+          "$ref": "#/$defs/Coverage"
+        },
+        "evidence_ids": {
+          "items": {
+            "type": "string"
+          },
+          "minItems": 1,
+          "title": "Evidence Ids",
+          "type": "array"
+        }
+      },
+      "required": [
+        "id",
+        "attempted",
+        "accepted",
+        "coverage",
+        "evidence_ids"
+      ],
+      "title": "AggregateWork",
+      "type": "object"
+    },
     "Attribution": {
       "enum": [
         "Unknown",
@@ -89,16 +199,6 @@
         },
         "attribution": {
           "$ref": "#/$defs/Attribution"
-        },
-        "formula": {
-          "enum": [
-            "time_capacity",
-            "revenue_contribution",
-            "conversion_contribution",
-            "avoided_cost"
-          ],
-          "title": "Formula",
-          "type": "string"
         },
         "inputs": {
           "additionalProperties": {
@@ -138,6 +238,16 @@
         "limitations": {
           "title": "Limitations",
           "type": "string"
+        },
+        "formula": {
+          "enum": [
+            "time_capacity",
+            "revenue_contribution",
+            "conversion_contribution",
+            "avoided_cost"
+          ],
+          "title": "Formula",
+          "type": "string"
         }
       },
       "required": [
@@ -146,14 +256,14 @@
         "kind",
         "nature",
         "attribution",
-        "formula",
         "inputs",
         "outcome_ids",
         "evidence_ids",
         "included",
         "overlap_group",
         "inclusion_rationale",
-        "limitations"
+        "limitations",
+        "formula"
       ],
       "title": "Benefit",
       "type": "object"
@@ -233,6 +343,537 @@
         "evidence_ids"
       ],
       "title": "CostItem",
+      "type": "object"
+    },
+    "Coverage": {
+      "additionalProperties": false,
+      "properties": {
+        "population": {
+          "minLength": 1,
+          "title": "Population",
+          "type": "string"
+        },
+        "covered": {
+          "minimum": 0,
+          "title": "Covered",
+          "type": "integer"
+        },
+        "eligible": {
+          "minimum": 0,
+          "title": "Eligible",
+          "type": "integer"
+        },
+        "gap_reason": {
+          "anyOf": [
+            {
+              "minLength": 1,
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Gap Reason"
+        }
+      },
+      "required": [
+        "population",
+        "covered",
+        "eligible"
+      ],
+      "title": "Coverage",
+      "type": "object"
+    },
+    "CoworkBenefit": {
+      "additionalProperties": false,
+      "properties": {
+        "id": {
+          "title": "Id",
+          "type": "string"
+        },
+        "label": {
+          "title": "Label",
+          "type": "string"
+        },
+        "kind": {
+          "enum": [
+            "capacity",
+            "revenue_contribution",
+            "avoided_cost"
+          ],
+          "title": "Kind",
+          "type": "string"
+        },
+        "nature": {
+          "$ref": "#/$defs/ClaimNature"
+        },
+        "attribution": {
+          "$ref": "#/$defs/Attribution"
+        },
+        "inputs": {
+          "additionalProperties": {
+            "$ref": "#/$defs/InputRef"
+          },
+          "title": "Inputs",
+          "type": "object"
+        },
+        "outcome_ids": {
+          "items": {
+            "type": "string"
+          },
+          "minItems": 1,
+          "title": "Outcome Ids",
+          "type": "array"
+        },
+        "evidence_ids": {
+          "items": {
+            "type": "string"
+          },
+          "minItems": 1,
+          "title": "Evidence Ids",
+          "type": "array"
+        },
+        "included": {
+          "title": "Included",
+          "type": "boolean"
+        },
+        "overlap_group": {
+          "title": "Overlap Group",
+          "type": "string"
+        },
+        "inclusion_rationale": {
+          "title": "Inclusion Rationale",
+          "type": "string"
+        },
+        "limitations": {
+          "title": "Limitations",
+          "type": "string"
+        },
+        "formula": {
+          "enum": [
+            "aggregate_capacity",
+            "avoided_cost"
+          ],
+          "title": "Formula",
+          "type": "string"
+        }
+      },
+      "required": [
+        "id",
+        "label",
+        "kind",
+        "nature",
+        "attribution",
+        "inputs",
+        "outcome_ids",
+        "evidence_ids",
+        "included",
+        "overlap_group",
+        "inclusion_rationale",
+        "limitations",
+        "formula"
+      ],
+      "title": "CoworkBenefit",
+      "type": "object"
+    },
+    "CoworkCostItem": {
+      "additionalProperties": false,
+      "properties": {
+        "id": {
+          "title": "Id",
+          "type": "string"
+        },
+        "label": {
+          "title": "Label",
+          "type": "string"
+        },
+        "category": {
+          "enum": [
+            "credit_charge",
+            "other_non_labor",
+            "license",
+            "human_labor"
+          ],
+          "title": "Category",
+          "type": "string"
+        },
+        "amount": {
+          "minimum": 0,
+          "title": "Amount",
+          "type": "number"
+        },
+        "cadence": {
+          "enum": [
+            "recurring",
+            "one_time"
+          ],
+          "title": "Cadence",
+          "type": "string"
+        },
+        "allocation": {
+          "minLength": 1,
+          "title": "Allocation",
+          "type": "string"
+        },
+        "evidence_ids": {
+          "items": {
+            "type": "string"
+          },
+          "minItems": 1,
+          "title": "Evidence Ids",
+          "type": "array"
+        }
+      },
+      "required": [
+        "id",
+        "label",
+        "category",
+        "amount",
+        "cadence",
+        "allocation",
+        "evidence_ids"
+      ],
+      "title": "CoworkCostItem",
+      "type": "object"
+    },
+    "CoworkReview": {
+      "additionalProperties": false,
+      "properties": {
+        "review_id": {
+          "title": "Review Id",
+          "type": "string"
+        },
+        "workload_id": {
+          "title": "Workload Id",
+          "type": "string"
+        },
+        "period": {
+          "pattern": "^\\d{4}-(0[1-9]|1[0-2])$",
+          "title": "Period",
+          "type": "string"
+        },
+        "currency": {
+          "const": "USD",
+          "default": "USD",
+          "title": "Currency",
+          "type": "string"
+        },
+        "synthetic": {
+          "const": true,
+          "default": true,
+          "title": "Synthetic",
+          "type": "boolean"
+        },
+        "evidence": {
+          "items": {
+            "$ref": "#/$defs/EvidenceRecord"
+          },
+          "minItems": 1,
+          "title": "Evidence",
+          "type": "array"
+        },
+        "outcomes": {
+          "items": {
+            "$ref": "#/$defs/Outcome"
+          },
+          "minItems": 1,
+          "title": "Outcomes",
+          "type": "array"
+        },
+        "gates": {
+          "items": {
+            "$ref": "#/$defs/Gate"
+          },
+          "minItems": 1,
+          "title": "Gates",
+          "type": "array"
+        },
+        "dependencies": {
+          "items": {
+            "$ref": "#/$defs/Dependency"
+          },
+          "minItems": 1,
+          "title": "Dependencies",
+          "type": "array"
+        },
+        "opportunity": {
+          "$ref": "#/$defs/Opportunity"
+        },
+        "decision": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/DecisionRecord"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null
+        },
+        "action": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/ActionRecord"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null
+        },
+        "reassessment": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/Reassessment"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null
+        },
+        "profile": {
+          "const": "cowork",
+          "title": "Profile",
+          "type": "string"
+        },
+        "granularity": {
+          "const": "cohort_period",
+          "title": "Granularity",
+          "type": "string"
+        },
+        "work": {
+          "items": {
+            "$ref": "#/$defs/AggregateWork"
+          },
+          "maxItems": 1,
+          "minItems": 1,
+          "title": "Work",
+          "type": "array"
+        },
+        "costs": {
+          "items": {
+            "$ref": "#/$defs/CoworkCostItem"
+          },
+          "minItems": 1,
+          "title": "Costs",
+          "type": "array"
+        },
+        "benefits": {
+          "items": {
+            "$ref": "#/$defs/CoworkBenefit"
+          },
+          "title": "Benefits",
+          "type": "array"
+        },
+        "cost_boundary": {
+          "enum": [
+            "incremental",
+            "full"
+          ],
+          "title": "Cost Boundary",
+          "type": "string"
+        },
+        "cost_boundary_description": {
+          "minLength": 1,
+          "title": "Cost Boundary Description",
+          "type": "string"
+        },
+        "consumption": {
+          "$ref": "#/$defs/CreditConsumption"
+        },
+        "effort": {
+          "$ref": "#/$defs/AggregateEffort"
+        },
+        "financial_coverage": {
+          "$ref": "#/$defs/Coverage"
+        }
+      },
+      "required": [
+        "review_id",
+        "workload_id",
+        "period",
+        "evidence",
+        "outcomes",
+        "gates",
+        "dependencies",
+        "opportunity",
+        "profile",
+        "granularity",
+        "work",
+        "costs",
+        "benefits",
+        "cost_boundary",
+        "cost_boundary_description",
+        "consumption",
+        "effort",
+        "financial_coverage"
+      ],
+      "title": "CoworkReview",
+      "type": "object"
+    },
+    "CoworkWorkloadSpec": {
+      "additionalProperties": false,
+      "properties": {
+        "workload_id": {
+          "title": "Workload Id",
+          "type": "string"
+        },
+        "name": {
+          "title": "Name",
+          "type": "string"
+        },
+        "portfolio": {
+          "title": "Portfolio",
+          "type": "string"
+        },
+        "purpose": {
+          "title": "Purpose",
+          "type": "string"
+        },
+        "mandatory": {
+          "default": false,
+          "title": "Mandatory",
+          "type": "boolean"
+        },
+        "owners": {
+          "$ref": "#/$defs/Owners"
+        },
+        "work_unit": {
+          "title": "Work Unit",
+          "type": "string"
+        },
+        "acceptance_definition": {
+          "title": "Acceptance Definition",
+          "type": "string"
+        },
+        "quality_floor": {
+          "title": "Quality Floor",
+          "type": "string"
+        },
+        "system_boundary": {
+          "title": "System Boundary",
+          "type": "string"
+        },
+        "required_gates": {
+          "items": {
+            "type": "string"
+          },
+          "minItems": 1,
+          "title": "Required Gates",
+          "type": "array"
+        },
+        "decision_context": {
+          "title": "Decision Context",
+          "type": "string"
+        },
+        "profile": {
+          "const": "cowork",
+          "title": "Profile",
+          "type": "string"
+        },
+        "business_function_id": {
+          "minLength": 1,
+          "title": "Business Function Id",
+          "type": "string"
+        },
+        "use_case_id": {
+          "minLength": 1,
+          "title": "Use Case Id",
+          "type": "string"
+        },
+        "cohort_id": {
+          "minLength": 1,
+          "title": "Cohort Id",
+          "type": "string"
+        }
+      },
+      "required": [
+        "workload_id",
+        "name",
+        "portfolio",
+        "purpose",
+        "owners",
+        "work_unit",
+        "acceptance_definition",
+        "quality_floor",
+        "system_boundary",
+        "required_gates",
+        "decision_context",
+        "profile",
+        "business_function_id",
+        "use_case_id",
+        "cohort_id"
+      ],
+      "title": "CoworkWorkloadSpec",
+      "type": "object"
+    },
+    "CreditConsumption": {
+      "additionalProperties": false,
+      "properties": {
+        "id": {
+          "title": "Id",
+          "type": "string"
+        },
+        "meter": {
+          "const": "copilot_credits",
+          "title": "Meter",
+          "type": "string"
+        },
+        "total_credits": {
+          "minimum": 0,
+          "title": "Total Credits",
+          "type": "integer"
+        },
+        "allocated_credits": {
+          "minimum": 0,
+          "title": "Allocated Credits",
+          "type": "integer"
+        },
+        "unallocated_credits": {
+          "minimum": 0,
+          "title": "Unallocated Credits",
+          "type": "integer"
+        },
+        "allocation": {
+          "enum": [
+            "direct_aggregate",
+            "estimated_allocation",
+            "unallocated"
+          ],
+          "title": "Allocation",
+          "type": "string"
+        },
+        "allocation_method": {
+          "minLength": 1,
+          "title": "Allocation Method",
+          "type": "string"
+        },
+        "coverage": {
+          "$ref": "#/$defs/Coverage"
+        },
+        "evidence_ids": {
+          "items": {
+            "type": "string"
+          },
+          "minItems": 1,
+          "title": "Evidence Ids",
+          "type": "array"
+        }
+      },
+      "required": [
+        "id",
+        "meter",
+        "total_credits",
+        "allocated_credits",
+        "unallocated_credits",
+        "allocation",
+        "allocation_method",
+        "coverage",
+        "evidence_ids"
+      ],
+      "title": "CreditConsumption",
       "type": "object"
     },
     "DecisionRecord": {
@@ -520,6 +1161,48 @@
       ],
       "title": "GateResult",
       "type": "string"
+    },
+    "HourObservation": {
+      "additionalProperties": false,
+      "properties": {
+        "hours": {
+          "anyOf": [
+            {
+              "minimum": 0,
+              "type": "number"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "title": "Hours"
+        },
+        "evidence_ids": {
+          "items": {
+            "type": "string"
+          },
+          "title": "Evidence Ids",
+          "type": "array"
+        },
+        "unavailable_reason": {
+          "anyOf": [
+            {
+              "minLength": 1,
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Unavailable Reason"
+        }
+      },
+      "required": [
+        "hours"
+      ],
+      "title": "HourObservation",
+      "type": "object"
     },
     "InputRef": {
       "additionalProperties": false,
@@ -885,44 +1568,12 @@
           "title": "Evidence",
           "type": "array"
         },
-        "executions": {
-          "items": {
-            "$ref": "#/$defs/Execution"
-          },
-          "minItems": 1,
-          "title": "Executions",
-          "type": "array"
-        },
-        "work": {
-          "items": {
-            "$ref": "#/$defs/Work"
-          },
-          "minItems": 1,
-          "title": "Work",
-          "type": "array"
-        },
-        "costs": {
-          "items": {
-            "$ref": "#/$defs/CostItem"
-          },
-          "minItems": 1,
-          "title": "Costs",
-          "type": "array"
-        },
         "outcomes": {
           "items": {
             "$ref": "#/$defs/Outcome"
           },
           "minItems": 1,
           "title": "Outcomes",
-          "type": "array"
-        },
-        "benefits": {
-          "items": {
-            "$ref": "#/$defs/Benefit"
-          },
-          "minItems": 1,
-          "title": "Benefits",
           "type": "array"
         },
         "gates": {
@@ -976,6 +1627,38 @@
             }
           ],
           "default": null
+        },
+        "executions": {
+          "items": {
+            "$ref": "#/$defs/Execution"
+          },
+          "minItems": 1,
+          "title": "Executions",
+          "type": "array"
+        },
+        "work": {
+          "items": {
+            "$ref": "#/$defs/Work"
+          },
+          "minItems": 1,
+          "title": "Work",
+          "type": "array"
+        },
+        "costs": {
+          "items": {
+            "$ref": "#/$defs/CostItem"
+          },
+          "minItems": 1,
+          "title": "Costs",
+          "type": "array"
+        },
+        "benefits": {
+          "items": {
+            "$ref": "#/$defs/Benefit"
+          },
+          "minItems": 1,
+          "title": "Benefits",
+          "type": "array"
         }
       },
       "required": [
@@ -983,14 +1666,14 @@
         "workload_id",
         "period",
         "evidence",
+        "outcomes",
+        "gates",
+        "dependencies",
+        "opportunity",
         "executions",
         "work",
         "costs",
-        "outcomes",
-        "benefits",
-        "gates",
-        "dependencies",
-        "opportunity"
+        "benefits"
       ],
       "title": "Review",
       "type": "object"
@@ -1121,9 +1804,30 @@
   "additionalProperties": false,
   "properties": {
     "schema_version": {
-      "const": "2.0",
       "default": "2.0",
+      "enum": [
+        "2.0",
+        "2.1"
+      ],
       "title": "Schema Version",
+      "type": "string"
+    },
+    "portfolio_id": {
+      "default": "enterprise-agents",
+      "enum": [
+        "enterprise-agents",
+        "cowork"
+      ],
+      "title": "Portfolio Id",
+      "type": "string"
+    },
+    "product_id": {
+      "default": "enterprise-agents",
+      "enum": [
+        "enterprise-agents",
+        "microsoft-copilot-cowork"
+      ],
+      "title": "Product Id",
       "type": "string"
     },
     "policy": {
@@ -1131,7 +1835,14 @@
     },
     "specs": {
       "items": {
-        "$ref": "#/$defs/WorkloadSpec"
+        "anyOf": [
+          {
+            "$ref": "#/$defs/WorkloadSpec"
+          },
+          {
+            "$ref": "#/$defs/CoworkWorkloadSpec"
+          }
+        ]
       },
       "minItems": 1,
       "title": "Specs",
@@ -1139,7 +1850,14 @@
     },
     "reviews": {
       "items": {
-        "$ref": "#/$defs/Review"
+        "anyOf": [
+          {
+            "$ref": "#/$defs/Review"
+          },
+          {
+            "$ref": "#/$defs/CoworkReview"
+          }
+        ]
       },
       "minItems": 1,
       "title": "Reviews",

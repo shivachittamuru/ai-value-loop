@@ -1,7 +1,7 @@
 """Actual typed evidence links, not merely a sequence of report pages."""
 from dataclasses import dataclass
 from collections import defaultdict
-from .contracts import Portfolio
+from .contracts import AggregateWork, CostItem, CoworkReview, Portfolio, Review, Work
 from .economics import calculate
 from .decisions import assess
 
@@ -45,16 +45,44 @@ class EvidenceChain:
             node(r, eid, "Decision", "Current decision assessment", {"quadrant": decision.quadrant, "recommendation": decision.recommended_action, "reasons": list(decision.reasons), "benefit_to_cost": eco.benefit_to_cost, "evidence_rating": eco.evidence_rating.value})
             for x in r.evidence:
                 node(r, x.id, "Source evidence", f"{x.kind}: {x.source_record}", x.model_dump(mode="json"))
-            for x in r.executions:
-                node(r, x.id, "Execution", x.label, x.model_dump(mode="json")); evidence_links(r, x, x.evidence_ids); edge(wid, x.id, "defined system boundary")
+            if isinstance(r, Review):
+                for x in r.executions:
+                    node(r, x.id, "Execution", x.label, x.model_dump(mode="json")); evidence_links(r, x, x.evidence_ids); edge(wid, x.id, "defined system boundary")
+            else:
+                usage, effort = r.consumption, r.effort
+                node(r, usage.id, "Consumption", "Copilot Credits (aggregate)",
+                     {**usage.model_dump(mode="json"), "granularity": r.granularity})
+                evidence_links(r, usage, usage.evidence_ids, "reports aggregate credit allocation")
+                edge(wid, usage.id, "review scope (no task-level correlation)")
+                edge(usage.id, eid, "aggregate consumption context, not billed expense")
+                node(r, effort.id, "Human effort", "Comparable aggregate human effort", {
+                    **effort.model_dump(mode="json"), "granularity": r.granularity,
+                    "assisted_human_hours": effort.assisted_human_hours,
+                    "net_hours_returned": effort.net_hours_returned if effort.coverage.complete else None,
+                })
+                evidence_links(r, effort, effort.evidence_ids, "measures comparable active effort")
+                for i in effort.estimated_assisted_hours.evidence_ids:
+                    edge(i, eid, "estimated assistance context, not a formula input")
+                for i in effort.productively_redeployed_hours.evidence_ids:
+                    edge(i, eid, "redeployment context, not a financial claim")
+                edge(wid, effort.id, "review scope")
             for x in r.work:
-                node(r, x.id, "Accepted work", f"{x.accepted:,} accepted / {x.attempted:,} attempted", {**x.model_dump(mode="json"), "acceptance_definition": spec.acceptance_definition, "quality_floor": spec.quality_floor}); evidence_links(r, x, x.evidence_ids)
+                detail = {**x.model_dump(mode="json"), "acceptance_definition": spec.acceptance_definition, "quality_floor": spec.quality_floor}
+                if isinstance(x, AggregateWork):
+                    detail["granularity"] = "cohort_period"
+                node(r, x.id, "Accepted work", f"{x.accepted:,} accepted / {x.attempted:,} attempted", detail); evidence_links(r, x, x.evidence_ids)
                 edge(wid, x.id, "defines work and acceptance standard")
-                for i in x.execution_ids: edge(i, x.id, "contributes to work batch")
+                if isinstance(x, Work):
+                    for i in x.execution_ids: edge(i, x.id, "contributes to work batch")
                 edge(x.id, eid, "acceptance evidence")
             for x in r.costs:
-                node(r, x.id, "Cost", f"{x.label} — ${x.amount:,.0f}", x.model_dump(mode="json")); evidence_links(r, x, x.evidence_ids)
-                for i in x.execution_ids: edge(i, x.id, "allocated execution cost")
+                detail = x.model_dump(mode="json")
+                if isinstance(r, CoworkReview):
+                    detail["cost_boundary"] = r.cost_boundary
+                    detail["cost_boundary_description"] = r.cost_boundary_description
+                node(r, x.id, "Cost", f"{x.label} — ${x.amount:,.0f}", detail); evidence_links(r, x, x.evidence_ids)
+                if isinstance(x, CostItem):
+                    for i in x.execution_ids: edge(i, x.id, "allocated execution cost")
                 edge(x.id, eid, "recurring cost basis" if x.cadence == "recurring" else "one-time context (excluded from monthly ratio)")
             for x in r.outcomes:
                 node(r, x.id, "Outcome", x.label, {**x.model_dump(mode="json"), "improvement": x.improvement})

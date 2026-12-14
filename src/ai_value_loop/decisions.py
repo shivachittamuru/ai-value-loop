@@ -1,6 +1,6 @@
 """Transparent candidate assessment; never authorizes spending."""
 from dataclasses import dataclass
-from .contracts import WorkloadSpec, Review, Policy, Rating, GateResult
+from .contracts import WorkloadSpec, EvidenceReview, Policy, Rating, GateResult
 from .economics import Economics, Projection, calculate, RANK
 
 @dataclass(frozen=True)
@@ -12,7 +12,7 @@ class Assessment:
     hypothetical: bool
 
 
-def assess(spec: WorkloadSpec, review: Review, policy: Policy, projection: Projection | None = None) -> Assessment:
+def assess(spec: WorkloadSpec, review: EvidenceReview, policy: Policy, projection: Projection | None = None) -> Assessment:
     econ = calculate(review)
     ratio = projection.ratio if projection else econ.benefit_to_cost
     hypothetical = bool(projection and projection.active)

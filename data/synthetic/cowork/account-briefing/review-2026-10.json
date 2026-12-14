@@ -1,0 +1,366 @@
+{
+  "profile": "cowork",
+  "granularity": "cohort_period",
+  "review_id": "account-briefing:2026-10",
+  "workload_id": "account-briefing",
+  "period": "2026-10",
+  "currency": "USD",
+  "synthetic": true,
+  "evidence": [
+    {
+      "id": "account-briefing:2026-10:acceptance-audit",
+      "kind": "Acceptance audit",
+      "source_system": "Pilot deliverable register",
+      "source_record": "account-briefing:2026-10:acceptance-audit",
+      "owner_role": "Fictional Contoso evidence steward",
+      "rating": "Strong",
+      "rating_rationale": "Reconciled within the fictional pilot and reporting scope.",
+      "facts": {
+        "attempted": 100,
+        "accepted": 90
+      },
+      "notes": "Accepted only after owner rubric and sign-off; rejected and abandoned attempts remain in the denominator."
+    },
+    {
+      "id": "account-briefing:2026-10:credit-usage",
+      "kind": "Credit usage",
+      "source_system": "Synthetic aggregate usage and allocation register",
+      "source_record": "account-briefing:2026-10:credit-usage",
+      "owner_role": "Fictional Contoso evidence steward",
+      "rating": "Strong",
+      "rating_rationale": "Reconciled within the fictional pilot and reporting scope.",
+      "facts": {
+        "total_credits": 45000,
+        "allocated_credits": 45000,
+        "unallocated_credits": 0
+      },
+      "notes": "Period-level usage includes retries and failed attempts. No task or session correlation."
+    },
+    {
+      "id": "account-briefing:2026-10:credit-billing",
+      "kind": "Credit billing",
+      "source_system": "Synthetic billing reconciliation",
+      "source_record": "account-briefing:2026-10:credit-billing",
+      "owner_role": "Fictional Contoso evidence steward",
+      "rating": "Strong",
+      "rating_rationale": "Reconciled within the fictional pilot and reporting scope.",
+      "facts": {
+        "amount": 450
+      },
+      "notes": "Fictional billed expense allocated to the cohort, not a usage-export currency field."
+    },
+    {
+      "id": "account-briefing:2026-10:other-spend",
+      "kind": "Delivery expenditure",
+      "source_system": "Synthetic accounts payable",
+      "source_record": "account-briefing:2026-10:other-spend",
+      "owner_role": "Fictional Contoso evidence steward",
+      "rating": "Strong",
+      "rating_rationale": "Reconciled within the fictional pilot and reporting scope.",
+      "facts": {
+        "amount": 250
+      },
+      "notes": "Incremental non-labor service expense; excludes the external expense used for the avoided-cost comparison."
+    },
+    {
+      "id": "account-briefing:2026-10:effort-study",
+      "kind": "Effort study",
+      "source_system": "Synthetic paired active-time study",
+      "source_record": "account-briefing:2026-10:effort-study",
+      "owner_role": "Fictional Contoso evidence steward",
+      "rating": "Strong",
+      "rating_rationale": "Reconciled within the fictional pilot and reporting scope.",
+      "facts": {
+        "manual_baseline_hours": 180,
+        "baseline": 180,
+        "current": 50,
+        "preparation_and_prompting_hours": 16,
+        "review_hours": 20,
+        "correction_hours": 10,
+        "failed_attempt_hours": 4
+      },
+      "notes": "Matched manual active effort for comparable accepted deliverables. Assisted effort includes preparation and prompting, review, corrections and time spent on failed attempts in the same cohort."
+    },
+    {
+      "id": "account-briefing:2026-10:effort-attribution",
+      "kind": "Effort attribution",
+      "source_system": "Synthetic pilot comparison protocol",
+      "source_record": "account-briefing:2026-10:effort-attribution",
+      "owner_role": "Fictional Contoso evidence steward",
+      "rating": "Strong",
+      "rating_rationale": "Reconciled within the fictional pilot and reporting scope.",
+      "facts": {},
+      "notes": "Matched deliverable mix, quality and accepted volume. Counterfactual is a comparable manual process, not elapsed time."
+    },
+    {
+      "id": "account-briefing:2026-10:capacity-rate",
+      "kind": "Capacity rate",
+      "source_system": "Synthetic finance valuation assumption",
+      "source_record": "account-briefing:2026-10:capacity-rate",
+      "owner_role": "Fictional Contoso evidence steward",
+      "rating": "Strong",
+      "rating_rationale": "Reconciled within the fictional pilot and reporting scope.",
+      "facts": {
+        "hourly_rate": 75
+      },
+      "notes": "Illustrative USD per active hour returned; does not establish redeployment or cash savings."
+    },
+    {
+      "id": "account-briefing:2026-10:quality-audit",
+      "kind": "Control",
+      "source_system": "Synthetic quality and acceptance audit",
+      "source_record": "account-briefing:2026-10:quality-audit",
+      "owner_role": "Fictional Contoso evidence steward",
+      "rating": "Strong",
+      "rating_rationale": "Reconciled within the fictional pilot and reporting scope.",
+      "facts": {},
+      "notes": "Internal normalized synthetic evidence."
+    },
+    {
+      "id": "account-briefing:2026-10:fallback-test",
+      "kind": "Control",
+      "source_system": "Synthetic risk and fallback review",
+      "source_record": "account-briefing:2026-10:fallback-test",
+      "owner_role": "Fictional Contoso evidence steward",
+      "rating": "Strong",
+      "rating_rationale": "Reconciled within the fictional pilot and reporting scope.",
+      "facts": {},
+      "notes": "Fictional check of data scope, owner approval, credit monitoring, and tested manual fallback."
+    },
+    {
+      "id": "account-briefing:2026-10:closeout",
+      "kind": "Delivery expenditure",
+      "source_system": "Synthetic project closeout",
+      "source_record": "account-briefing:2026-10:closeout",
+      "owner_role": "Fictional Contoso evidence steward",
+      "rating": "Strong",
+      "rating_rationale": "Reconciled within the fictional pilot and reporting scope.",
+      "facts": {
+        "amount": 150
+      },
+      "notes": "Internal normalized synthetic evidence."
+    }
+  ],
+  "outcomes": [
+    {
+      "id": "account-briefing:2026-10:effort-comparison",
+      "label": "Comparable active human effort",
+      "baseline": 180,
+      "current": 50,
+      "unit": "hours",
+      "direction": "decrease",
+      "method": "Matched manual active effort for comparable accepted deliverables. Assisted effort includes preparation and prompting, review, corrections and time spent on failed attempts in the same cohort.",
+      "attribution": "Attributed",
+      "work_ids": [
+        "account-briefing:2026-10:deliverables"
+      ],
+      "measurement_evidence_ids": [
+        "account-briefing:2026-10:effort-study"
+      ],
+      "attribution_evidence_ids": [
+        "account-briefing:2026-10:effort-attribution"
+      ]
+    }
+  ],
+  "benefits": [
+    {
+      "id": "account-briefing:2026-10:capacity-value",
+      "label": "Potential capacity value",
+      "kind": "capacity",
+      "nature": "Potential",
+      "attribution": "Attributed",
+      "formula": "aggregate_capacity",
+      "inputs": {
+        "net_hours_returned": {
+          "source_id": "account-briefing:2026-10:human-effort",
+          "field": "net_hours_returned",
+          "label": "Validated aggregate net hours returned",
+          "unit": "hours"
+        },
+        "hourly_rate": {
+          "source_id": "account-briefing:2026-10:capacity-rate",
+          "field": "hourly_rate",
+          "label": "Illustrative hourly capacity rate",
+          "unit": "USD/hour"
+        }
+      },
+      "outcome_ids": [
+        "account-briefing:2026-10:effort-comparison"
+      ],
+      "evidence_ids": [
+        "account-briefing:2026-10:capacity-rate"
+      ],
+      "included": true,
+      "overlap_group": "delivery-efficiency",
+      "inclusion_rationale": "Capacity hypothesis only; no substantiated financial realization.",
+      "limitations": "Returned hours are not proof of productive redeployment or financial realization."
+    }
+  ],
+  "work": [
+    {
+      "id": "account-briefing:2026-10:deliverables",
+      "attempted": 100,
+      "accepted": 90,
+      "evidence_ids": [
+        "account-briefing:2026-10:acceptance-audit"
+      ],
+      "coverage": {
+        "population": "Delegated attempts in cohort",
+        "covered": 100,
+        "eligible": 100,
+        "gap_reason": null
+      }
+    }
+  ],
+  "consumption": {
+    "id": "account-briefing:2026-10:consumption",
+    "meter": "copilot_credits",
+    "total_credits": 45000,
+    "allocated_credits": 45000,
+    "unallocated_credits": 0,
+    "allocation": "direct_aggregate",
+    "allocation_method": "Cohort-period total from a dedicated pilot usage scope.",
+    "coverage": {
+      "population": "Reconciled usage periods in source billing scope",
+      "covered": 1,
+      "eligible": 1,
+      "gap_reason": null
+    },
+    "evidence_ids": [
+      "account-briefing:2026-10:credit-usage"
+    ]
+  },
+  "effort": {
+    "id": "account-briefing:2026-10:human-effort",
+    "manual_baseline_hours": 180,
+    "preparation_and_prompting_hours": 16,
+    "review_hours": 20,
+    "correction_hours": 10,
+    "failed_attempt_hours": 4,
+    "coverage": {
+      "population": "Comparable accepted deliverables (with failed-attempt effort included)",
+      "covered": 90,
+      "eligible": 90,
+      "gap_reason": null
+    },
+    "comparison_method": "Matched manual active effort for comparable accepted deliverables. Assisted effort includes preparation and prompting, review, corrections and time spent on failed attempts in the same cohort.",
+    "evidence_ids": [
+      "account-briefing:2026-10:effort-study"
+    ],
+    "estimated_assisted_hours": {
+      "hours": null,
+      "unavailable_reason": "No product estimate is represented for this review."
+    },
+    "productively_redeployed_hours": {
+      "hours": null,
+      "unavailable_reason": "No independently measured redeployment."
+    }
+  },
+  "financial_coverage": {
+    "population": "Comparable manual and assisted external spending windows",
+    "covered": 0,
+    "eligible": 2,
+    "gap_reason": "No reconciled finance comparison; realization unknown."
+  },
+  "cost_boundary": "incremental",
+  "cost_boundary_description": "Monthly incremental cash expense versus the existing manual workflow: allocated billed credits and new non-labor operating expenditure. Existing licenses and payroll excluded; human effort is netted in returned hours. One-time intervention costs are separate.",
+  "costs": [
+    {
+      "id": "account-briefing:2026-10:billed-credits",
+      "category": "credit_charge",
+      "label": "Billed Copilot Credit expense",
+      "amount": 450,
+      "cadence": "recurring",
+      "allocation": "Recorded amount for this cohort and reporting period.",
+      "evidence_ids": [
+        "account-briefing:2026-10:credit-billing"
+      ]
+    },
+    {
+      "id": "account-briefing:2026-10:other-incremental",
+      "category": "other_non_labor",
+      "label": "Other incremental expense",
+      "amount": 250,
+      "cadence": "recurring",
+      "allocation": "Recorded amount for this cohort and reporting period.",
+      "evidence_ids": [
+        "account-briefing:2026-10:other-spend"
+      ]
+    },
+    {
+      "id": "account-briefing:2026-10:workflow-improvement",
+      "category": "other_non_labor",
+      "label": "One-time workflow improvement",
+      "amount": 150,
+      "cadence": "one_time",
+      "allocation": "Recorded amount for this cohort and reporting period.",
+      "evidence_ids": [
+        "account-briefing:2026-10:closeout"
+      ]
+    }
+  ],
+  "gates": [
+    {
+      "id": "account-briefing:2026-10:gate-0",
+      "name": "Deliverable quality",
+      "result": "Pass",
+      "evidence_ids": [
+        "account-briefing:2026-10:quality-audit"
+      ],
+      "condition": "Maintain approved scope and review evidence before changing the workflow."
+    },
+    {
+      "id": "account-briefing:2026-10:gate-1",
+      "name": "Data handling and human fallback",
+      "result": "Pass",
+      "evidence_ids": [
+        "account-briefing:2026-10:fallback-test"
+      ],
+      "condition": "Maintain approved scope and review evidence before changing the workflow."
+    }
+  ],
+  "dependencies": [
+    {
+      "id": "account-briefing:2026-10:dependency",
+      "description": "Manual workflow remains available",
+      "exposure": "Missing source access or rejected draft",
+      "tolerance": "No unreviewed delivery",
+      "fallback": "Return to manual preparation with owner review",
+      "last_tested": "2026-10-15",
+      "evidence_ids": [
+        "account-briefing:2026-10:fallback-test"
+      ]
+    }
+  ],
+  "opportunity": {
+    "id": "account-briefing:2026-10:proposal",
+    "title": "Validate productive redeployment and finance evidence",
+    "purpose": "Prove",
+    "proposed_funding": 200,
+    "target_claim_ids": [
+      "account-briefing:2026-10:capacity-value"
+    ],
+    "owner_role": "Fictional pilot owner",
+    "validation_days": 30,
+    "success_criteria": "Maintain quality, compare accepted volume, credits, and active effort.",
+    "decision_gate": "Human approval required; verify marginal economics before expansion.",
+    "expected_outcome": "Better evidence of repeatable economics without weaker acceptance.",
+    "reassessment_trigger": "Next reporting period or material quality or spending change."
+  },
+  "reassessment": {
+    "id": "account-briefing:2026-10:reassessment",
+    "previous_review_id": "account-briefing:2026-09",
+    "action_id": "account-briefing:2026-09:action",
+    "trigger": "Next reporting period after approved workflow improvement",
+    "result": "More accepted briefs and net hours returned with lower recurring incremental spend. Financial realization remains unknown.",
+    "action_status": "Completed",
+    "actual_one_time_cost": 150,
+    "criteria_result": "Acceptance improved from 80% to 90%; quality gate passed. No expansion authorization.",
+    "evidence_ids": [
+      "account-briefing:2026-10:closeout",
+      "account-briefing:2026-10:acceptance-audit",
+      "account-briefing:2026-10:effort-study",
+      "account-briefing:2026-10:quality-audit"
+    ]
+  }
+}

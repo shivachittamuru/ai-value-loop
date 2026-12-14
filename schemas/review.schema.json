@@ -90,16 +90,6 @@
         "attribution": {
           "$ref": "#/$defs/Attribution"
         },
-        "formula": {
-          "enum": [
-            "time_capacity",
-            "revenue_contribution",
-            "conversion_contribution",
-            "avoided_cost"
-          ],
-          "title": "Formula",
-          "type": "string"
-        },
         "inputs": {
           "additionalProperties": {
             "$ref": "#/$defs/InputRef"
@@ -138,6 +128,16 @@
         "limitations": {
           "title": "Limitations",
           "type": "string"
+        },
+        "formula": {
+          "enum": [
+            "time_capacity",
+            "revenue_contribution",
+            "conversion_contribution",
+            "avoided_cost"
+          ],
+          "title": "Formula",
+          "type": "string"
         }
       },
       "required": [
@@ -146,14 +146,14 @@
         "kind",
         "nature",
         "attribution",
-        "formula",
         "inputs",
         "outcome_ids",
         "evidence_ids",
         "included",
         "overlap_group",
         "inclusion_rationale",
-        "limitations"
+        "limitations",
+        "formula"
       ],
       "title": "Benefit",
       "type": "object"
@@ -876,44 +876,12 @@
       "title": "Evidence",
       "type": "array"
     },
-    "executions": {
-      "items": {
-        "$ref": "#/$defs/Execution"
-      },
-      "minItems": 1,
-      "title": "Executions",
-      "type": "array"
-    },
-    "work": {
-      "items": {
-        "$ref": "#/$defs/Work"
-      },
-      "minItems": 1,
-      "title": "Work",
-      "type": "array"
-    },
-    "costs": {
-      "items": {
-        "$ref": "#/$defs/CostItem"
-      },
-      "minItems": 1,
-      "title": "Costs",
-      "type": "array"
-    },
     "outcomes": {
       "items": {
         "$ref": "#/$defs/Outcome"
       },
       "minItems": 1,
       "title": "Outcomes",
-      "type": "array"
-    },
-    "benefits": {
-      "items": {
-        "$ref": "#/$defs/Benefit"
-      },
-      "minItems": 1,
-      "title": "Benefits",
       "type": "array"
     },
     "gates": {
@@ -967,6 +935,38 @@
         }
       ],
       "default": null
+    },
+    "executions": {
+      "items": {
+        "$ref": "#/$defs/Execution"
+      },
+      "minItems": 1,
+      "title": "Executions",
+      "type": "array"
+    },
+    "work": {
+      "items": {
+        "$ref": "#/$defs/Work"
+      },
+      "minItems": 1,
+      "title": "Work",
+      "type": "array"
+    },
+    "costs": {
+      "items": {
+        "$ref": "#/$defs/CostItem"
+      },
+      "minItems": 1,
+      "title": "Costs",
+      "type": "array"
+    },
+    "benefits": {
+      "items": {
+        "$ref": "#/$defs/Benefit"
+      },
+      "minItems": 1,
+      "title": "Benefits",
+      "type": "array"
     }
   },
   "required": [
@@ -974,14 +974,14 @@
     "workload_id",
     "period",
     "evidence",
+    "outcomes",
+    "gates",
+    "dependencies",
+    "opportunity",
     "executions",
     "work",
     "costs",
-    "outcomes",
-    "benefits",
-    "gates",
-    "dependencies",
-    "opportunity"
+    "benefits"
   ],
   "title": "Review",
   "type": "object"

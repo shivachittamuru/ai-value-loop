@@ -1,0 +1,26 @@
+{
+  "profile": "cowork",
+  "workload_id": "research-analysis",
+  "name": "Research and Analysis",
+  "portfolio": "Contoso Cowork pilot",
+  "business_function_id": "strategy",
+  "use_case_id": "research-analysis",
+  "cohort_id": "strategy-pilot",
+  "purpose": "Measure delegated preparation of research briefs in a bounded pilot.",
+  "owners": {
+    "business": "Strategy pilot owner",
+    "evidence": "Pilot evidence steward",
+    "technical": "Workplace AI lead",
+    "control": "Risk and controls lead",
+    "decision_authority": "Fictional Contoso Investment Council"
+  },
+  "work_unit": "research brief",
+  "acceptance_definition": "Research owner accepts one brief per request after checking sources and required analysis.",
+  "quality_floor": "Business owner rubric passed.",
+  "system_boundary": "Monthly incremental cash expense versus the existing manual workflow: allocated billed credits and new non-labor operating expenditure. Existing licenses and payroll excluded; human effort is netted in returned hours. One-time intervention costs are separate.",
+  "required_gates": [
+    "Deliverable quality",
+    "Data handling and human fallback"
+  ],
+  "decision_context": "Fictional pilot economics and quality."
+}

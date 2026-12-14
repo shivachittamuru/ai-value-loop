@@ -1,0 +1,26 @@
+{
+  "profile": "cowork",
+  "workload_id": "account-briefing",
+  "name": "Account Briefing",
+  "portfolio": "Contoso Cowork pilot",
+  "business_function_id": "sales",
+  "use_case_id": "account-briefing",
+  "cohort_id": "sales-pilot",
+  "purpose": "Measure delegated preparation of account briefings in a bounded pilot.",
+  "owners": {
+    "business": "Sales pilot owner",
+    "evidence": "Pilot evidence steward",
+    "technical": "Workplace AI lead",
+    "control": "Risk and controls lead",
+    "decision_authority": "Fictional Contoso Investment Council"
+  },
+  "work_unit": "account briefing",
+  "acceptance_definition": "Account owner accepts one fact-checked briefing per delegated account case.",
+  "quality_floor": "Business owner rubric passed.",
+  "system_boundary": "Monthly incremental cash expense versus the existing manual workflow: allocated billed credits and new non-labor operating expenditure. Existing licenses and payroll excluded; human effort is netted in returned hours. One-time intervention costs are separate.",
+  "required_gates": [
+    "Deliverable quality",
+    "Data handling and human fallback"
+  ],
+  "decision_context": "Fictional pilot economics and quality."
+}
