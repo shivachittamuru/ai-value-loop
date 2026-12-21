@@ -44,6 +44,23 @@ def test_catalog_endpoint_and_evidence_references():
     assert mapped_proposals == {review['opportunity']['id'] for review in reviews.values()}
 
 
+def test_microsoft_iq_context_capabilities_are_separate_and_documented():
+    catalog = load_catalog()
+    capabilities = {item.id: item for item in catalog.capabilities}
+    iq_ids = {'microsoft-iq', 'work-iq', 'fabric-iq', 'foundry-iq', 'web-iq'}
+
+    assert iq_ids <= capabilities.keys()
+    assert {capabilities[item].category for item in iq_ids} == {'Enterprise context'}
+    assert capabilities['microsoft-iq'].product == 'Microsoft IQ'
+    assert all(capabilities[item].evidence_types == ['Workload'] for item in iq_ids)
+    assert all(capabilities[item].documentation[0].startswith('https://learn.microsoft.com/en-us/') for item in iq_ids)
+    assert all('financial' in capabilities[item].limitations.lower() for item in iq_ids)
+    assert all(
+        item not in {mapping.capability_id for workload in catalog.workloads for mapping in workload.evidence_mappings}
+        for item in iq_ids
+    )
+
+
 @pytest.mark.parametrize('mutation', [
     'duplicate_capability', 'duplicate_workload', 'unknown_capability',
     'unknown_stage', 'unsupported_stage', 'duplicate_proposal', 'non_microsoft_docs',

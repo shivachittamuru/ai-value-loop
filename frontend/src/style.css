@@ -16,9 +16,11 @@
 .technology-links a{color:var(--blue);font-size:11px}
 .technology-links a:focus-visible,summary:focus-visible{outline:2px solid var(--blue);outline-offset:2px}
 
+.architecture-page{gap:10px}
 .architecture-workspace{display:grid;grid-template-columns:minmax(0,2.7fr) minmax(280px,1fr);gap:14px;align-items:start}
-.architecture-diagram{display:flex;flex-direction:column;gap:0;padding:12px;position:relative}
+.architecture-diagram{display:flex;flex-direction:column;gap:0;padding:8px;position:relative}
 .architecture-tile{width:100%;text-align:left;border:1px solid var(--line);border-radius:8px;background:white;color:var(--navy);padding:9px 11px;display:flex;flex-direction:column;gap:5px;min-width:0}
+.architecture-diagram .architecture-tile{padding:6px 9px;gap:3px}
 .architecture-tile:hover{border-color:var(--blue)}
 .architecture-tile.selected{outline:2px solid var(--blue);outline-offset:-2px}
 .architecture-tile.applicable{border-left:4px solid var(--green)}
@@ -27,18 +29,22 @@
 .architecture-match{font-size:9px;color:var(--muted)}
 .architecture-tile .technology-indicator{font-size:10px;padding:2px 5px}
 .architecture-contract{font-size:12px;font-weight:600;color:var(--blue)}
-.architecture-governance{border:1px dashed var(--muted);padding:7px;border-radius:9px;margin-bottom:9px;display:flex;align-items:center;gap:10px}
+.architecture-governance{border:1px dashed var(--muted);padding:5px;border-radius:9px;margin-bottom:7px;display:flex;align-items:center;gap:10px}
 .architecture-governance>.architecture-tile{flex:1}
 .architecture-governance>.small{max-width:145px}
+.architecture-context-band{display:flex;align-items:center;gap:10px;border:1px solid #c9badd;background:#f7f4fb;border-radius:9px;padding:5px;margin-bottom:7px}
+.architecture-context-band>.architecture-tile{flex:1;background:#fbfaff;border-color:#d8cee8}
+.architecture-context-band>.small{max-width:185px}
+.architecture-context-tile .architecture-tile-heading strong{color:#514578}
 .architecture-inputs{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:8px}
 .architecture-inputs .architecture-tile{height:100%}
-.architecture-connector{display:flex;justify-content:center;align-items:center;gap:6px;font-size:19px;line-height:1.1;color:var(--blue);padding:3px 0}
+.architecture-connector{display:flex;justify-content:center;align-items:center;gap:6px;font-size:16px;line-height:1.1;color:var(--blue);padding:1px 0}
 .architecture-connector span{font-size:10px;color:var(--muted)}
 .architecture-return{font-size:11px;color:var(--blue);border:1px dashed var(--blue);border-top:0;border-radius:0 0 9px 9px;margin:0 10px;padding:7px;text-align:center}
 .architecture-cycle{display:grid;grid-template-columns:14px minmax(0,1fr);gap:4px}
 .architecture-flow{display:flex;flex-direction:column;min-width:0}
 .architecture-feedback-rail{border-left:1px dashed var(--blue);border-bottom:1px dashed var(--blue);color:var(--blue);font-size:18px;line-height:1;margin-top:8px;margin-bottom:12px}
-.architecture-detail{display:flex;flex-direction:column;gap:11px;max-height:calc(100vh - 215px);overflow:auto}
+.architecture-detail{display:flex;flex-direction:column;gap:11px;max-height:calc(100vh - 255px);overflow:auto}
 .architecture-detail .detail{font-size:12px}
 .architecture-workload-note{border-left:3px solid var(--green);padding-left:9px}
 .architecture-product-picker{display:flex;flex-direction:column;gap:5px}
@@ -47,7 +53,7 @@
 .architecture-product-picker button[aria-pressed=true]{border-color:var(--blue);font-weight:650}
 .architecture-product-detail{border-top:1px solid var(--line);padding-top:10px;display:flex;flex-direction:column;gap:9px}
 .architecture-legend{border-top:1px solid var(--line);padding-top:9px;font-size:10px;color:var(--muted)}
-.architecture-tabs{display:flex;gap:6px;margin-bottom:10px}
+.architecture-tabs{display:flex;gap:6px;margin-bottom:4px}
 .architecture-tabs button,.technical-toolbar button{border:1px solid var(--line);border-radius:6px;background:white;color:var(--navy);padding:6px 10px;font-size:12px}
 .architecture-tabs button[aria-pressed=true]{border-color:var(--blue);color:var(--blue);font-weight:700}
 .technical-workspace{position:relative;min-width:0}
@@ -59,6 +65,7 @@
 .technical-boundaries{pointer-events:none}
 .technical-boundaries rect{fill:#f8fafc;stroke:var(--line);stroke-width:1.5}
 .technical-boundaries .technical-governance-band{fill:#f5f8fc;stroke:#9db3c7;stroke-dasharray:6 4}
+.technical-boundaries .technical-context-band{fill:#f7f4fb;stroke:#c9badd}
 .technical-boundaries .technical-platform-boundary{fill:#f3f9f6;stroke:#bed9ca}
 .technical-boundaries .technical-custom-boundary{fill:#f2f7fc;stroke:#b8cfe4}
 .technical-boundaries text{fill:var(--muted);font-size:11px;font-weight:700;letter-spacing:.04em}
@@ -67,6 +74,7 @@
 .technical-boundaries .technical-feedback-label{font-size:10px;fill:var(--blue)}
 .technical-node{cursor:pointer}
 .technical-node rect{fill:white;stroke:var(--line);stroke-width:1.5}
+.technical-node.context rect{fill:#fbfaff;stroke:#a99acb;stroke-width:2}
 .technical-node text{font-size:12px;font-weight:650;fill:var(--navy);pointer-events:none}
 .technical-node .technical-node-subtitle{font-size:10px;font-weight:500;fill:var(--muted)}
 .technical-node image{pointer-events:none}

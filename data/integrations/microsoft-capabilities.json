@@ -243,6 +243,61 @@
       "limitations": "Work-item status is not automatically accepted business work or proof of realized savings.",
       "partner_opportunity": "Link intervention work items and review outcomes to accountable owners.",
       "documentation": ["https://learn.microsoft.com/en-us/azure/devops/boards/get-started/what-is-azure-boards"]
+    },
+    {
+      "id": "microsoft-iq",
+      "product": "Microsoft IQ",
+      "category": "Enterprise context",
+      "contribution": "Microsoft's enterprise context management platform brings together Work IQ, Fabric IQ, Foundry IQ and Web IQ to help agents and Microsoft 365 Copilot use organizational context.",
+      "evidence_types": ["Workload"],
+      "capability_kind": "configurable",
+      "limitations": "Availability and integration paths vary by workload, tenant, product, licensing, geography and configuration. Context does not automatically connect every agent or system, validate source evidence, attribute financial outcomes or replace customer-owned controls.",
+      "partner_opportunity": "Assess relevant IQ capabilities, tenant prerequisites, data boundaries and permissions for the workload; define how any resulting context is evaluated by the organization.",
+      "documentation": ["https://learn.microsoft.com/en-us/microsoft-iq/"]
+    },
+    {
+      "id": "work-iq",
+      "product": "Work IQ",
+      "category": "Enterprise context",
+      "contribution": "Provides context on how employees work, including people, collaboration and workflows.",
+      "evidence_types": ["Workload"],
+      "capability_kind": "configurable",
+      "limitations": "Supported surfaces, data access, permissions and licensing depend on the product and tenant. Work context is not proof of accepted work, outcome attribution or financial value.",
+      "partner_opportunity": "Assess supported Work IQ surfaces for the target agent and establish consent, access and data-boundary requirements.",
+      "documentation": ["https://learn.microsoft.com/en-us/microsoft-365/copilot/extensibility/work-iq/api-overview"]
+    },
+    {
+      "id": "fabric-iq",
+      "product": "Fabric IQ",
+      "category": "Enterprise context",
+      "contribution": "Provides a shared semantic foundation for business data, entities, relationships and rules so agents can reason with business context.",
+      "evidence_types": ["Workload"],
+      "capability_kind": "configurable",
+      "limitations": "Business semantics, model availability, permissions and agent connections require supported products and configuration. A semantic model does not itself validate source records or establish financial attribution.",
+      "partner_opportunity": "Identify reusable business semantics and relationships, then assess supported ways to make them available to the selected agent and review process.",
+      "documentation": ["https://learn.microsoft.com/en-us/fabric/iq/overview"]
+    },
+    {
+      "id": "foundry-iq",
+      "product": "Foundry IQ",
+      "category": "Enterprise context",
+      "contribution": "Provides curated institutional knowledge from policies, authoritative documents and reusable knowledge bases for agents.",
+      "evidence_types": ["Workload"],
+      "capability_kind": "configurable",
+      "limitations": "Knowledge sources, indexing, permissions, availability and agent connections require configuration. Retrieval does not guarantee source accuracy, accepted work, financial attribution or evidence validation.",
+      "partner_opportunity": "Select authoritative knowledge sources, define access and governance, and assess a supported knowledge-base connection for the agent.",
+      "documentation": ["https://learn.microsoft.com/en-us/azure/foundry/agents/concepts/what-is-foundry-iq"]
+    },
+    {
+      "id": "web-iq",
+      "product": "Web IQ",
+      "category": "Enterprise context",
+      "contribution": "Provides AI systems and agents with fresh information from the public web, including pages, news, images and videos.",
+      "evidence_types": ["Workload"],
+      "capability_kind": "configurable",
+      "limitations": "Web information is not a substitute for authoritative internal records and does not establish evidence validation or financial attribution; coverage, freshness, access and agent integration depend on the supported product and configuration.",
+      "partner_opportunity": "Assess whether current public-web context is relevant, and define source, freshness and review requirements.",
+      "documentation": ["https://learn.microsoft.com/en-us/web-iq/"]
     }
   ],
   "workloads": [

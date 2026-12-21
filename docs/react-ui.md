@@ -120,12 +120,19 @@ stacks below the diagram. If the optional catalog is unavailable, the structural
 blueprint remains visible with an explicit status and no product pathways.
 Tiles retain compact previews; the side panel exposes all relevant products.
 Workload mapping notes are collapsed by default to keep the diagram prominent.
+Microsoft IQ appears as a separate optional enterprise context band. Work IQ,
+Fabric IQ, Foundry IQ and Web IQ can be selected in the product details; these
+context capabilities are not added to workload evidence mappings or represented
+as an automatic data-routing, validation or financial-attribution service.
 
 The Reference Architecture also includes a Technical Architecture view. Four
 boundaries group evidence sources, the optional Fabric data platform, the custom
 value engine, and experience and action. Governance spans the diagram, and a
 feedback path returns updated evidence to source systems. The separate declarative
 topology distinguishes documented, configurable and partner-built connections.
+Microsoft IQ is shown in a separate shared-context band above those pathways, not
+as a mandatory dependency or data-flow hop. Its four component capabilities are
+available in the Evidence Flow product details.
 Select a product or connection to open its collapsible details panel; its
 connection list provides access to paths not shown on the simplified diagram.
 Use the zoom and fit controls, drag the diagram background, or focus it and use

@@ -32,6 +32,7 @@ export const technicalNodes:TechnicalNode[]=[
   {id:'react',label:'React experience',x:870,y:240,detail:'The custom AI Value Loop experience presents evidence, economic value, decisions and reassessment.'},
   {id:'automate',label:'Power Automate',x:700,y:315,capability:'power-automate',icon:'power-automate.svg'},
   {id:'action',label:'Authorized action',x:530,y:315,detail:'People authorize interventions; monitoring and updated evidence inform subsequent reassessment.'},
+  {id:'microsoft-iq',label:'Microsoft IQ',x:0,y:0,capability:'microsoft-iq',detail:'Shared enterprise context management across Work IQ, Fabric IQ, Foundry IQ and Web IQ. Optional associations with supported agents and data sources are configured separately; IQ is not a mandatory dependency, data-routing layer, evidence validator or financial attribution service.'},
 ];
 
 export const technicalEdges:TechnicalEdge[]=[

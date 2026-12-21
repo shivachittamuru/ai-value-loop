@@ -14,7 +14,8 @@ function NeutralIcon({x,y,id}:{x:number;y:number;id:string}){
   const shield=['entra','defender','purview'].includes(id);
   const chart=['powerbi','evaluations'].includes(id);
   return <g className="technical-neutral-icon" transform={`translate(${x} ${y})`} aria-hidden="true">
-    {data?<><ellipse cx="10" cy="5" rx="7" ry="3"/><path d="M3 5v10c0 4 14 4 14 0V5M3 10c0 4 14 4 14 0"/></>:
+    {id==='microsoft-iq'?<><circle cx="4" cy="10" r="2"/><circle cx="10" cy="4" r="2"/><circle cx="16" cy="10" r="2"/><circle cx="10" cy="16" r="2"/><path d="m5.5 8.5 3-3m3 0 3 3m0 3-3 3m-3 0-3-3"/></>:
+      data?<><ellipse cx="10" cy="5" rx="7" ry="3"/><path d="M3 5v10c0 4 14 4 14 0V5M3 10c0 4 14 4 14 0"/></>:
       shield?<path d="M10 1 17 4v5c0 5-3 8-7 10C6 17 3 14 3 9V4z M7 10l2 2 4-5"/>:
       chart?<><path d="M3 17h15M5 14V9m5 5V5m5 9V2"/></>:
       id==='finops'?<><circle cx="10" cy="10" r="8"/><path d="M12.5 6.5c-1-1-4-1-4 1 0 2 4 1 4 3s-3 3-5 1.5M10 4v11"/></>:
@@ -66,26 +67,27 @@ export function TechnicalArchitecture({catalog,scope}:{catalog:CapabilityCatalog
         <button type="button" onClick={()=>{setViewport(initial);setSelection({type:'node',id:'fabric'});setDetailsOpen(false)}}>Reset</button>
         <button type="button" aria-expanded={detailsOpen} aria-controls={detailsOpen?'technical-details':undefined} onClick={()=>setDetailsOpen(open=>!open)}>{detailsOpen?'Hide details':'Show details'}</button>
       </div></div>
-      <svg ref={svg} className="technical-svg" viewBox="0 0 1400 490" role="group" tabIndex={0} aria-label="Technical architecture diagram, use arrow keys to pan" onKeyDown={panWithKeyboard} onPointerDown={startPan} onPointerMove={movePan} onPointerUp={()=>{drag.current=null}} onPointerCancel={()=>{drag.current=null}}>
+      <svg ref={svg} className="technical-svg" viewBox="0 0 1400 535" role="group" tabIndex={0} aria-label="Technical architecture diagram, use arrow keys to pan" onKeyDown={panWithKeyboard} onPointerDown={startPan} onPointerMove={movePan} onPointerUp={()=>{drag.current=null}} onPointerCancel={()=>{drag.current=null}}>
         <defs><marker id="technical-arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="5" markerHeight="5" orient="auto-start-reverse"><path d="M 0 0 L 10 5 L 0 10 z"/></marker></defs>
         <g transform={`translate(${viewport.x} ${viewport.y}) scale(${viewport.scale})`}>
           <g className="technical-boundaries" aria-hidden="true">
             <rect className="technical-governance-band" x="12" y="6" width="1376" height="64" rx="8"/>
-            <rect x="12" y="80" width="480" height="365" rx="8"/>
-            <rect className="technical-platform-boundary" x="530" y="80" width="230" height="365" rx="8"/>
-            <rect className="technical-custom-boundary" x="780" y="80" width="250" height="365" rx="8"/>
-            <rect x="1050" y="80" width="338" height="365" rx="8"/>
-            <text x="28" y="102">01 · AGENTS AND EVIDENCE SOURCES</text>
-            <text x="547" y="102">02 · DATA PLATFORM</text>
-            <text x="797" y="102">03 · VALUE ENGINE</text>
-            <text x="1067" y="102">04 · EXPERIENCE AND ACTION</text>
-            <text x="28" y="250" className="technical-group-label">CLOUD AND NON-CLOUD COSTS</text>
-            <text x="28" y="351" className="technical-group-label">AUTHORITATIVE BUSINESS AND FINANCE</text>
-            <text x="552" y="128" className="technical-boundary-label">Microsoft Fabric · optional</text>
-            <text x="552" y="367" className="technical-group-label">Integration preserves source provenance</text>
-            <text x="802" y="128" className="technical-boundary-label">AI Value Loop · custom</text>
-            <text x="802" y="367" className="technical-group-label">Reference application, not a Microsoft product</text>
-            <text x="450" y="477" className="technical-feedback-label">AUTHORIZED CHANGE → UPDATED EVIDENCE → REASSESSMENT</text>
+            <rect className="technical-context-band" x="12" y="77" width="1376" height="39" rx="8"/>
+            <rect x="12" y="124" width="480" height="365" rx="8"/>
+            <rect className="technical-platform-boundary" x="530" y="124" width="230" height="365" rx="8"/>
+            <rect className="technical-custom-boundary" x="780" y="124" width="250" height="365" rx="8"/>
+            <rect x="1050" y="124" width="338" height="365" rx="8"/>
+            <text x="28" y="145">01 · AGENTS AND EVIDENCE SOURCES</text>
+            <text x="547" y="145">02 · DATA PLATFORM</text>
+            <text x="797" y="145">03 · VALUE ENGINE</text>
+            <text x="1067" y="145">04 · EXPERIENCE AND ACTION</text>
+            <text x="28" y="294" className="technical-group-label">CLOUD AND NON-CLOUD COSTS</text>
+            <text x="28" y="395" className="technical-group-label">AUTHORITATIVE BUSINESS AND FINANCE</text>
+            <text x="552" y="168" className="technical-boundary-label">Microsoft Fabric · optional</text>
+            <text x="552" y="411" className="technical-group-label">Integration preserves source provenance</text>
+            <text x="802" y="168" className="technical-boundary-label">AI Value Loop · custom</text>
+            <text x="802" y="411" className="technical-group-label">Reference application, not a Microsoft product</text>
+            <text x="450" y="521" className="technical-feedback-label">AUTHORIZED CHANGE → UPDATED EVIDENCE → REASSESSMENT</text>
           </g>
           {technicalRoutes.map(route=>{
             const edge=technicalEdges.find(item=>item.id===route.id)!;
@@ -99,7 +101,7 @@ export function TechnicalArchitecture({catalog,scope}:{catalog:CapabilityCatalog
           {technicalLayout.map(place=>{
             const node=technicalNodes.find(item=>item.id===place.id)!;
             const related=selectedEdge&&(selectedEdge.source===node.id||selectedEdge.target===node.id);
-            return <g key={node.id} role="button" tabIndex={0} aria-label={`${place.label??node.label}${scope&&applicable.has(node.id)?', workload pathway':''}`} aria-pressed={detailsOpen&&selectedNode?.id===node.id} onClick={()=>choose('node',node.id)} onKeyDown={event=>activate(event,'node',node.id)} className={`technical-node ${detailsOpen&&(selectedNode?.id===node.id||related)?'active':''} ${scope&&applicable.has(node.id)?'mapped':''}`}>
+            return <g key={node.id} role="button" tabIndex={0} aria-label={`${place.label??node.label}${scope&&applicable.has(node.id)?', workload pathway':''}`} aria-pressed={detailsOpen&&selectedNode?.id===node.id} onClick={()=>choose('node',node.id)} onKeyDown={event=>activate(event,'node',node.id)} className={`technical-node ${node.id==='microsoft-iq'?'context':''} ${detailsOpen&&(selectedNode?.id===node.id||related)?'active':''} ${scope&&applicable.has(node.id)?'mapped':''}`}>
               <rect x={place.x} y={place.y} width={place.width} height={place.height} rx="6"/>
               {node.icon?<image href={`./architecture-icons/${node.icon}`} x={place.x+8} y={place.y+(place.height-25)/2} width="25" height="25" preserveAspectRatio="xMidYMid meet"/>:<NeutralIcon x={place.x+10} y={place.y+(place.height-20)/2} id={node.id}/>}
               <text x={place.x+40} y={place.y+(place.subtitle?place.height/2-(place.subtitle2?11:4):place.height/2+4)}>{place.label??node.label}</text>

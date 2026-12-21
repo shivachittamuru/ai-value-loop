@@ -91,6 +91,18 @@ test('technical topology references real nodes and catalog capabilities',()=>{
   }
 });
 
+test('Microsoft IQ is a selectable optional context capability in the technical layout',()=>{
+  const capability=raw.capabilities.find(item=>item.id==='microsoft-iq');
+  const node=technicalNodes.find(item=>item.id==='microsoft-iq');
+  const placement=technicalLayout.find(item=>item.id==='microsoft-iq');
+  assert.equal(capability.category,'Enterprise context');
+  assert.equal(node.capability,'microsoft-iq');
+  assert.match(node.detail,/not a mandatory dependency/);
+  assert.equal(placement.label,'Microsoft IQ');
+  assert.match(placement.subtitle,/Work IQ · Fabric IQ · Foundry IQ · Web IQ/);
+  assert.ok(!catalog.workloads.some(workload=>workload.evidence_mappings.some(mapping=>mapping.capability_id==='microsoft-iq')));
+});
+
 test('technical pathways derive product applicability from each workload catalog mapping',()=>{
   for(const workload of catalog.workloads){
     const applicable=technicalApplicability(catalog,workload.workload_id);
