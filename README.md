@@ -41,6 +41,19 @@ After `uv sync`, start `uv run uvicorn ai_value_loop.api:app --host 127.0.0.1 --
 in one terminal. In another, run `cd frontend`, `npm install`, `npm run build` and
 `npm run dev`. Open <http://127.0.0.1:5173> while the API is running.
 
+### Docker quickstart
+
+With Docker running, build and start the single-container React + FastAPI app
+from the repository root:
+
+```powershell
+docker build -t ai-value-loop:local .
+docker run --rm -p 8080:8000 ai-value-loop:local
+```
+
+Open <http://localhost:8080>. See [containerization instructions](docs/containerization.md)
+for health checks, troubleshooting and the offline event-demo fallback.
+
 The separate [Microsoft capability catalog](data/integrations/microsoft-capabilities.json)
 and `GET /api/microsoft-capabilities` describe illustrative platform and workload
 mappings, with Microsoft Learn references and implementation limitations. They do

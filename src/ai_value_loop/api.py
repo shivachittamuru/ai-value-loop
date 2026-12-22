@@ -1,9 +1,11 @@
 """Read-only HTTP adapter for the React demo; all domain rules stay in Python."""
 from dataclasses import asdict
+import re
 from pathlib import Path
 from fastapi import FastAPI, HTTPException
 from fastapi.middleware.cors import CORSMiddleware
-from pydantic import BaseModel, ConfigDict, Field
+from fastapi.responses import FileResponse
+from pydantic import BaseModel, ConfigDict, Field, ValidationError
 from .repository import load_portfolio, snapshot, resolve_input
 from .economics import calculate, project, Scenario, RANK
 from .decisions import assess
@@ -11,8 +13,52 @@ from .lineage import EvidenceChain
 from .integration_catalog import CapabilityCatalog, load_catalog
 
 DATA = Path(__file__).resolve().parents[2] / 'data' / 'synthetic'
+FRONTEND_DIST = Path(__file__).resolve().parents[2] / 'frontend' / 'dist'
+FRONTEND_ASSET = re.compile(r'(?:src|href)="([^"]+\.(?:js|css)(?:\?[^"]*)?)"')
 app = FastAPI(title='AI Value Loop', version='0.2.0')
 app.add_middleware(CORSMiddleware, allow_origins=['http://localhost:5173','http://127.0.0.1:5173'], allow_methods=['GET','POST'], allow_headers=['Content-Type'])
+
+def _frontend_file(path: str) -> Path | None:
+    root = FRONTEND_DIST.resolve()
+    candidate = (root / path).resolve()
+    try:
+        candidate.relative_to(root)
+    except ValueError:
+        return None
+    return candidate
+
+
+def _frontend_assets_available() -> bool:
+    index = FRONTEND_DIST / 'index.html'
+    try:
+        markup = index.read_text(encoding='utf-8')
+    except OSError:
+        return False
+    assets = FRONTEND_ASSET.findall(markup)
+    if not assets:
+        return False
+    return all(
+        (candidate := _frontend_file(asset.split('?', 1)[0].lstrip('/'))) is not None
+        and candidate.is_file()
+        for asset in assets
+    )
+
+
+@app.get('/health/live')
+def health_live():
+    return {'status':'ok'}
+
+
+@app.get('/health/ready')
+def health_ready():
+    if not _frontend_assets_available():
+        raise HTTPException(status_code=503, detail='Required application assets are unavailable')
+    try:
+        load_portfolio(DATA)
+    except (OSError, ValueError, ValidationError) as exc:
+        raise HTTPException(status_code=503, detail='Required synthetic evidence is unavailable') from exc
+    return {'status':'ready'}
+
 
 @app.get('/api/microsoft-capabilities', response_model=CapabilityCatalog)
 def microsoft_capabilities():
@@ -62,3 +108,28 @@ def scenario(request:ScenarioRequest):
         return {'reviews':rows(p,request)}
     except ValueError as exc:
         raise HTTPException(status_code=422, detail=str(exc)) from exc
+
+
+@app.get('/', include_in_schema=False)
+def frontend_index():
+    index = FRONTEND_DIST / 'index.html'
+    if not index.is_file():
+        raise HTTPException(status_code=404, detail='Frontend build is not available')
+    return FileResponse(index)
+
+
+@app.get('/{path:path}', include_in_schema=False)
+def frontend_path(path: str):
+    if path == 'api' or path.startswith('api/') or path == 'health' or path.startswith('health/'):
+        raise HTTPException(status_code=404, detail='Not Found')
+    index = FRONTEND_DIST / 'index.html'
+    if not index.is_file():
+        raise HTTPException(status_code=404, detail='Frontend build is not available')
+    candidate = _frontend_file(path)
+    if candidate is None:
+        raise HTTPException(status_code=404, detail='Not Found')
+    if candidate.is_file():
+        return FileResponse(candidate)
+    if Path(path).suffix or path.startswith(('assets/', 'architecture-icons/')):
+        raise HTTPException(status_code=404, detail='Not Found')
+    return FileResponse(index)
